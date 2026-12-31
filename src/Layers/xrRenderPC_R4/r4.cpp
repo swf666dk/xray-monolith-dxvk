@@ -1,11 +1,11 @@
 #include "stdafx.h"
 #include "r4.h"
 #include "TextureBudget.h"
-#include "../xrRender/fbasicvisual.h"
+#include "../xrRender/FBasicVisual.h"
 #include "../../xrEngine/xr_object.h"
 #include "../../xrEngine/CustomHUD.h"
-#include "../../xrEngine/igame_persistent.h"
-#include "../../xrEngine/environment.h"
+#include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/Environment.h"
 #include "../xrRender/SkeletonCustom.h"
 #include "../xrRender/LightTrack.h"
 #include "../xrRender/dxRenderDeviceRender.h"
@@ -19,12 +19,16 @@
 #include "../../xrCore/profiler.h"
 #include "../../xrCore/ShaderSourceCRC.h"
 
-#include "D3DX10Core.h"
+#ifndef _WIN32
+#include "../../Layers/xrRenderDXVK/dxvk_upscaler_stubs.h"
+#else
+#include "../../../sdk/include/dxsdk/D3DX10core.h"
 
 #include "NGXWrapper.h"
 #include "FSR3Wrapper.h"
 #include "sl.h"
 #include "sl_reflex.h"
+#endif
 
 CRender RImplementation;
 LPCSTR c_lmaterial = "L_material";
@@ -674,7 +678,7 @@ void CRender::destroy()
     gpu_timeline::destroy();
     PSLibrary.OnDestroy();
     Device.seqFrame.Remove(this);
-    Device.ModelDefferClear = nullptr;
+    Device.ModelDefferClear = xr_delegate<void()>{};
 }
 
 void CRender::reset_begin()

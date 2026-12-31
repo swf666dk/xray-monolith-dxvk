@@ -7,8 +7,12 @@
 #include "../../build_config_defines.h"
 
 #if defined(USE_DX11)
+#ifndef _WIN32
+#include "../../Layers/xrRenderDXVK/dxvk_upscaler_stubs.h"
+#else
 #include "NGXWrapper.h"
 #include "FSR3Wrapper.h"
+#endif
 #endif
 
 u32 ps_Preset = 2;
@@ -615,7 +619,7 @@ float r_rain_exp = 1.f;
 float r_rain_k = 99.0f;
 
 #ifndef _EDITOR
-#include "../../xrEngine/xr_ioconsole.h"
+#include "../../xrEngine/XR_IOConsole.h"
 #include "../../xrEngine/xr_ioc_cmd.h"
 #include "../../xrEngine/shader_bus.h"
 
@@ -1161,6 +1165,7 @@ public:
     }
 };
 
+#ifdef _WIN32
 class CCC_NvReflex : public CCC_Token
 {
 public:
@@ -1225,6 +1230,31 @@ public:
         Message();
     }
 };
+#else
+class CCC_NvReflex : public CCC_Token
+{
+public:
+    void apply()
+    {
+    }
+    CCC_NvReflex(LPCSTR N, u32* V, xr_token* T)
+        : CCC_Token(N, V, T)
+    {
+    }
+    void Message()
+    {
+    }
+    virtual void Execute(LPCSTR args)
+    {
+        CCC_Token::Execute(args);
+    }
+    virtual void Status(TStatus& S)
+    {
+        CCC_Token::Status(S);
+        Message();
+    }
+};
+#endif
 
 #endif
 

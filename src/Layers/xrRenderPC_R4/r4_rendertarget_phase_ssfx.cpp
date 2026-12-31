@@ -1,7 +1,11 @@
 #include "stdafx.h"
 
+#ifndef _WIN32
+#include "../../Layers/xrRenderDXVK/dxvk_upscaler_stubs.h"
+#else
 #include "NGXWrapper.h"
 #include "FSR3Wrapper.h"
+#endif
 
 void CRenderTarget::phase_ssfx_fsr()
 {

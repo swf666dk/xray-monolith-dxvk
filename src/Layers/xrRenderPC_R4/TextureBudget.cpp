@@ -5,6 +5,28 @@
 #include <atomic>
 #include <mutex>
 
+#ifndef _WIN32
+// Small MSVC CRT shims needed by this translation unit on the POSIX build.
+inline int fopen_s(FILE** file, const char* name, const char* mode)
+{
+    if (!file)
+        return EINVAL;
+    *file = fopen(name, mode);
+    return *file ? 0 : errno;
+}
+
+template <typename... Args>
+inline int fscanf_s(FILE* stream, const char* fmt, Args... args)
+{
+    return fscanf(stream, fmt, args...);
+}
+
+inline char* _strlwr_s(char* str)
+{
+    return strlwr(str);
+}
+#endif
+
 namespace TextureBudget
 {
     namespace

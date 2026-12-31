@@ -1,3 +1,12 @@
+#ifndef _WIN32
+#include "stdafx.h"
+
+BOOL xrRender_test_hw()
+{
+    return TRUE;
+}
+
+#else
 #include "stdafx.h"
 
 LRESULT CALLBACK WndProc2(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
@@ -118,3 +127,5 @@ BOOL xrRender_test_hw()
 
     return TestDX11Present(); //SUCCEEDED(hr);
 }
+
+#endif

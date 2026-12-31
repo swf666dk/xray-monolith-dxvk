@@ -1,11 +1,15 @@
 #include "stdafx.h"
-#include "../../xrEngine/igame_persistent.h"
-#include "../../xrEngine/environment.h"
+#include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/Environment.h"
 
 #include "../xrRender/dxEnvironmentRender.h"
 void bus_readback_capture(u32 source, ID3D11Resource* res);
 
+#ifndef _WIN32
+#include "../../Layers/xrRenderDXVK/dxvk_upscaler_stubs.h"
+#else
 #include "NGXWrapper.h"
+#endif
 
 #define STENCIL_CULL 0
 

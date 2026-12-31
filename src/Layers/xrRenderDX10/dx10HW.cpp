@@ -19,6 +19,8 @@
 #include "StateManager/dx10SamplerStateCache.h"
 #include "StateManager/dx10StateCache.h"
 
+extern ID3D11DeviceContext* g_dxvk_immediate_context;
+
 #ifndef _EDITOR
 void fill_vid_mode_list(CHW* _hw);
 void free_vid_mode_list();
@@ -593,6 +595,7 @@ void CHW::CreateDevice(HWND hwnd, bool move_window)
     R_CHK(context->QueryInterface(&pContext));
     // The context pool owns this reference; pContext remains the immediate-context alias.
     d3d_contexts_pool[IMM_CTX_ID] = pContext;
+    g_dxvk_immediate_context = pContext;
 
     _RELEASE(device);
     _RELEASE(context);

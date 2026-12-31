@@ -4,13 +4,17 @@
 #include "dxRenderDeviceRender.h"
 #include "../xrRender/tga.h"
 #include "../../xrEngine/xrImage_Resampler.h"
-#include "../../xrEngine/igame_persistent.h"
+#include "../../xrEngine/IGame_Persistent.h"
 
 #if defined(USE_DX10) || defined(USE_DX11)
-#include "d3dx10tex.h"
+#ifndef _WIN32
+#include <D3DX10Tex.h>
+#else
+#include "../../../sdk/include/dxsdk/D3DX10tex.h"
+#endif
 #endif //	USE_DX10
 
-#ifdef USE_DX11
+#if defined(USE_DX11) && defined(_WIN32)
 #include <wincodec.h>
 #pragma comment(lib, "windowscodecs.lib")
 #endif //	USE_DX11
@@ -149,6 +153,7 @@ static ID3DTexture2D* HDR10ToSDR(ID3DResource* pSrcTexture, u32 size)
 }
 
 // Saves raw PQ codes as 16-bit RGB, D3DX can't save 16-bit PNG
+#ifdef _WIN32
 static void HDR10SavePNG(ID3DResource* pSrcTexture)
 {
     ID3DBlob* pPixels = NULL;
@@ -227,6 +232,12 @@ static void HDR10SavePNG(ID3DResource* pSrcTexture)
     _RELEASE(pStream);
     _RELEASE(pPixels);
 }
+#else
+static void HDR10SavePNG(ID3DResource*)
+{
+}
+#endif
+
 #endif //	USE_DX11
 
 #if defined(USE_DX10) || defined(USE_DX11)
