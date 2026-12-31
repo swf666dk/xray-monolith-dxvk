@@ -2,17 +2,17 @@
 #pragma once
 
 #include "Rain.h"
-#include "igame_persistent.h"
-#include "environment.h"
+#include "IGame_Persistent.h"
+#include "Environment.h"
 
 #include "../../xrEngine/perlin.h"
 
 #ifdef _EDITOR
 #include "ui_toolscustom.h"
 #else
-#include "render.h"
-#include "igame_level.h"
-#include "../xrcdb/xr_area.h"
+#include "Render.h"
+#include "IGame_Level.h"
+#include "../xrCDB/xr_area.h"
 #include "xr_object.h"
 #endif
 
@@ -140,7 +140,8 @@ void CEffect_Rain::Born(Item& dest, float radius, float speed)
 
     // Born
     float height = max_distance;
-    RenewItem(dest, height, RayPick(dest.P, dest.D, height, collide::rqtBoth));
+    const BOOL bHit = RayPick(dest.P, dest.D, height, collide::rqtBoth);
+    RenewItem(dest, height, bHit);
 }
 
 BOOL CEffect_Rain::RayPick(const Fvector& s, const Fvector& d, float& range, collide::rq_target tgt)
