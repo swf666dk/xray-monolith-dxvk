@@ -6,7 +6,7 @@
 //	Description : inventory upgrade property UIWindow class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../../xrServerEntities/pch_script.h"
 #include "UIInvUpgradeProperty.h"
 #include "UIInvUpgradeInfo.h"
 
@@ -14,11 +14,11 @@
 #include "xrUIXmlParser.h"
 #include "UIXmlInit.h"
 
-#include "ai_space.h"
-#include "alife_simulator.h"
-#include "inventory_upgrade_manager.h"
-#include "inventory_upgrade.h"
-#include "inventory_upgrade_property.h"
+#include "../ai_space.h"
+#include "../alife_simulator.h"
+#include "../inventory_upgrade_manager.h"
+#include "../inventory_upgrade.h"
+#include "../inventory_upgrade_property.h"
 
 UIProperty::UIProperty()
 {
@@ -182,7 +182,7 @@ void UIInvUpgPropertiesWnd::init_from_xml(LPCSTR xml_name)
         property_id._set((*ib).first);
         if (!ui_property->init_property(property_id))
         {
-            Msg("! Invalid property <%s> in inventory upgrade manager!", property_id);
+            Msg("! Invalid property <%s> in inventory upgrade manager!", property_id.c_str());
             xr_delete(ui_property);
             continue;
         }

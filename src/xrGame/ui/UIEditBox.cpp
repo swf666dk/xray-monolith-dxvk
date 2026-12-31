@@ -2,9 +2,9 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../stdafx.h"
 #include <dinput.h>
-#include "uieditbox.h"
+#include "UIEditBox.h"
 #include "UIFrameLineWnd.h"
 
 CUIEditBox::CUIEditBox()

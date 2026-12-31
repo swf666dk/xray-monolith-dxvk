@@ -6,6 +6,10 @@
 #define IC __forceinline
 #endif
 
+#ifndef _WIN32
+#include "xrDeviceBridge.h"
+#endif
+
 template <class T>
 struct _vector3
 {
@@ -732,25 +736,41 @@ public:
 
     IC SelfRef hud_to_world()
     {
+#ifdef _WIN32
         Device.hud_to_world(*this);
+#else
+        xrDevice_hud_to_world(*this);
+#endif
         return *this;
     }
 
     IC SelfRef world_to_hud()
     {
+#ifdef _WIN32
         Device.world_to_hud(*this);
+#else
+        xrDevice_world_to_hud(*this);
+#endif
         return *this;
     }
 
     IC SelfRef hud_to_world_dir()
     {
+#ifdef _WIN32
         Device.hud_to_world_dir(*this);
+#else
+        xrDevice_hud_to_world_dir(*this);
+#endif
         return *this;
     }
 
     IC SelfRef world_to_hud_dir()
     {
+#ifdef _WIN32
         Device.world_to_hud_dir(*this);
+#else
+        xrDevice_world_to_hud_dir(*this);
+#endif
         return *this;
     }
 
@@ -758,7 +778,11 @@ public:
     IC SelfRef ema(Self& target, unsigned int steps)
     {
         float smoothing_alpha = 2.0f / (steps + 1);
+#ifdef _WIN32
         float delta = Device.dwTimeDelta;
+#else
+        float delta = xrDevice_time_delta();
+#endif
 
         if (steps <= 1 || (fis_zero(x) && fis_zero(y) && fis_zero(z)))
         {

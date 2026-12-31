@@ -12,13 +12,13 @@
 #ifndef AI_COMPILER
 
 #include "level_graph.h"
-#include "level.h"
-#include "game_base_space.h"
-#include "xrserver_objects_alife_monsters.h"
+#include "Level.h"
+#include "../xrServerEntities/game_base_space.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
 #include "alife_simulator.h"
 #include "alife_graph_registry.h"
 #include "alife_object_registry.h"
-#include "alife_human_brain.h"
+#include "../xrServerEntities/alife_human_brain.h"
 #include "alife_monster_movement_manager.h"
 #include "alife_monster_detail_path_manager.h"
 #include "ui_base.h"

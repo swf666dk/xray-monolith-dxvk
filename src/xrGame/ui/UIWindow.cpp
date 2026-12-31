@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UIWindow.h"
 #include "../UICursor.h"
 #include "../MainMenu.h"
 
-#include "../Include/xrRender/DebugRender.h"
-#include "../Include/xrRender/UIRender.h"
+#include "../../Include/xrRender/DebugRender.h"
+#include "../../Include/xrRender/UIRender.h"
 #include "../UIGameCustom.h"
 #include "../ui/UIDialogWnd.h"
 //#include "UIHelper.h"

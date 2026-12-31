@@ -149,6 +149,7 @@ int _cpuid(_processor_info* pinfo)
     pinfo->model = (cpui[0] >> 4) & 0xf;
     pinfo->stepping = cpui[0] & 0xf;
 
+#ifdef _WIN32
     // Calculate available processors
     ULONG_PTR pa_mask_save, sa_mask_stub = 0;
     GetProcessAffinityMask(GetCurrentProcess(), &pa_mask_save, &sa_mask_stub);
@@ -194,5 +195,15 @@ int _cpuid(_processor_info* pinfo)
     CPU::DetectTopology(*pinfo);
 
     return pinfo->feature;
+#else
+    long nproc = sysconf(_SC_NPROCESSORS_ONLN);
+    if (nproc < 1)
+        nproc = 1;
+    pinfo->n_threads = (unsigned)nproc;
+    pinfo->n_cores = (unsigned)nproc;
+    pinfo->affinity_mask = (DWORD_PTR)((nproc >= 64) ? ~(DWORD_PTR)0 : (((DWORD_PTR)1 << nproc) - 1));
+    CPU::DetectTopology(*pinfo);
+    return pinfo->feature;
+#endif
 }
 #endif

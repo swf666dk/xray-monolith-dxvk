@@ -5,7 +5,7 @@
 #include "SkeletonCustom.h"
 #include "SkeletonX.h"
 #include "WallmarksEngine.h"
-#include "../../xrEngine/fmesh.h"
+#include "../../xrEngine/Fmesh.h"
 #ifndef _EDITOR
 #include "../../xrEngine/Render.h"
 #endif

@@ -139,14 +139,21 @@ private:
 
 public:
     static void InvalidateCache(LPCSTR path = nullptr);
-    static void CInifile::GetCacheStats(u64& files_cached, u64& total_bytes, u64& section_count)
+    static void GetCacheStats(u64& files_cached, u64& total_bytes, u64& section_count)
     {
         total_bytes = 0;
         section_count = 0;
 
-        // __finally releases the lock on an exception, the engine builds without C++ unwinding
+        // RAII guard releases the lock even if the body throws
         CacheCS.Enter();
-        __try
+        struct CacheGuard
+        {
+            xrCriticalSection& cs;
+            ~CacheGuard()
+            {
+                cs.Leave();
+            }
+        } cache_guard{CacheCS};
         {
             files_cached = CachedData.size();
             xr_unordered_flat_set<shared_str> strings;
@@ -177,10 +184,6 @@ public:
             }
             for (const auto& s : strings)
                 total_bytes += s.size();
-        }
-        __finally
-        {
-            CacheCS.Leave();
         }
     }
 

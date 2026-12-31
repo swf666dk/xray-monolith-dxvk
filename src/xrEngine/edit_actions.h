@@ -8,9 +8,11 @@
 #ifndef EDIT_ACTIONS_H_INCLUDED
 #define EDIT_ACTIONS_H_INCLUDED
 
+#include "line_edit_control.h"
+
 namespace text_editor
 {
-    enum key_state;
+    enum key_state : unsigned int;
     class line_edit_control;
 
     class base : private xray::noncopyable

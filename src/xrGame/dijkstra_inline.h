@@ -8,41 +8,41 @@
 
 #pragma once
 
-#define TEMPLATE_SPECIALIZATION                                                                                           \
-    template <                                                                                                            \
-        typename _dist_type,                                                                                              \
-        typename _priority_queue,                                                                                         \
-        typename _vertex_manager,                                                                                         \
-        typename _vertex_allocator,                                                                                       \
-        bool euclidian_heuristics,                                                                                        \
-        typename _data_storage_base,                                                                                      \
-        template <typename _T> class _vertex,                                                                             \
-        template <                                                                                                        \
-            typename _1,                                                                                                  \
-            typename _2> class _builder_allocator_constructor,                                                            \
-        template <                                                                                                        \
-            typename _1,                                                                                                  \
-            typename _2,                                                                                                  \
-            typename _3,                                                                                                  \
-            template <                                                                                                    \
-                typename _1,                                                                                              \
-                typename _2> class _4> class _manager_builder_allocator_constructor,                                      \
-        template <                                                                                                        \
-            typename _algorithm,                                                                                          \
-            typename _manager,                                                                                            \
-            typename _builder,                                                                                            \
-            typename _allocator,                                                                                          \
-            template <typename _T> class _vertex,                                                                         \
-            template <                                                                                                    \
-                typename _1,                                                                                              \
-                typename _2> class _builder_allocator_constructor,                                                        \
-            template <                                                                                                    \
-                typename _1,                                                                                              \
-                typename _2,                                                                                              \
-                typename _3,                                                                                              \
-                template <                                                                                                \
-                    typename _1,                                                                                          \
-                    typename _2> class _4> class _manager_builder_allocator_constructor> class _data_storage_constructor, \
+#define TEMPLATE_SPECIALIZATION                                                                  \
+    template <                                                                                   \
+        typename _dist_type,                                                                     \
+        typename _priority_queue,                                                                \
+        typename _vertex_manager,                                                                \
+        typename _vertex_allocator,                                                              \
+        bool euclidian_heuristics,                                                               \
+        typename _data_storage_base,                                                             \
+        template <typename _T> class _vertex,                                                    \
+        template <                                                                               \
+            typename _B1,                                                                        \
+            typename _B2> class _builder_allocator_constructor,                                  \
+        template <                                                                               \
+            typename _M1,                                                                        \
+            typename _M2,                                                                        \
+            typename _M3,                                                                        \
+            template <                                                                           \
+                typename _I1,                                                                    \
+                typename _I2> class _4> class _manager_builder_allocator_constructor,            \
+        template <                                                                               \
+            typename _DSAlg,                                                                     \
+            typename _DSMgr,                                                                     \
+            typename _DSBuilder,                                                                 \
+            typename _DSAllocator,                                                               \
+            template <typename _T> class _DSVertex,                                              \
+            template <                                                                           \
+                typename _DSB1,                                                                  \
+                typename _DSB2> class _DSBAC,                                                    \
+            template <                                                                           \
+                typename _DSM1,                                                                  \
+                typename _DSM2,                                                                  \
+                typename _DSM3,                                                                  \
+                template <                                                                       \
+                    typename _DSI1,                                                              \
+                    typename _DSI2> class _DSI4> class _DSMBAC> class _data_storage_constructor, \
         typename _iteration_type>
 
 #define CSDijkstra CDijkstra<               \

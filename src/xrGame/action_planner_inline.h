@@ -64,20 +64,20 @@ TEMPLATE_SPECIALIZATION
 void CPlanner::update()
 {
     m_solving = true;
-    solve();
+    this->solve();
     m_solving = false;
 
 #ifdef LOG_ACTION
     // printing solution
     if (m_use_log)
     {
-        if (m_solution_changed)
+        if (this->m_solution_changed)
         {
             show_current_world_state();
             show_target_world_state();
             Msg("%6d : Solution for object %s [%d vertices searched]", Device.dwTimeGlobal, object_name(), ai().graph_engine().solver_algorithm().data_storage().get_visited_node_count());
-            for (int i = 0; i < (int)solution().size(); ++i)
-                Msg("%s", action2string(solution()[i]));
+            for (int i = 0; i < (int)this->solution().size(); ++i)
+                Msg("%s", action2string(this->solution()[i]));
         }
     }
 #endif
@@ -85,7 +85,7 @@ void CPlanner::update()
     bool bDbgAct = Core.ParamsData.test(ECoreParams::dbgact);
 
 #ifdef LOG_ACTION
-    if (m_failed)
+    if (this->m_failed)
     {
         // printing current world state
         show();
@@ -95,23 +95,23 @@ void CPlanner::update()
         show_target_world_state();
     }
 #else
-    if (bDbgAct && m_failed)
+    if (bDbgAct && this->m_failed)
         Msg("!ERROR: there is no action sequence, which can transfer current world state to the target one. action[%s]",
             initialized() ? current_action().m_action_name : "<none>");
 #endif
 
-    THROW(!solution().empty());
+    THROW(!this->solution().empty());
     //Alundaio:
-    if (solution().empty())
+    if (this->solution().empty())
         return;
     //-Alundaio
 
     if (initialized())
     {
-        if (current_action_id() != solution().front() && allow_action_switch(current_action_id(), solution().front()))
+        if (current_action_id() != this->solution().front() && allow_action_switch(current_action_id(), this->solution().front()))
         {
             current_action().finalize();
-            m_current_action_id = solution().front();
+            m_current_action_id = this->solution().front();
             //Alundaio: More detailed logging for initializing action
             if (bDbgAct == true)
                 Msg("DEBUG: Action [%s] initializing", current_action().m_action_name);
@@ -121,7 +121,7 @@ void CPlanner::update()
     else
     {
         m_initialized = true;
-        m_current_action_id = solution().front();
+        m_current_action_id = this->solution().front();
         //Alundaio: More detailed logging for initializing action
         if (bDbgAct == true)
             Msg("DEBUG: Action [%s] initializing", current_action().m_action_name);
@@ -147,7 +147,7 @@ IC void CPlanner::finalize()
 TEMPLATE_SPECIALIZATION
 IC typename CPlanner::COperator& CPlanner::action(const _action_id_type& action_id)
 {
-    return (*get_operator(action_id));
+    return (*this->get_operator(action_id));
 }
 
 TEMPLATE_SPECIALIZATION
@@ -378,15 +378,15 @@ TEMPLATE_SPECIALIZATION
 IC void CPlanner::save(NET_Packet& packet)
 {
     {
-        EVALUATORS::iterator I = m_evaluators.begin();
-        EVALUATORS::iterator E = m_evaluators.end();
+        typename CPlanner::EVALUATORS::iterator I = this->m_evaluators.begin();
+        typename CPlanner::EVALUATORS::iterator E = this->m_evaluators.end();
         for (; I != E; ++I)
             (*I).second->save(packet);
     }
 
     {
-        OPERATOR_VECTOR::iterator I = m_operators.begin();
-        OPERATOR_VECTOR::iterator E = m_operators.end();
+        typename CPlanner::OPERATOR_VECTOR::iterator I = this->m_operators.begin();
+        typename CPlanner::OPERATOR_VECTOR::iterator E = this->m_operators.end();
         for (; I != E; ++I)
             (*I).m_operator->save(packet);
     }
@@ -408,15 +408,15 @@ TEMPLATE_SPECIALIZATION
 IC void CPlanner::load(IReader& packet)
 {
     {
-        EVALUATORS::iterator I = m_evaluators.begin();
-        EVALUATORS::iterator E = m_evaluators.end();
+        typename CPlanner::EVALUATORS::iterator I = this->m_evaluators.begin();
+        typename CPlanner::EVALUATORS::iterator E = this->m_evaluators.end();
         for (; I != E; ++I)
             (*I).second->load(packet);
     }
 
     {
-        OPERATOR_VECTOR::iterator I = m_operators.begin();
-        OPERATOR_VECTOR::iterator E = m_operators.end();
+        typename CPlanner::OPERATOR_VECTOR::iterator I = this->m_operators.begin();
+        typename CPlanner::OPERATOR_VECTOR::iterator E = this->m_operators.end();
         for (; I != E; ++I)
             (*I).m_operator->load(packet);
     }

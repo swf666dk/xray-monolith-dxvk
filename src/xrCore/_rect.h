@@ -236,7 +236,7 @@ typedef _rect<int> Irect;
 template <class T>
 BOOL _valid(const _rect<T>& m)
 {
-    return lt._valid() && rb._valid();
+    return m.lt.x <= m.rb.x && m.lt.y <= m.rb.y;
 }
 
 #endif

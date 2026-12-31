@@ -75,7 +75,7 @@ IC void CHashFixedVertexManager::add_closed(CGraphVertex& vertex)
 }
 
 TEMPLATE_SPECIALIZATION
-IC typename CHashFixedVertexManager::_path_id_type CHashFixedVertexManager::current_path_id() const
+IC _path_id_type CHashFixedVertexManager::current_path_id() const
 {
     return (m_current_path_id);
 }
@@ -152,15 +152,15 @@ IC typename CHashFixedVertexManager::CGraphVertex& CHashFixedVertexManager::crea
     vertex.index() = vertex_id;
 
     u32 index = hash_index(vertex_id);
-    CGraphIndexVertex* _vertex = m_hash[index];
-    if (!_vertex || (_vertex->m_path_id != current_path_id()) || (_vertex->m_hash != index))
-        _vertex = 0;
+    CGraphIndexVertex* prev_vertex = m_hash[index];
+    if (!prev_vertex || (prev_vertex->m_path_id != current_path_id()) || (prev_vertex->m_hash != index))
+        prev_vertex = 0;
 
     m_hash[index] = index_vertex;
-    index_vertex->m_next = _vertex;
+    index_vertex->m_next = prev_vertex;
     index_vertex->m_prev = 0;
-    if (_vertex)
-        _vertex->m_prev = index_vertex;
+    if (prev_vertex)
+        prev_vertex->m_prev = index_vertex;
     index_vertex->m_hash = index;
     return (vertex);
 }

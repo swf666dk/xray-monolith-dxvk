@@ -8,7 +8,7 @@
 
 #include "stdafx.h"
 #include "rat_state_manager.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 #include "rat_state_base.h"
 
 rat_state_manager::rat_state_manager() : m_object(0),

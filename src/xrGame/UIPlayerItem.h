@@ -7,8 +7,8 @@
 
 #include "game_cl_base.h"
 #include "string_table.h"
-#include "level.h"
-#include "associative_vector.h"
+#include "Level.h"
+#include "../xrServerEntities/associative_vector.h"
 
 class UITeamState;
 class UITeamPanels; //for switching teams

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #pragma hdrstop
-#include "detailmodel.h"
+#include "DetailModel.h"
 #include "DetailManager.h"
 
 #if defined(USE_DX11)
@@ -171,7 +171,7 @@ void CDetail::Load(IReader* S)
 }
 
 #ifndef _EDITOR
-#include "xrstripify.h"
+#include "xrStripify.h"
 
 void CDetail::Optimize()
 {

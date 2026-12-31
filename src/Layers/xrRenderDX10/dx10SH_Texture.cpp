@@ -7,7 +7,7 @@
 void fix_texture_name(LPSTR fn);
 
 #ifndef _EDITOR
-#include "../../xrEngine/render.h"
+#include "../../xrEngine/Render.h"
 #endif
 
 #include "../../xrEngine/tntQAVI.h"

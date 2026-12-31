@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../xrphysics/iphysics_scripted.h"
-#include "../xrphysics/iphworld.h"
-#include "script_export_space.h"
+#include "../xrPhysics/iphysics_scripted.h"
+#include "../xrPhysics/IPHWorld.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CPHCondition;
 class CPHAction;

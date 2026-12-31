@@ -1,5 +1,5 @@
-#include "pch_script.h"
-#include "weaponsvu.h"
+#include "../xrServerEntities/pch_script.h"
+#include "WeaponSVU.h"
 
 CWeaponSVU::CWeaponSVU(void)
 {

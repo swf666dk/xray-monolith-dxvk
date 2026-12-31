@@ -8,18 +8,18 @@
 
 #pragma once
 
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 #include "base_client_classes.h"
-#include "../xrEngine/engineapi.h"
-#include "../xrcdb/ispatial.h"
-#include "../xrEngine/isheduled.h"
-#include "../xrEngine/irenderable.h"
-#include "../xrEngine/icollidable.h"
+#include "../xrEngine/EngineAPI.h"
+#include "../xrCDB/ISpatial.h"
+#include "../xrEngine/ISheduled.h"
+#include "../xrEngine/IRenderable.h"
+#include "../xrEngine/ICollidable.h"
 #include "../xrEngine/xr_object.h"
-#include "entity.h"
+#include "Entity.h"
 #include "ai_space.h"
-#include "script_engine.h"
-#include "xrServer_Object_Base.h"
+#include "../xrServerEntities/script_engine.h"
+#include "../xrServerEntities/xrServer_Object_Base.h"
 
 #pragma warning(push)
 #pragma warning(disable : 4584)

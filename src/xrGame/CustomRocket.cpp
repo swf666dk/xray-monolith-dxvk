@@ -4,23 +4,23 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "customrocket.h"
+#include "CustomRocket.h"
 #include "ParticlesObject.h"
-#include "../xrphysics/PhysicsShell.h"
-#include "../xrphysics/extendedgeom.h"
-#include "../xrphysics/calculatetriangle.h"
-#include "../xrphysics/tri-colliderknoopc/dctriangle.h"
+#include "../xrPhysics/PhysicsShell.h"
+#include "../xrPhysics/ExtendedGeom.h"
+#include "../xrPhysics/CalculateTriangle.h"
+#include "../xrPhysics/tri-colliderknoopc/dcTriangle.h"
 
-#include "level.h"
-#include "xrMessages.h"
-#include "../xrEngine/gamemtllib.h"
+#include "Level.h"
+#include "../xrServerEntities/xrMessages.h"
+#include "../xrEngine/GameMtlLib.h"
 //#include "tri-colliderknoopc/dTriList.h"
 #include "../Include/xrRender/RenderVisual.h"
 //#include "CalculateTriangle.h"
-#include "actor.h"
+#include "Actor.h"
 #ifdef DEBUG
 #include "PHDebug.h"
-#include "game_base_space.h"
+#include "../xrServerEntities/game_base_space.h"
 #endif
 
 extern ENGINE_API bool g_dedicated_server;

@@ -1,7 +1,7 @@
 #pragma once
-#include "object_interfaces.h"
+#include "../xrServerEntities/object_interfaces.h"
 #include "map_location_defs.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CMapLocationWrapper;
 class CInventoryOwner;

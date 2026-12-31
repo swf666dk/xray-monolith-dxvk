@@ -6,13 +6,13 @@
 //	Description : XRay Script game object script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_game_object.h"
 #include "game_object_space.h"
-#include "script_ini_file.h"
+#include "../xrServerEntities/script_ini_file.h"
 #include "sight_manager_space.h"
 #include "ai/monsters/state_defs.h"
-#include "inventory_space.h"
+#include "../xrServerEntities/inventory_space.h"
 
 using namespace luabind;
 
@@ -20,7 +20,7 @@ extern class_<CScriptGameObject> script_register_game_object1(class_<CScriptGame
 extern class_<CScriptGameObject> script_register_game_object2(class_<CScriptGameObject>&&);
 extern class_<CScriptGameObject> script_register_game_object_trader(class_<CScriptGameObject>&&);
 
-// Name tags for the mutant-reader enum exports; each value is a literal with its engine source beside it.
+// Name tags for the mutant-reader enum exports : int; each value is a literal with its engine source beside it.
 namespace
 {
     struct chimera_attack_phase_tag

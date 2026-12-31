@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "file_transfer.h"
 #include "Level.h"
 #include "xrServer.h"

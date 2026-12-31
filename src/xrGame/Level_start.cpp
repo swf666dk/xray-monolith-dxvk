@@ -1,14 +1,14 @@
 #include "stdafx.h"
-#include "level.h"
+#include "Level.h"
 #include "Level_Bullet_Manager.h"
-#include "xrserver.h"
+#include "xrServer.h"
 #include "game_cl_base.h"
-#include "xrmessages.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "xrGameSpyServer.h"
 #include "../xrEngine/x_ray.h"
 #include "../xrEngine/device.h"
 #include "../xrEngine/IGame_Persistent.h"
-#include "../xrEngine/xr_ioconsole.h"
+#include "../xrEngine/XR_IOConsole.h"
 #include "MainMenu.h"
 #include "string_table.h"
 #include "UIGameCustom.h"
@@ -266,12 +266,22 @@ bool CLevel::net_start6()
 
     if (net_start_result_total)
     {
-        if (strstr(Core.Params, "-$"))
+        if (LPCSTR startupCommand = strstr(Core.Params, "-$"))
         {
-            string256 buf, cmd, param;
-            sscanf(strstr(Core.Params, "-$") + 2, "%[^ ] %[^ ] ", cmd, param);
-            strconcat(sizeof(buf), buf, cmd, " ", param);
-            Console->Execute(buf);
+            LPCSTR p = startupCommand + 2;
+            while (*p == ' ' || *p == '\t')
+                ++p;
+            string256 cmd = {};
+            string256 param = {};
+            if (sscanf(p, "%255s %255s", cmd, param) >= 1)
+            {
+                string512 buf;
+                if (param[0])
+                    strconcat(sizeof(buf), buf, cmd, " ", param);
+                else
+                    xr_strcpy(buf, cmd);
+                Console->Execute(buf);
+            }
         }
     }
     else

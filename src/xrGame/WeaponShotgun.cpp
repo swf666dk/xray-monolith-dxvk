@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "weaponshotgun.h"
-#include "entity.h"
+#include "WeaponShotgun.h"
+#include "Entity.h"
 #include "xr_level_controller.h"
-#include "inventory.h"
-#include "level.h"
-#include "actor.h"
+#include "Inventory.h"
+#include "Level.h"
+#include "Actor.h"
 #include "script_game_object.h"
 
 int g_shotgun_finish_shell_on_cancel = 0;

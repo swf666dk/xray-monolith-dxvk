@@ -49,7 +49,7 @@
 #include "core/device.h"
 #include "core/helpers.h"
 #include "core/logging.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 #include "threads.h"
 #include "vector.h"
 

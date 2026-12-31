@@ -10,8 +10,8 @@ class CUIBuyWnd;
 typedef CUIBuyWnd BUY_WND_TYPE;
 #endif
 
-#include "associative_vector.h"
-#include "restrictions.h"
+#include "../../xrServerEntities/associative_vector.h"
+#include "Restrictions.h"
 
 struct string_lex_less
 {

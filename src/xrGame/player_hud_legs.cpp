@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "player_hud_legs.h"
 #include "player_hud.h"
-#include "actor.h"
+#include "Actor.h"
 #include "inventory_item.h"
 #include "Inventory.h"
 #include "../Include/xrRender/Kinematics.h"
@@ -9,7 +9,7 @@
 #include "../xrEngine/FDemoRecord.h"
 #include "../xrEngine/CameraBase.h"
 #include "ai_space.h"
-#include "script_engine.h"
+#include "../xrServerEntities/script_engine.h"
 
 BOOL g_legs_enabled = FALSE;
 float legs_fwd_offset = -0.5f;

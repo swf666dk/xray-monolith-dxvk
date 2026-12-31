@@ -70,7 +70,7 @@
 #include "event.h"
 #include "filter.h"
 #include "opthelpers.h"
-#include "ringbuffer.h"
+#include "../../../xrCore/RingBuffer.h"
 #include "threads.h"
 
 #ifdef ALSOFT_EAX

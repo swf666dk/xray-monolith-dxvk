@@ -7,14 +7,14 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #include "pch_script.h"
-#include "xrServer_Objects_ALife_Smartcovers.h"
+#include "xrServer_Objects_Alife_Smartcovers.h"
 
 #ifndef AI_COMPILER
 #include "character_info.h"
 #endif // AI_COMPILER
 
 #ifdef XRSE_FACTORY_EXPORTS
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 #include "script_engine.h"
 #pragma warning(push)
 #pragma warning(disable : 4995)

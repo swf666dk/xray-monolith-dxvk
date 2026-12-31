@@ -16,7 +16,7 @@
 #endif
 
 // Select platform
-#ifdef _MSC_VER
+#if defined(_MSC_VER) || defined(__GNUC__) || defined(__clang__)
 #define M_VISUAL
 #endif
 #ifdef __BORLANDC__
@@ -177,6 +177,11 @@ IC float _inertion(float _val_cur, float _val_trgt, float _friction)
 template <class T>
 struct _quaternion;
 
+// _flags.h pulls in magic_enum and standard library headers; keep it outside
+// the packed section so libstdc++ templates are not parsed with pack(1)
+// (which causes ODR/ABI mismatches for std::function across TUs).
+#include "_flags.h"
+
 #pragma pack(push)
 #pragma pack(1)
 
@@ -199,7 +204,6 @@ struct _quaternion;
 #include "_compressed_normal.h"
 #include "_plane.h"
 #include "_plane2.h"
-#include "_flags.h"
 #ifdef DEBUG
 #include "dump_string.h"
 #endif

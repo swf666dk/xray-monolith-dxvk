@@ -8,7 +8,7 @@
 
 #include "stdafx.h"
 #include "car_memory.h"
-#include "car.h"
+#include "Car.h"
 
 car_memory::car_memory(CCar* object) : inherited(
                                            object,
@@ -30,7 +30,7 @@ void car_memory::reload(LPCSTR section)
     m_far_plane = pSettings->r_float(section, "view_far_plane");
 }
 
-#include "actor.h"
+#include "Actor.h"
 
 bool car_memory::feel_vision_isRelevant(CObject* object)
 {

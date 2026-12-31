@@ -6,46 +6,46 @@
 //	Description : Script game object class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_game_object.h"
 #include "script_game_object_impl.h"
 #include "script_entity_action.h"
 #include "ai_space.h"
-#include "script_engine.h"
+#include "../xrServerEntities/script_engine.h"
 #include "script_entity.h"
-#include "physicsshellholder.h"
+#include "PhysicsShellHolder.h"
 #include "helicopter.h"
 #include "holder_custom.h"
-#include "inventoryowner.h"
+#include "InventoryOwner.h"
 #include "movement_manager.h"
 #include "entity_alive.h"
-#include "weaponmagazined.h"
-#include "xrmessages.h"
-#include "inventory.h"
-#include "script_ini_file.h"
+#include "WeaponMagazined.h"
+#include "../xrServerEntities/xrMessages.h"
+#include "Inventory.h"
+#include "../xrServerEntities/script_ini_file.h"
 #include "../Include/xrRender/Kinematics.h"
 #include "HangingLamp.h"
 #include "patrol_path_manager.h"
 #include "ai_object_location.h"
-#include "custommonster.h"
-#include "entitycondition.h"
+#include "CustomMonster.h"
+#include "EntityCondition.h"
 #include "space_restrictor.h"
 #include "detail_path_manager.h"
 #include "level_graph.h"
-#include "actor.h"
+#include "Actor.h"
 #include "actor_memory.h"
 #include "visual_memory_manager.h"
 #include "smart_cover_object.h"
 #include "smart_cover.h"
 #include "smart_cover_description.h"
 #include "physics_shell_scripted.h"
-#include "ai\phantom\phantom.h"
+#include "ai/phantom/phantom.h"
 
 #include "UIGameSP.h"
-#include "uigamecustom.h"
+#include "UIGameCustom.h"
 #include "ui/UIActorMenu.h"
 #include "InventoryBox.h"
-#include "Pda.h"
+#include "PDA.h"
 #include "player_hud.h"
 #include "script_attachment_manager.h"
 #include "CustomDevice.h"
@@ -53,7 +53,7 @@
 #include "ph_shell_interface.h"
 #include "alife_simulator.h"
 #include "alife_object_registry.h"
-#include "xrServer_Objects_ALife_Items.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
 
 class CScriptBinderObject;
 
@@ -1520,14 +1520,18 @@ void CScriptGameObject::IterateAttachments(::luabind::functor<bool> functor)
 CGameObject& CScriptGameObject::object() const
 {
 #ifdef DEBUG
+#ifdef _MSC_VER
     __try
     {
+#endif
         if (m_game_object && m_game_object->lua_game_object() == this)
             return (*m_game_object);
+#ifdef _MSC_VER
     }
     __except (EXCEPTION_EXECUTE_HANDLER)
     {
     }
+#endif
 
     ai().script_engine().script_log(eLuaMessageTypeError, "you are trying to use a destroyed object [%x]", m_game_object);
     THROW2(m_game_object && m_game_object->lua_game_object() == this, "Probably, you are trying to use a destroyed object!");

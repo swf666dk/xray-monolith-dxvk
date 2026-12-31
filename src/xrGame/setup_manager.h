@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 template <
     typename _action_type,
@@ -16,7 +16,7 @@ template <
     typename _action_id_type>
 class CSetupManager
 {
-private:
+public:
     typedef std::pair<_action_id_type, _action_type*> setup_pair;
     typedef xr_vector<setup_pair> setup_actions;
 

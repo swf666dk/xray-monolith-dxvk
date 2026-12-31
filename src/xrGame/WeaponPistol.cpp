@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "weaponpistol.h"
-#include "actor.h"
+#include "WeaponPistol.h"
+#include "Actor.h"
 
 CWeaponPistol::CWeaponPistol()
 {

@@ -6,7 +6,7 @@
 //	Description : Server objects
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #pragma hdrstop
 #pragma pack(push, 4)
 

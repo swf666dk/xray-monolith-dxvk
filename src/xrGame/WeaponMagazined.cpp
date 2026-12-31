@@ -1,18 +1,18 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 
 #include "WeaponMagazined.h"
-#include "actor.h"
+#include "Actor.h"
 #include "Scope.h"
 #include "Silencer.h"
 #include "GrenadeLauncher.h"
-#include "inventory.h"
+#include "Inventory.h"
 #include "InventoryOwner.h"
-#include "xrserver_objects_alife_items.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
 #include "ActorEffector.h"
 #include "EffectorZoomInertion.h"
 #include "xr_level_controller.h"
 #include "UIGameCustom.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 #include "string_table.h"
 #include "MPPlayersBag.h"
 #include "ui/UIXmlInit.h"
@@ -1069,7 +1069,7 @@ void CWeaponMagazined::switch2_Idle()
 }
 
 #ifdef DEBUG
-#include "ai\stalker\ai_stalker.h"
+#include "ai/stalker/ai_stalker.h"
 #include "object_handler_planner.h"
 #endif
 void CWeaponMagazined::switch2_Fire()
@@ -1316,7 +1316,7 @@ bool CWeaponMagazined::TryPlayAnimBore()
 void CWeaponMagazined::PlayAnimIdleSprint()
 {
     iAmmoElapsed == 0 && HudAnimationExist("anm_idle_sprint_empty")
-        ? PlayHUDMotion("anm_idle_sprint_empty", TRUE, NULL, GetState())
+        ? (void)PlayHUDMotion("anm_idle_sprint_empty", TRUE, NULL, GetState())
         : inherited::PlayAnimIdleSprint();
 }
 
@@ -1325,7 +1325,7 @@ void CWeaponMagazined::PlayAnimIdleMoving()
     bool bAccelerated = isActorAccelerated(Actor()->MovingState(), IsZoomed());
 
     iAmmoElapsed == 0 && HudAnimationExist("anm_idle_moving_empty")
-        ? PlayHUDMotion("anm_idle_moving_empty", TRUE, NULL, GetState(), bAccelerated ? 1.f : .75f)
+        ? (void)PlayHUDMotion("anm_idle_moving_empty", TRUE, NULL, GetState(), bAccelerated ? 1.f : .75f)
         : inherited::PlayAnimIdleMoving();
 }
 

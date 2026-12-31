@@ -6,18 +6,18 @@
 //	Description : Stalker combat action classes
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "stalker_combat_actions.h"
 #include "ai/stalker/ai_stalker.h"
 #include "script_game_object.h"
 
 extern BOOL g_ai_move_to_cover_run;
 #include "stalker_decision_space.h"
-#include "inventory.h"
+#include "Inventory.h"
 #include "cover_evaluators.h"
 #include "cover_point.h"
 #include "cover_manager.h"
-#include "missile.h"
+#include "Missile.h"
 #include "stalker_movement_restriction.h"
 #include "movement_manager_space.h"
 #include "detail_path_manager_space.h"
@@ -33,10 +33,10 @@ extern BOOL g_ai_move_to_cover_run;
 #include "agent_location_manager.h"
 #include "danger_cover_location.h"
 #include "ai/stalker/ai_stalker_space.h"
-#include "weapon.h"
+#include "Weapon.h"
 #include "danger_manager.h"
 #include "detail_path_manager.h"
-#include "weaponmagazined.h"
+#include "WeaponMagazined.h"
 #include "stalker_animation_manager.h"
 #include "hit_memory_manager.h"
 #include "level_path_manager.h"

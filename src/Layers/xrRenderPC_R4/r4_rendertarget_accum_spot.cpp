@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "../xrRender/du_cone.h"
-#include "..\xrRender\CHudInitializer.h"
+#include "../xrRender/CHudInitializer.h"
 
 // Keep the worker eligibility check and the draw on the same shader permutation.
 struct CRenderTarget::SpotShader

@@ -3,34 +3,34 @@
 //	Last updated: 13/08/2015
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
-#include "inventory.h"
-#include "actor.h"
+#include "../xrServerEntities/pch_script.h"
+#include "Inventory.h"
+#include "Actor.h"
 #include "../xrEngine/CameraBase.h"
 #include "CustomOutfit.h"
 #include "trade.h"
-#include "weapon.h"
+#include "Weapon.h"
 
 #include "ui/UIInventoryUtilities.h"
 #include "ui/UIActorMenu.h"
 
 #include "eatable_item.h"
-#include "script_engine.h"
-#include "xrmessages.h"
+#include "../xrServerEntities/script_engine.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "xr_level_controller.h"
-#include "level.h"
+#include "Level.h"
 #include "ai_space.h"
-#include "entitycondition.h"
-#include "game_base_space.h"
-#include "uigamecustom.h"
-#include "clsid_game.h"
+#include "EntityCondition.h"
+#include "../xrServerEntities/game_base_space.h"
+#include "UIGameCustom.h"
+#include "../xrServerEntities/clsid_game.h"
 #include "static_cast_checked.hpp"
 #include "player_hud.h"
 #include "PDA.h"
 
 using namespace InventoryUtilities;
 //Alundaio
-#include "../../xrServerEntities/script_engine.h"
+#include "../xrServerEntities/script_engine.h"
 
 //-Alundaio
 

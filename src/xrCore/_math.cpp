@@ -337,6 +337,7 @@ void _initialize_cpu_thread()
         _MM_SET_FLUSH_ZERO_MODE(_MM_FLUSH_ZERO_ON);
         if (_denormals_are_zero_supported)
         {
+#ifdef _WIN32
             __try
             {
                 _MM_SET_DENORMALS_ZERO_MODE(_MM_DENORMALS_ZERO_ON);
@@ -345,6 +346,9 @@ void _initialize_cpu_thread()
             {
                 _denormals_are_zero_supported = FALSE;
             }
+#else
+            _MM_SET_DENORMALS_ZERO_MODE(_MM_DENORMALS_ZERO_ON);
+#endif
         }
     }
 }
@@ -361,6 +365,7 @@ struct THREAD_NAME
 
 void thread_name(const char* name)
 {
+#ifdef _WIN32
     THREAD_NAME tn;
     tn.dwType = 0x1000;
     tn.szName = name;
@@ -373,6 +378,15 @@ void thread_name(const char* name)
     __except (EXCEPTION_CONTINUE_EXECUTION)
     {
     }
+#else
+    if (name)
+    {
+        char truncated[16];
+        strncpy(truncated, name, 15);
+        truncated[15] = 0;
+        pthread_setname_np(pthread_self(), truncated);
+    }
+#endif
 }
 #pragma pack(pop)
 

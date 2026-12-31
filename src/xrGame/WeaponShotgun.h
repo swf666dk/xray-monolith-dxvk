@@ -1,7 +1,7 @@
 #pragma once
 
-#include "weaponcustompistol.h"
-#include "script_export_space.h"
+#include "WeaponCustomPistol.h"
+#include "../xrServerEntities/script_export_space.h"
 
 extern int g_shotgun_finish_shell_on_cancel;
 

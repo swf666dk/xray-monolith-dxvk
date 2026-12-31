@@ -31,7 +31,7 @@
 #include "core/device.h"
 #include "core/logging.h"
 #include "dynload.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 
 #include <portaudio.h>
 

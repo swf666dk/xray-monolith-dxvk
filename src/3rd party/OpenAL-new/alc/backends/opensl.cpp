@@ -38,7 +38,7 @@
 #include "core/helpers.h"
 #include "core/logging.h"
 #include "opthelpers.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 #include "threads.h"
 
 #include <SLES/OpenSLES.h>

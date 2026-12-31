@@ -9,7 +9,6 @@
 class ENGINE_API CGameFont
 {
     friend class dxFontRender;
-
 public:
     enum EAligment
     {
@@ -140,9 +139,7 @@ public:
         strings.clear();
     };
 
-#ifdef DEBUG
     shared_str m_font_name;
-#endif
 };
 
 // Resolves which atlas key of `section` to load for the current Device.dwHeight.

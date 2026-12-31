@@ -126,6 +126,7 @@ UINT_PTR CALLBACK OFNHookProcOldStyle(HWND, UINT, WPARAM, LPARAM)
     return 0;
 }
 
+#ifdef _WIN32
 bool EFS_Utils::GetOpenNameInternal(LPCSTR initial, LPSTR buffer, int sz_buf, bool bMulti, LPCSTR offset,
                                     int start_flt_ext)
 {
@@ -286,6 +287,18 @@ bool EFS_Utils::GetSaveName(LPCSTR initial, string_path& buffer, LPCSTR offset, 
     strlwr(buffer);
     return bRes;
 }
+
+#else
+bool EFS_Utils::GetOpenNameInternal(LPCSTR, LPSTR, int, bool, LPCSTR, int)
+{
+    return false;
+}
+
+bool EFS_Utils::GetSaveName(LPCSTR, string_path&, LPCSTR, int)
+{
+    return false;
+}
+#endif // _WIN32
 
 //----------------------------------------------------
 LPCSTR EFS_Utils::AppendFolderToName(LPSTR tex_name, u32 const tex_name_size, int depth, BOOL full_name)

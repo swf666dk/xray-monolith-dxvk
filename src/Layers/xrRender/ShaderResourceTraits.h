@@ -125,11 +125,11 @@ inline resptr_core<T, resptr_base<T>> CResourceManager::CreateShader(const char*
     using ref_sh = resptr_core<T, resptr_base<T>>;
     // compile under compileGuard only, so creationGuard users (render thread) don't wait for D3DCompile
     xrCriticalSectionGuard compile_guard(compileGuard);
-    ShaderTypeTraits<T>::MapType& sh_map = GetShaderMap<ShaderTypeTraits<T>::MapType>();
+    typename ShaderTypeTraits<T>::MapType& sh_map = GetShaderMap<typename ShaderTypeTraits<T>::MapType>();
     LPSTR N = LPSTR(name);
     {
         xrCriticalSectionGuard guard(creationGuard);
-        ShaderTypeTraits<T>::MapType::iterator I = sh_map.find(N);
+        typename ShaderTypeTraits<T>::MapType::iterator I = sh_map.find(N);
         if (I != sh_map.end() && I->second->try_acquire())
             return ref_sh(I->second, false);
     }
@@ -192,7 +192,7 @@ template <typename T>
 inline void CResourceManager::DestroyShader(const T* sh)
 {
     xrCriticalSectionGuard guard(creationGuard);
-    ShaderTypeTraits<T>::MapType& sh_map = GetShaderMap<ShaderTypeTraits<T>::MapType>();
+    typename ShaderTypeTraits<T>::MapType& sh_map = GetShaderMap<typename ShaderTypeTraits<T>::MapType>();
 
     if (0 == (sh->dwFlags & xr_resource_flagged::RF_REGISTERED))
         return;

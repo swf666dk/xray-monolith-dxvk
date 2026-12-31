@@ -1,5 +1,5 @@
 #pragma once
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_attachment_manager.h"
 #include "physics_shell_scripted.h"
 

@@ -3,7 +3,7 @@
 // классы для связи диалогов со скриптами
 ///////////////////////////////////////////////////////////////
 
-#include "InfoPortionDefs.h"
+#include "../xrServerEntities/InfoPortionDefs.h"
 
 #ifndef DIALOG_UPGRADE
 #define DIALOG_UPGRADE

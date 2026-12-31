@@ -6,7 +6,7 @@
 //	Description : stalker search enemy action classes
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "stalker_search_actions.h"
 #include "ai/stalker/ai_stalker.h"
 #include "script_game_object.h"

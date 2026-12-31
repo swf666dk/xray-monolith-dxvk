@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #pragma hdrstop
 
 #include "../xrCore/profiler.h"
@@ -99,6 +99,7 @@ typedef struct tagTHREADNAME_INFO
 
 void SetThreadName(DWORD dwThreadID, LPCSTR szThreadName)
 {
+#ifdef _WIN32
     THREADNAME_INFO info;
     {
         info.dwType = 0x1000;
@@ -113,6 +114,11 @@ void SetThreadName(DWORD dwThreadID, LPCSTR szThreadName)
     __except (EXCEPTION_CONTINUE_EXECUTION)
     {
     }
+#else
+    // pthread threads are named in thread_spawn/thread_entry paths.
+    (void)dwThreadID;
+    (void)szThreadName;
+#endif
 }
 
 DWORD ttapi_Init(_processor_info* ID)

@@ -2,7 +2,7 @@
 
 #include "../xrRender/ColorMapManager.h"
 #include "../xrRender/render_context_defs.h"
-#include "../xrRender/light_db.h"
+#include "../xrRender/Light_DB.h"
 #include "../../xrEngine/shader_bus.h"
 class light;
 

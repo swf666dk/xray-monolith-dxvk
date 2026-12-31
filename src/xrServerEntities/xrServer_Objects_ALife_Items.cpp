@@ -6,14 +6,14 @@
 //	Description : Server objects items for ALife simulator
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #include "xrMessages.h"
 #include "xrServer_Objects_ALife_Items.h"
 #include "clsid_game.h"
 #include "object_broker.h"
 
 #ifndef XRGAME_EXPORTS
-#include "bone.h"
+#include "../xrEngine/bone.h"
 #else
 #include "../xrEngine/bone.h"
 #ifdef DEBUG
@@ -21,7 +21,7 @@
 #endif
 #endif
 #ifdef PHPH_DEBUG
-#include "PHDebug.h"
+#include "../xrGame/PHDebug.h"
 #endif
 ////////////////////////////////////////////////////////////////////////////
 // CSE_ALifeInventoryItem

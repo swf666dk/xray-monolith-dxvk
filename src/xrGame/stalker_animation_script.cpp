@@ -6,10 +6,10 @@
 //	Description : Stalker animation manager : script animations
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "stalker_animation_manager.h"
 #include "ai/stalker/ai_stalker.h"
-#include "script_engine.h"
+#include "../xrServerEntities/script_engine.h"
 #include "game_object_space.h"
 #include "script_callback_ex.h"
 #include "ai_space.h"

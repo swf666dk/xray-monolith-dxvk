@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UIPropertiesBox.h"
-#include "../level.h"
+#include "../Level.h"
 #include "UIListBoxItem.h"
 #include "UIXmlInit.h"
-#include "uicursor.h"
+#include "../UICursor.h"
 
 #define OFFSET_X (5.0f)
 #define OFFSET_Y (5.0f)
@@ -148,7 +148,8 @@ CUIPropertiesBox* CUIPropertiesBox::BoxUnderCursor()
 
     Frect r;
     GetAbsoluteRect(r);
-    return r.in(GetUICursor().GetCursorPosition()) ? this : NULL;
+    Fvector2 cursor = GetUICursor().GetCursorPosition();
+    return r.in(cursor) ? this : NULL;
 }
 
 void CUIPropertiesBox::ClearSubmenus()
@@ -353,7 +354,8 @@ void CUIPropertiesBox::Update()
     {
         Frect ir;
         m_active_sub_item->GetAbsoluteRect(ir);
-        bool inside = ir.in(GetUICursor().GetCursorPosition()) || m_active_submenu->BoxUnderCursor();
+        Fvector2 cursor = GetUICursor().GetCursorPosition();
+        bool inside = ir.in(cursor) || m_active_submenu->BoxUnderCursor();
         if (inside)
         {
             m_submenu_close_at = 0;

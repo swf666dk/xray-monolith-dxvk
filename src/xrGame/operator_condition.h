@@ -8,14 +8,22 @@
 
 #pragma once
 
+template <typename T>
+struct xr_cond_type_alias
+{
+    typedef T _condition_type;
+};
+template <typename T>
+struct xr_cond_value_alias
+{
+    typedef T _value_type;
+};
+
 template <
     typename _condition_type,
     typename _value_type>
-class COperatorConditionAbstract
+class COperatorConditionAbstract : public xr_cond_type_alias<_condition_type>, public xr_cond_value_alias<_value_type>
 {
-public:
-    typedef _condition_type _condition_type;
-    typedef _value_type _value_type;
 
 protected:
     typedef COperatorConditionAbstract<_condition_type, _value_type> COperatorCondition;

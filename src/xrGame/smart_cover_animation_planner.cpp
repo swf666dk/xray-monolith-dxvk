@@ -5,7 +5,7 @@
 //	Description : Smart cover planner class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "smart_cover_animation_planner.h"
 #include "script_game_object.h"
 #include "ai/stalker/ai_stalker.h"
@@ -14,7 +14,7 @@
 #include "stalker_property_evaluators.h"
 #include "smart_cover_planner_actions.h"
 #include "smart_cover_loophole_planner_actions.h"
-#include "hit.h"
+#include "Hit.h"
 #include "smart_cover_planner_target_selector.h"
 #include "stalker_animation_manager.h"
 #include "stalker_movement_manager_smart_cover.h"
@@ -23,7 +23,7 @@
 #include "smart_cover_planner_actions.h"
 #include "smart_cover_evaluators.h"
 #include "smart_cover_animation_selector.h"
-#include "clsid_game.h"
+#include "../xrServerEntities/clsid_game.h"
 #include "game_object_space.h"
 
 using smart_cover::animation_planner;

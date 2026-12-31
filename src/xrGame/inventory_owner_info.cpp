@@ -3,17 +3,17 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "InventoryOwner.h"
 #include "GameObject.h"
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "ai_space.h"
 #include "ai_debug.h"
 #include "alife_simulator.h"
 #include "alife_registry_container.h"
 #include "script_game_object.h"
-#include "level.h"
-#include "infoportion.h"
+#include "Level.h"
+#include "InfoPortion.h"
 #include "alife_registry_wrappers.h"
 #include "script_callback_ex.h"
 #include "game_object_space.h"

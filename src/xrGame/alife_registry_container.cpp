@@ -8,8 +8,8 @@
 
 #include "stdafx.h"
 #include "alife_registry_container.h"
-#include "object_interfaces.h"
-#include "alife_space.h"
+#include "../xrServerEntities/object_interfaces.h"
+#include "../xrServerEntities/alife_space.h"
 
 void CALifeRegistryContainer::load(IReader& file_stream)
 {

@@ -6,31 +6,31 @@
 //	Description : Sound memory manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "sound_memory_manager.h"
 #include "memory_manager.h"
 #include "hit_memory_manager.h"
 #include "visual_memory_manager.h"
 #include "enemy_manager.h"
 #include "memory_space_impl.h"
-#include "custommonster.h"
+#include "CustomMonster.h"
 #include "ai_object_location.h"
 #include "level_graph.h"
 #include "sound_user_data_visitor.h"
 #include "agent_manager.h"
 #include "agent_member_manager.h"
 #include "ai/stalker/ai_stalker.h"
-#include "profiler.h"
+#include "../xrCore/profiler.h"
 #include "client_spawn_manager.h"
 #include "../xrEngine/IGame_Persistent.h"
 
 #include "stalker_movement_manager_smart_cover.h"
 #include "movement_manager_space.h"
 #include "stalker_planner.h"
-#include "ai_sounds.h"
+#include "../xrServerEntities/ai_sounds.h"
 
 #ifndef MASTER_GOLD
-#include "actor.h"
+#include "Actor.h"
 #include "ai_debug.h"
 #endif // MASTER_GOLD
 

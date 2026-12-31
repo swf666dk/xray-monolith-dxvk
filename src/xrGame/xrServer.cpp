@@ -2,18 +2,18 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "xrServer.h"
-#include "xrMessages.h"
-#include "xrServer_Objects_ALife_All.h"
-#include "level.h"
+#include "../xrServerEntities/xrMessages.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_All.h"
+#include "Level.h"
 #include "game_cl_base.h"
 #include "game_sv_mp.h"
 #include "game_cl_base_weapon_usage_statistic.h"
 #include "ai_space.h"
 #include "../xrEngine/IGame_Persistent.h"
 #include "string_table.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 #include "../xrEngine/XR_IOConsole.h"
 #include "ui/UIInventoryUtilities.h"

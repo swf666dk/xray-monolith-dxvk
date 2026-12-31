@@ -6,7 +6,7 @@
 //	Description : inventory upgrade UI info window class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../../xrServerEntities/pch_script.h"
 #include "UIInvUpgradeInfo.h"
 #include "../string_table.h"
 #include "../Actor.h"
@@ -17,8 +17,8 @@
 
 #include "UIInvUpgradeProperty.h"
 
-#include "inventory_upgrade.h"
-#include "inventory_upgrade_property.h"
+#include "../inventory_upgrade.h"
+#include "../inventory_upgrade_property.h"
 
 UIInvUpgradeInfo::UIInvUpgradeInfo()
 {

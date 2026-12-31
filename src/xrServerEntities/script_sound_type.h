@@ -10,6 +10,6 @@
 
 #include "script_export_space.h"
 
-enum ESoundTypes;
+enum ESoundTypes : unsigned int;
 
 typedef enum_exporter<ESoundTypes> CScriptSoundType;

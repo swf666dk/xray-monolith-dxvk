@@ -11,7 +11,7 @@
 #ifndef DEDICATED_SERVER_ONLY
 
 #include "object_factory.h"
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 #include "script_engine.h"
 #include "object_item_script.h"
 
@@ -107,9 +107,9 @@ CObjectFactory* get_object_factory()
     return g_object_factory;
 }
 
-#include "inventory_item_object.h"
-#include "Flashlight.h"
-#include "grenadelauncher.h"
+#include "../xrGame/inventory_item_object.h"
+#include "../xrGame/Flashlight.h"
+#include "../xrGame/GrenadeLauncher.h"
 
 #pragma optimize("s", on)
 void CObjectFactory::script_register(lua_State* L)

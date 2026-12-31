@@ -4,6 +4,7 @@ class CUICursor;
 class CUIGameCustom;
 
 #include "ui_defs.h"
+#include "../xrEngine/GameFont.h"
 
 class CDeviceResetNotifier : public pureDeviceReset
 {

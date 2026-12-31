@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "screenshot_server.h"
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "Level.h"
 #include "xrServer.h"
 #include "game_sv_base.h"

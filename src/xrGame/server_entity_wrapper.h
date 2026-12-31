@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "object_interfaces.h"
+#include "../xrServerEntities/object_interfaces.h"
 
 class CSE_Abstract;
 

@@ -65,7 +65,7 @@ LPCSTR file_header = 0;
 
 #ifndef ENGINE_BUILD
 #include "script_engine.h"
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 #else //ENGINE_BUILD
 #define NO_XRGAME_SCRIPT_ENGINE
 #endif //!ENGINE_BUILD
@@ -75,7 +75,7 @@ LPCSTR file_header = 0;
 #endif //!XRGAME_EXPORTS
 
 #ifndef NO_XRGAME_SCRIPT_ENGINE
-#include "ai_debug.h"
+#include "../xrGame/ai_debug.h"
 #endif //!NO_XRGAME_SCRIPT_ENGINE
 
 #ifdef USE_DEBUGGER
@@ -571,12 +571,20 @@ int CScriptStorage::vscript_log(ScriptStorage::ELuaMessageType tLuaMessageType, 
 
     xr_strcpy(S2, S);
     S1 = S2 + xr_strlen(S);
-    int l_iResult = vsprintf(S1, caFormat, marker);
+    va_list markerMsg;
+    va_copy(markerMsg, marker);
+    int l_iResult = vsnprintf(S1, sizeof(S2) - xr_strlen(S), caFormat, markerMsg);
+    va_end(markerMsg);
+    S2[sizeof(S2) - 1] = 0;
     Msg("%s", S2);
 
     xr_strcpy(S2, SS);
     S1 = S2 + xr_strlen(SS);
-    vsprintf(S1, caFormat, marker);
+    va_list markerOut;
+    va_copy(markerOut, marker);
+    vsnprintf(S1, sizeof(S2) - xr_strlen(SS), caFormat, markerOut);
+    va_end(markerOut);
+    S2[sizeof(S2) - 1] = 0;
     xr_strcat(S2, "\r\n");
 
 #ifdef LUA_DEBUG_PRINT //DEBUG
@@ -725,6 +733,7 @@ bool CScriptStorage::load_buffer(lua_State* L, LPCSTR caBuffer, size_t tSize, LP
         LPSTR script = 0;
         bool dynamic_allocation = false;
 
+#ifdef _WIN32
         __try
         {
             if (total_size < 768 * 1024)
@@ -750,6 +759,10 @@ bool CScriptStorage::load_buffer(lua_State* L, LPCSTR caBuffer, size_t tSize, LP
 #endif //#ifdef DEBUG
             dynamic_allocation = true;
         };
+#else
+        script = (LPSTR)Memory.mem_alloc(total_size);
+        dynamic_allocation = true;
+#endif
 
         xr_strcpy(script, total_size, insert);
         CopyMemory(script + str_len, caBuffer, u32(tSize));
@@ -805,7 +818,8 @@ static bool unlocalRegex(xr_set<xr_string>& unlocals, xr_string& s, const std::r
     {
         //Msg("matching local function pattern");
         std::smatch match;
-        std::regex_search(s, match, pattern);
+        std::string s_std(s.c_str());
+        std::regex_search(s_std, match, pattern);
         xr_string variable = std::string(match[group]).c_str();
         if (unlocals.find(variable) != unlocals.end())
         {
@@ -955,7 +969,8 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
             if (std::regex_match(s, pattern))
             {
                 std::smatch match;
-                std::regex_search(s, match, pattern);
+                std::string s_std(s.c_str());
+                std::regex_search(s_std, match, pattern);
                 xr_string m = std::string(match[3]).c_str();
 
                 // strip comments
@@ -964,7 +979,8 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
                 {
                     //Msg("found comments\n");
                     std::smatch noncomments;
-                    std::regex_search(m, noncomments, r);
+                    std::string m_std(m.c_str());
+                    std::regex_search(m_std, noncomments, r);
                     m = std::string(noncomments[1]).c_str();
                 }
 
@@ -989,7 +1005,8 @@ bool CScriptStorage::do_file(LPCSTR caScriptName, LPCSTR caNameSpaceName)
                             {
                                 //Msg("found comments\n");
                                 std::smatch noncomments;
-                                std::regex_search(s, noncomments, r);
+                                std::string s_std(s.c_str());
+                                std::regex_search(s_std, noncomments, r);
                                 s = xr_string((std::string(noncomments[1]) + "= nil " + std::string(noncomments[2])).c_str());
                             }
                             else

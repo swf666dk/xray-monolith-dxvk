@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "../../xrEngine/customhud.h"
+#include "../../xrEngine/CustomHUD.h"
 #if RENDER == R_R4
 #include "FTreeVisual.h"
 #include "../xrRenderPC_R4/TextureBudget.h"
 #endif
-#include "../../xrEngine/igame_persistent.h"
+#include "../../xrEngine/IGame_Persistent.h"
 
 float g_fSCREEN;
 

@@ -2,8 +2,8 @@
 #include "../xrRender/DetailManager.h"
 #include "../xrRender/r__dsgraph_manager.h"
 
-#include "../../xrEngine/igame_persistent.h"
-#include "../../xrEngine/environment.h"
+#include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/Environment.h"
 
 #include "../xrRenderDX10/dx10BufferUtils.h"
 

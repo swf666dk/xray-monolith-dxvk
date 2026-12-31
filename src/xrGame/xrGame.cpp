@@ -7,10 +7,10 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "object_factory.h"
+#include "../xrServerEntities/object_factory.h"
 #include "ui/xrUIXmlParser.h"
 #include "xr_level_controller.h"
-#include "profiler.h"
+#include "../xrCore/profiler.h"
 
 //AVO: lua re-org
 #ifdef USE_LUAJIT_ONE //defined in project props

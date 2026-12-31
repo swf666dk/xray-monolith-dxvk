@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #pragma hdrstop
 
-#include "fs_internal.h"
+#include "FS_internal.h"
 
 #include <functional>
 #include <regex>
@@ -519,7 +519,7 @@ void CInifile::LTXLoad(
     {
         const std::regex& Pattern = GetCachedRegex(PatternString);
         std::smatch MatchResult;
-        xr_string input = InputString.c_str();
+        std::string input = InputString.c_str();
 
         std::regex_search(input, MatchResult, Pattern);
 
@@ -568,8 +568,8 @@ void CInifile::LTXLoad(
 
             _splitpath_s(m_file_name, split_drive, split_drive.GetSize(), split_dir, split_dir.GetSize(), split_name, split_name.GetSize(), NULL, 0);
 
-            xr_string FilePath = xr_string(split_drive) + xr_string(split_dir);
-            xr_string FileName = split_name;
+            xr_string FilePath = xr_string((const char*)split_drive) + xr_string((const char*)split_dir);
+            xr_string FileName((const char*)split_name);
 
             // Collect all files that could potentially be confused as a root file by our mod files
             FS_FileSet AmbiguousFiles;
@@ -627,7 +627,7 @@ void CInifile::LTXLoad(
 
             continue;
         }
-        xr_string currentLine = str;
+        xr_string currentLine((const char*)str);
 
         // Parse comment - single pass instead of multiple strchr calls
         LPSTR comm = strchr(str, ';');
@@ -743,7 +743,7 @@ void CInifile::LTXLoad(
                 currentFileName);
 
             u32 SectionNameStartPos = 3;
-            xr_string SecName = xr_string(str).substr(SectionNameStartPos, strchr(str, ']') - str - SectionNameStartPos).c_str();
+            xr_string SecName = xr_string((const char*)str).substr(SectionNameStartPos, strchr(str, ']') - str - SectionNameStartPos).c_str();
             for (auto i = SecName.begin(); i != SecName.end(); ++i)
             {
                 *i = tolower(*i);
@@ -762,7 +762,7 @@ void CInifile::LTXLoad(
                 currentFileName);
 
             u32 SectionNameStartPos = (isModSection(str) ? 2 : 1);
-            xr_string SecName = xr_string(str).substr(SectionNameStartPos, strchr(str, ']') - str - SectionNameStartPos).c_str();
+            xr_string SecName = xr_string((const char*)str).substr(SectionNameStartPos, strchr(str, ']') - str - SectionNameStartPos).c_str();
             for (auto i = SecName.begin(); i != SecName.end(); ++i)
             {
                 *i = tolower(*i);
@@ -1329,7 +1329,7 @@ void CInifile::Load(IReader* F, LPCSTR path
 
         _splitpath_s(m_file_name, split_drive, split_drive.GetSize(), split_dir, split_dir.GetSize(), split_name, split_name.GetSize(), split_ext, split_ext.GetSize());
 
-        xr_string FileName = xr_string(split_name) + xr_string(split_ext);
+        xr_string FileName = xr_string((const char*)split_name) + xr_string((const char*)split_ext);
         strcpy(currentFileName, FileName.c_str());
     }
 

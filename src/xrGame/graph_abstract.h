@@ -1,3 +1,21 @@
+#ifndef XR_GRAPH_TYPE_ALIASES
+#define XR_GRAPH_TYPE_ALIASES
+template <typename T>
+struct xr_vertex_id_alias
+{
+    typedef T _vertex_id_type;
+};
+template <typename T>
+struct xr_edge_weight_type_alias
+{
+    typedef T _edge_weight_type;
+};
+template <typename T>
+struct xr_vertex_type_alias
+{
+    typedef T _vertex_type;
+};
+#endif
 ////////////////////////////////////////////////////////////////////////////
 //	Module 		: graph_abstract.h
 //	Created 	: 14.01.2004
@@ -10,14 +28,14 @@
 
 #include "graph_vertex.h"
 #include "graph_edge.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 template <
     typename _data_type = xr_empty,
     typename _edge_weight_type = float,
     typename _vertex_id_type = u32,
     typename _edge_data_type = xr_empty>
-class CGraphAbstract
+class CGraphAbstract : public xr_vertex_id_alias<_vertex_id_type>
 {
 public:
     typedef CVertex<
@@ -41,7 +59,6 @@ public:
     typedef typename VERTICES::iterator vertex_iterator;
     typedef typename EDGES::const_iterator const_iterator;
     typedef typename EDGES::iterator iterator;
-    typedef _vertex_id_type _vertex_id_type;
 
 private:
     VERTICES m_vertices;
@@ -85,6 +102,12 @@ class CGraphAbstractSerialize : public CGraphAbstract<_data_type, _edge_weight_t
                                 public IPureSerializeObject<IReader, IWriter>
 {
 public:
+    typedef CGraphAbstract<_data_type, _edge_weight_type, _vertex_id_type> inherited;
+    typedef typename inherited::CVertex CVertex;
+    typedef typename inherited::VERTICES VERTICES;
+    typedef typename inherited::const_vertex_iterator const_vertex_iterator;
+    typedef typename inherited::const_iterator const_iterator;
+
     virtual void save(IWriter& stream);
     virtual void load(IReader& stream);
 };

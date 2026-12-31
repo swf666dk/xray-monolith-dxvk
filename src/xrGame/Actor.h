@@ -1,15 +1,15 @@
 #pragma once
 
-#include "../xrEngine/feel_touch.h"
-#include "../xrEngine/feel_sound.h"
-#include "../xrEngine/iinputreceiver.h"
+#include "../xrEngine/Feel_Touch.h"
+#include "../xrEngine/Feel_Sound.h"
+#include "../xrEngine/IInputReceiver.h"
 #include "../Include/xrRender/KinematicsAnimated.h"
-#include "actor_flags.h"
+#include "Actor_Flags.h"
 #include "actor_defs.h"
 #include "fire_disp_controller.h"
 #include "entity_alive.h"
 #include "PHMovementControl.h"
-#include "../xrphysics/PhysicsShell.h"
+#include "../xrPhysics/PhysicsShell.h"
 #include "InventoryOwner.h"
 #include "../xrEngine/StatGraph.h"
 #include "PhraseDialogManager.h"
@@ -17,7 +17,7 @@
 #include "HUDManager.h"
 
 #include "step_manager.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 
 #include "player_hud_legs.h"
 

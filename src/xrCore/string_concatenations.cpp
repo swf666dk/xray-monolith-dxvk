@@ -88,6 +88,7 @@ namespace xray
 
             void check_stack_overflow(u32 stack_increment)
             {
+#ifdef _WIN32
                 __try
                 {
                     void* p = _alloca(stack_increment);
@@ -97,6 +98,18 @@ namespace xray
                 {
                     _resetstkoflw();
                 }
+#else
+                // POSIX build: probe the requested amount of stack in chunks.
+                volatile char probe[1024];
+                probe[0] = 0;
+                u32 left = stack_increment;
+                while (left > 0)
+                {
+                    volatile char* chunk = (volatile char*)_alloca(left > 4096 ? 4096 : left);
+                    chunk[0] = 0;
+                    left = left > 4096 ? left - 4096 : 0;
+                }
+#endif
             }
 
             void string_tupples::error_process() const

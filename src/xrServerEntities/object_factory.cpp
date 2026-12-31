@@ -6,7 +6,7 @@
 //	Description : Object factory
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #include "object_factory.h"
 #include "object_broker.h"
 

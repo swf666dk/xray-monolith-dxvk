@@ -1,8 +1,8 @@
 #pragma once
 
 #include "space_restrictor.h"
-#include "../xrEngine/feel_touch.h"
-#include "script_export_space.h"
+#include "../xrEngine/Feel_Touch.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CActor;
 class CLAItem;

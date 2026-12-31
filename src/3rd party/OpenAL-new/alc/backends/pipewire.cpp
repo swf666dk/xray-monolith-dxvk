@@ -49,7 +49,7 @@
 #include "core/logging.h"
 #include "dynload.h"
 #include "opthelpers.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 
 /* Ignore warnings caused by PipeWire headers (lots in standard C++ mode). GCC
  * doesn't support ignoring -Weverything, so we have the list the individual

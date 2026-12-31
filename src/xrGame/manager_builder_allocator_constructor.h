@@ -15,8 +15,8 @@ template <
     typename _builder,
     typename _allocator,
     template <
-        typename _builder,
-        typename _allocator> class _builder_allocator_constructor = CBuilderAllocatorConstructor>
+        typename _TBuilder,
+        typename _TAllocator> class _builder_allocator_constructor = CBuilderAllocatorConstructor>
 struct CManagerBuilderAllocatorConstructor
 {
     template <

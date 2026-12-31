@@ -6,10 +6,10 @@
 #define HangingLampH
 #pragma once
 
-#include "gameobject.h"
-#include "physicsshellholder.h"
+#include "GameObject.h"
+#include "PhysicsShellHolder.h"
 #include "PHSkeleton.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 // refs
 class CLAItem;
 class CPhysicsElement;

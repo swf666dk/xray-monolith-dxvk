@@ -2,11 +2,11 @@
 #include "specific_character.h"
 
 #ifdef XRGAME_EXPORTS
-#include "PhraseDialog.h"
-#include "string_table.h"
+#include "../xrGame/PhraseDialog.h"
+#include "../xrGame/string_table.h"
 
-#include "ai_space.h"
-#include "Script_Game_Object.h"
+#include "../xrGame/ai_space.h"
+#include "../xrGame/script_game_object.h"
 
 SSpecificCharacterData::SSpecificCharacterData()
 {
@@ -388,11 +388,14 @@ CInifile& CSpecificCharacter::SupplyIni()
     if (!data()->m_pSupplyIni)
 #pragma warning(push)
 #pragma warning(disable : 4238)
+    {
+        IReader ini_reader(
+            (void*)SupplySpawn(),
+            xr_strlen(SupplySpawn()));
         data()->m_pSupplyIni = xr_new<CInifile>(
-            &IReader(
-                (void*)SupplySpawn(),
-                xr_strlen(SupplySpawn())),
+            &ini_reader,
             FS.get_path("$game_config$")->m_Path);
+    }
 #pragma warning(pop)
     return (*data()->m_pSupplyIni);
 }

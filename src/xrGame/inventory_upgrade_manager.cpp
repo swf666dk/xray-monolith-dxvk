@@ -5,7 +5,7 @@
 //	Description : inventory upgrade manager class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 
 #include "inventory_upgrade_manager.h"
 #include "inventory_upgrade_base.h"

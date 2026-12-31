@@ -5,7 +5,7 @@
 ///////////////////////////////////////////////////////////////
 
 #pragma once
-#include "artefact.h"
+#include "Artefact.h"
 
 class CMercuryBall : public CArtefact
 {
@@ -34,8 +34,8 @@ protected:
 /*
 
 #pragma once
-#include "gameobject.h"
-#include "PhysicsShell.h"
+#include "GameObject.h"
+#include "../xrPhysics/PhysicsShell.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // Ртутный шар

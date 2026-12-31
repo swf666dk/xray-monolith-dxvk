@@ -44,7 +44,7 @@ IC T* xr_new(Args&&... args)
 template <bool _is_pm, typename T>
 struct xr_special_free
 {
-    IC void operator()(T*& ptr)
+    IC void operator()(T* ptr)
     {
         if (ptr == nullptr)
         {
@@ -68,7 +68,7 @@ struct xr_special_free
 template <typename T>
 struct xr_special_free<false, T>
 {
-    IC void operator()(T*& ptr)
+    IC void operator()(T* ptr)
     {
         if (ptr == nullptr)
         {

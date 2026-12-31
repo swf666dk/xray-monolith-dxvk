@@ -6,7 +6,7 @@
 #include <d3dx9.h>
 #pragma warning(pop)
 
-#include "../../xrCDB/frustum.h"
+#include "../../xrCDB/Frustum.h"
 
 void CBackend::gpu_mark_begin(LPCWSTR name)
 {

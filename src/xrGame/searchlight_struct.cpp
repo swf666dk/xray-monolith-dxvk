@@ -3,7 +3,7 @@
 #ifdef PROJECTOR_NEW
 #include "searchlight.h"
 #include "script_entity_action.h"
-#include "xrServer_Objects_ALife.h"
+#include "../xrServerEntities/xrServer_Objects_ALife.h"
 #include "../Include/xrRender/Kinematics.h"
 #include "game_object_space.h"
 

@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "alife_space.h"
+#include "../xrServerEntities/alife_space.h"
 
 class CSE_Abstract;
 class CCustomMonster;
@@ -16,7 +16,7 @@ class CGameObject;
 
 namespace RestrictionSpace
 {
-    enum ERestrictorTypes;
+    enum ERestrictorTypes : int;
 };
 
 template <bool add>

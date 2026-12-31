@@ -4,9 +4,9 @@
 //	Copyright (C) GSC Game World - 2009
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "doors_door.h"
-#include "physicobject.h"
+#include "PhysicObject.h"
 #include "script_callback_ex.h"
 #include "script_game_object.h"
 #include "doors.h"

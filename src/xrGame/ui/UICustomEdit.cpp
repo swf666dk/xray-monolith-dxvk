@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 
 #include "UICustomEdit.h"
 #include "UILines.h"

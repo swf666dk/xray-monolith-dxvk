@@ -9,11 +9,11 @@
 #pragma once
 
 #include "script_abstract_action.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 
 namespace SightManager
 {
-    enum ESightType;
+    enum ESightType : int;
 };
 
 class CScriptGameObject;

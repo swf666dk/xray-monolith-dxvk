@@ -2,7 +2,7 @@
 
 #include "HudSound.h"
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_game_object.h"
 
 float psHUDSoundVolume = 1.0f;

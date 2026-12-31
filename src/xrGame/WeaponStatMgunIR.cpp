@@ -4,8 +4,8 @@
 
 #ifdef STATIONARYMGUN_NEW
 #include "Actor.h"
-#include "level.h"
-#include "camerafirsteye.h"
+#include "Level.h"
+#include "CameraFirstEye.h"
 #endif
 
 void CWeaponStatMgun::OnMouseMove(int dx, int dy)
@@ -112,8 +112,8 @@ void CWeaponStatMgun::OnKeyboardHold(int dik)
 }
 
 #ifdef STATIONARYMGUN_NEW
-#include "pch_script.h"
-#include "alife_space.h"
+#include "../xrServerEntities/pch_script.h"
+#include "../xrServerEntities/alife_space.h"
 
 using namespace luabind;
 

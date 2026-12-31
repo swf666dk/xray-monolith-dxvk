@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "level.h"
+#include "Level.h"
 #include "xrServer_updates_compressor.h"
 #include "../xrCore/ppmd_compressor.h"
 #include "../xrServerEntities/object_broker.h"
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 
 BOOL g_sv_write_updates_bin = FALSE;
 

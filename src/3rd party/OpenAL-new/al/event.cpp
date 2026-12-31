@@ -27,7 +27,7 @@
 #include "core/logging.h"
 #include "core/voice_change.h"
 #include "opthelpers.h"
-#include "ringbuffer.h"
+#include "../../../xrCore/RingBuffer.h"
 #include "threads.h"
 
 

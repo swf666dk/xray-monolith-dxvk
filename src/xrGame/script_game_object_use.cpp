@@ -1,10 +1,10 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_game_object.h"
 #include "script_game_object_impl.h"
 #include "UsableScriptObject.h"
 #include "GameObject.h"
-#include "script_storage_space.h"
-#include "script_engine.h"
+#include "../xrServerEntities/script_storage_space.h"
+#include "../xrServerEntities/script_engine.h"
 #include "stalker_planner.h"
 #include "ai/stalker/ai_stalker.h"
 #include "searchlight.h"
@@ -17,7 +17,7 @@
 #include "PHCommander.h"
 #include "PHScriptCall.h"
 #include "PHSimpleCalls.h"
-#include "../xrphysics/iphworld.h"
+#include "../xrPhysics/IPHWorld.h"
 #include "doors_manager.h"
 
 void CScriptGameObject::SetTipText(LPCSTR tip_text)

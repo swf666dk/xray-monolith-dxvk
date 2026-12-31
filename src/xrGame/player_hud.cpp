@@ -3,13 +3,13 @@
 #include "Level.h"
 #include "HudItem.h"
 #include "ui_base.h"
-#include "actor.h"
+#include "Actor.h"
 #include "physic_item.h"
 #include "static_cast_checked.hpp"
-#include "actoreffector.h"
+#include "ActorEffector.h"
 #include "../xrEngine/IGame_Persistent.h"
 #include "inventory_item.h"
-#include "weapon.h"
+#include "Weapon.h"
 #include "script_attachment_manager.h"
 #include "../xrEngine/CameraBase.h"
 #include "../xrEngine/shader_bus.h"
@@ -729,7 +729,7 @@ player_hud_motion* attachable_hud_item::find_motion(const shared_str& anm_name)
     if (!anm)
         anm = m_hand_motions->find_motion(anm_name);
 
-    R_ASSERT2(anm, make_string("model [%s] has no motion alias defined [%s]", m_sect_name.c_str(), anm_name).c_str());
+    R_ASSERT2(anm, make_string("model [%s] has no motion alias defined [%s]", m_sect_name.c_str(), anm_name.c_str()).c_str());
     VERIFY2(anm->m_animations.size(),
             make_string("model [%s] has no motion defined in motion_alias [%s]", pSettings->r_string(m_sect_name, "item_visual"), anim_name_r).c_str());
 

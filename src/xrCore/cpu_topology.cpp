@@ -1,3 +1,4 @@
+#ifdef _WIN32
 #include "stdafx.h"
 #pragma hdrstop
 
@@ -195,3 +196,5 @@ void CPU::ApplyAffinity(_processor_info& processor, bool disabled)
         static_cast<unsigned long long>(allowedMask), static_cast<unsigned long long>(plan.mask),
         Detail::CountProcessors(plan.mask), Detail::CountProcessors(allowedMask));
 }
+
+#endif // _WIN32

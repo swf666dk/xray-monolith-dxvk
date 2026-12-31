@@ -2,8 +2,8 @@
 #include "UIGameAHunt.h"
 
 #include "team_base_zone.h"
-#include "level.h"
-#include "game_cl_ArtefactHunt.h"
+#include "Level.h"
+#include "game_cl_artefacthunt.h"
 #include "ui/UIStatic.h"
 #include "ui/UIXmlInit.h"
 #include "ui/UIMessageBoxEx.h"
@@ -11,7 +11,7 @@
 #include "ui/UIRankIndicator.h"
 #include "ui/UIHelper.h"
 #include "UITeamPanels.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 #define TEAM_PANELS_AHUNT_XML_NAME "ui_team_panels_ahunt.xml"
 

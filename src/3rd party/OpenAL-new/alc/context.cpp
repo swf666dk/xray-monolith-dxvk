@@ -26,7 +26,7 @@
 #include "core/voice.h"
 #include "core/voice_change.h"
 #include "device.h"
-#include "ringbuffer.h"
+#include "../../../xrCore/RingBuffer.h"
 #include "vecmat.h"
 
 #ifdef ALSOFT_EAX

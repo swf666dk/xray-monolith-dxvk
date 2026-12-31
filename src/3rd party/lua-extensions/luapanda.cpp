@@ -9,6 +9,7 @@
 #include <list>
 #include <map>
 #include <string>
+#include <cstring>
 
 //using namespace std;
 static int cur_run_state = 0;       //当前运行状态， c 和 lua 都可能改变这个状态，要保持同步

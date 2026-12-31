@@ -15,8 +15,8 @@
 
 #include "ResourceManager.h"
 #include "tss.h"
-#include "blenders\blender.h"
-#include "blenders\blender_recorder.h"
+#include "blenders/Blender.h"
+#include "blenders/Blender_Recorder.h"
 #include "../../xrCore/_thread_types.h"
 
 //	Already defined in Texture.cpp
@@ -38,8 +38,8 @@ void fix_texture_name(LPSTR fn)
 template <class T>
 BOOL reclaim(xr_vector<T*>& vec, const T* ptr)
 {
-    xr_vector<T*>::iterator it = vec.begin();
-    xr_vector<T*>::iterator end = vec.end();
+    typename xr_vector<T*>::iterator it = vec.begin();
+    typename xr_vector<T*>::iterator end = vec.end();
     for (; it != end; it++)
         if (*it == ptr)
         {

@@ -13,7 +13,7 @@ public:
     };
     virtual iphysics_scripted& iphysics_impl() = 0;
     //protected:
-    //	virtual						~iphysics_game_scripted ()	=0 {}
+    //	virtual						~iphysics_game_scripted ()	 {}
 };
 
 class iphysics_scripted
@@ -40,7 +40,7 @@ protected:
     {
     }
 #else
-    virtual ~iphysics_scripted_class() = 0
+    virtual ~iphysics_scripted_class()
     {
     }
 #endif

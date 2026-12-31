@@ -1,8 +1,8 @@
-#include "pch_script.h"
+#include "../../xrServerEntities/pch_script.h"
 #include "UIStatic.h"
 #include "UIAnimatedStatic.h"
-#include "UI3dStatic.h"
-#include "script_game_object.h"
+#include "../UI3dStatic.h"
+#include "../script_game_object.h"
 
 using namespace luabind;
 

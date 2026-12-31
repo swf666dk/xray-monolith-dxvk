@@ -24,10 +24,10 @@ struct has_dcast : std::false_type
         }                                                                                    \
     };
 
-#include "../include/xrRender/RenderVisual.h"
-#include "../include/xrRender/Kinematics.h"
-#include "../include/xrRender/KinematicsAnimated.h"
-#include "../include/xrRender/ParticleCustom.h"
+#include "../Include/xrRender/RenderVisual.h"
+#include "../Include/xrRender/Kinematics.h"
+#include "../Include/xrRender/KinematicsAnimated.h"
+#include "../Include/xrRender/ParticleCustom.h"
 
 DECLARE_SPECIALIZATION(IKinematics, IRenderVisual, dcast_PKinematics)
 DECLARE_SPECIALIZATION(IKinematicsAnimated, IRenderVisual, dcast_PKinematicsAnimated)

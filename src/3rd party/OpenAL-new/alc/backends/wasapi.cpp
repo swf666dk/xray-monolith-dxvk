@@ -64,7 +64,7 @@
 #include "core/device.h"
 #include "core/helpers.h"
 #include "core/logging.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 #include "strutils.h"
 #include "threads.h"
 

@@ -10,13 +10,17 @@
 
 #include "condition_state.h"
 
+template <typename T>
+struct xr_edge_value_alias
+{
+    typedef T _edge_value_type;
+};
+
 template <
     typename _world_property,
     typename _edge_value_type>
-class COperatorAbstract
+class COperatorAbstract : public xr_edge_value_alias<_edge_value_type>
 {
-public:
-    typedef _edge_value_type _edge_value_type;
 
 protected:
     typedef CConditionState<_world_property> inherited;

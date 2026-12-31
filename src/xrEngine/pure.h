@@ -6,7 +6,7 @@
 #define REG_PRIORITY_NORMAL 0x22222222ul
 #define REG_PRIORITY_HIGH 0x33333333ul
 #define REG_PRIORITY_CAPTURE 0x7ffffffful
-#define REG_PRIORITY_INVALID 0xfffffffful
+#define REG_PRIORITY_INVALID (-1)
 
 typedef void __fastcall RP_FUNC(void* obj);
 #define DECLARE_MESSAGE_CL(name, calling)        \
@@ -56,9 +56,15 @@ class CRegistrator // the registrator itself
     // friend ENGINE_API int __cdecl _REG_Compare(const void *, const void *);
     static int __cdecl _REG_Compare(const void* e1, const void* e2)
     {
-        _REG_INFO* p1 = (_REG_INFO*)e1;
-        _REG_INFO* p2 = (_REG_INFO*)e2;
-        return (p2->Prio - p1->Prio);
+        const _REG_INFO* p1 = (const _REG_INFO*)e1;
+        const _REG_INFO* p2 = (const _REG_INFO*)e2;
+        if (p1->Prio == p2->Prio)
+            return 0;
+        if (p1->Prio == REG_PRIORITY_INVALID)
+            return 1;
+        if (p2->Prio == REG_PRIORITY_INVALID)
+            return -1;
+        return (p1->Prio < p2->Prio) ? 1 : -1;
     }
 
 public:

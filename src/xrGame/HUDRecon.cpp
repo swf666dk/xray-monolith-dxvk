@@ -12,22 +12,22 @@
 #include "WeaponKnife.h"
 #include "player_hud.h"
 #include "Missile.h"
-#include "level.h"
+#include "Level.h"
 #include "game_cl_base.h"
-#include "../xrEngine/igame_persistent.h"
+#include "../xrEngine/IGame_Persistent.h"
 #include "script_render_device.h"
 #include "HUDManager.h"
 
 #include "ui_base.h"
 #include "InventoryOwner.h"
 #include "relation_registry.h"
-#include "character_info.h"
+#include "../xrServerEntities/character_info.h"
 
 #include "string_table.h"
 #include "entity_alive.h"
 
 #include "inventory_item.h"
-#include "inventory.h"
+#include "Inventory.h"
 
 #include <ai/monsters/poltergeist/poltergeist.h>
 

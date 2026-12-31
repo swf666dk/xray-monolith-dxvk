@@ -1,5 +1,5 @@
 #pragma once
-#include "../BaseMonster/base_monster.h"
+#include "../basemonster/base_monster.h"
 #include "../anim_triple.h"
 #include "../../../../xrServerEntities/script_export_space.h"
 #include "../controlled_actor.h"
@@ -174,7 +174,7 @@ public:
     void test_covers();
 
 public:
-    enum EMentalState
+    enum EMentalState : int
     {
         eStateIdle,
         eStateDanger

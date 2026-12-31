@@ -6,7 +6,7 @@
 //	Description : Stalker low cover actions
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "stalker_low_cover_actions.h"
 #include "ai/stalker/ai_stalker.h"
 #include "sight_manager.h"

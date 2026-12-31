@@ -1,4 +1,4 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "ActorCondition.h"
 #include "EntityCondition.h"
 #include "Wound.h"
@@ -7,7 +7,7 @@ using namespace luabind;
 
 void BoosterForEach(CActorCondition* conditions, const ::luabind::functor<bool>& funct)
 {
-    CEntityCondition::BOOSTER_MAP& cur_booster_influences = conditions->GetCurBoosterInfluences();
+    CEntityCondition::BOOSTER_MAP cur_booster_influences = conditions->GetCurBoosterInfluences();
     CEntityCondition::BOOSTER_MAP::const_iterator it = cur_booster_influences.begin();
     CEntityCondition::BOOSTER_MAP::const_iterator it_e = cur_booster_influences.end();
     for (; it != it_e; ++it)
@@ -24,7 +24,7 @@ bool ApplyBooster_script(CActorCondition* cond, const SBooster& B, LPCSTR sect)
 
 void ClearAllBoosters(CActorCondition* conditions)
 {
-    CEntityCondition::BOOSTER_MAP& cur_booster_influences = conditions->GetCurBoosterInfluences();
+    CEntityCondition::BOOSTER_MAP cur_booster_influences = conditions->GetCurBoosterInfluences();
     CEntityCondition::BOOSTER_MAP::const_iterator it = cur_booster_influences.begin();
     CEntityCondition::BOOSTER_MAP::const_iterator it_e = cur_booster_influences.end();
     for (; it != it_e; ++it)

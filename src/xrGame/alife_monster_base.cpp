@@ -7,10 +7,10 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "xrServer_Objects_ALife_Monsters.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
 #include "alife_simulator.h"
 #include "xrServer.h"
-#include "alife_monster_brain.h"
+#include "../xrServerEntities/alife_monster_brain.h"
 
 void CSE_ALifeMonsterBase::on_spawn()
 {

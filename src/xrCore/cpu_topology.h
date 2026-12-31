@@ -1,11 +1,14 @@
 #pragma once
 
 #include "cpuid.h"
+#ifdef _WIN32
 #include "../3rd party/HybridDetect/HybridDetect.h"
+#endif
 #include <algorithm>
 #include <cstring>
 #include <set>
 
+#ifdef _WIN32
 namespace CPU
 {
     namespace Detail
@@ -231,3 +234,5 @@ namespace CPU
         }
     } // namespace Detail
 } // namespace CPU
+
+#endif // _WIN32

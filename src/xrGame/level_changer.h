@@ -9,8 +9,8 @@
 #pragma once
 
 #include "GameObject.h"
-#include "../xrEngine/feel_touch.h"
-#include "game_graph_space.h"
+#include "../xrEngine/Feel_Touch.h"
+#include "../xrServerEntities/game_graph_space.h"
 
 class CLevelChanger : public CGameObject, public Feel::Touch
 {

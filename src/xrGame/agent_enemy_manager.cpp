@@ -6,7 +6,7 @@
 //	Description : Agent enemy manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "agent_enemy_manager.h"
 #include "agent_manager.h"
 #include "agent_memory_manager.h"
@@ -410,7 +410,7 @@ template <typename T>
 IC void CAgentEnemyManager::setup_mask(xr_vector<T>& objects, CMemberEnemy& enemy,
                                        const squad_mask_type& non_combat_members)
 {
-    xr_vector<T>::iterator I = std::find(objects.begin(), objects.end(), enemy.m_object->ID());
+    typename xr_vector<T>::iterator I = std::find(objects.begin(), objects.end(), enemy.m_object->ID());
     if (I != objects.end())
     {
         (*I).m_squad_mask.assign(

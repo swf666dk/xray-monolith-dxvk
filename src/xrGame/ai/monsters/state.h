@@ -5,7 +5,7 @@
 
 // Lain: added
 #ifdef DEBUG
-#include "debug_text_tree.h"
+#include "../../debug_text_tree.h"
 #endif
 
 template <typename _Object>
@@ -108,7 +108,7 @@ public:
     virtual void initialize()
     {
         inherited::initialize();
-        object->path().prepare_builder();
+        this->object->path().prepare_builder();
     }
 };
 

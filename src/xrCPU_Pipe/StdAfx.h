@@ -17,15 +17,15 @@
 #define ECORE_API
 
 #ifdef _EDITOR
-#include "skeletonX.h"
-#include "skeletoncustom.h"
+#include "../Layers/xrRender/SkeletonX.h"
+#include "../Layers/xrRender/SkeletonCustom.h"
 #else // _EDITOR
 #include "../xrCore/xrCore.h"
 #include "../Layers/xrRender/SkeletonXVertRender.h"
 #include "../xrEngine/bone.h"
 #define RENDER 1
 #include "../xrEngine/Render.h"
-#include "../xrEngine/Device.h"
+#include "../xrEngine/device.h"
 #include "../Layers/xrRender/light.h"
 #endif // _EDITOR
 

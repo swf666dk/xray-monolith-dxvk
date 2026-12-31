@@ -13,7 +13,7 @@
 #ifdef XRGAME_EXPORTS
 #include "../xrEngine/xrLevel.h"
 #else
-#include "../../xrEngine/xrLevel.h"
+#include "../xrEngine/xrLevel.h"
 #endif
 
 class CGameGraphBuilder;

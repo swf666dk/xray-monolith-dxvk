@@ -1,13 +1,13 @@
 #include "stdafx.h"
-#include "xrserver.h"
-#include "xrmessages.h"
+#include "xrServer.h"
+#include "../xrServerEntities/xrMessages.h"
 
 #if 1 //def DEBUG
 #define USE_DESIGNER_KEY
 #endif
 
 #ifdef USE_DESIGNER_KEY
-#include "xrServer_Objects_ALife_Monsters.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
 #endif
 
 void xrServer::SLS_Default()

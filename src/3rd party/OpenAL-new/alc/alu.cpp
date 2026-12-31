@@ -74,7 +74,7 @@
 #include "core/voice_change.h"
 #include "intrusive_ptr.h"
 #include "opthelpers.h"
-#include "ringbuffer.h"
+#include "../../../xrCore/RingBuffer.h"
 #include "strutils.h"
 #include "threads.h"
 #include "vecmat.h"

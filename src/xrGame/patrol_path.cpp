@@ -9,7 +9,7 @@
 #include <regex>
 #include "stdafx.h"
 #include "patrol_path.h"
-#include "levelgamedef.h"
+#include "../xrServerEntities/LevelGameDef.h"
 #include "game_graph.h"
 #include "../xrCore/mezz_stringbuffer.h"
 
@@ -199,7 +199,8 @@ bool CPatrolPath::parse_point_link(const xr_string& link, const xr_map<shared_st
     const std::regex pattern(R"((\w+)\((\d+)\))");
     std::smatch matches;
 
-    if (!std::regex_search(link, matches, pattern))
+    std::string link_std(link.c_str());
+    if (!std::regex_search(link_std, matches, pattern))
     {
         xr_sprintf(reason, "link '%s': expected <point>(<probability>)", link.c_str());
         return false;

@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UIXmlInit.h"
-#include "../level.h"
+#include "../Level.h"
 #include "../string_table.h"
 #include "UIFrameWindow.h"
 #include "UICheckButton.h"
@@ -11,19 +11,19 @@
 #include "UITabControl.h"
 //#include "UILabel.h"
 #include "UIAnimatedStatic.h"
-#include "uixmlinit.h"
+#include "UIXmlInit.h"
 #include "UIListBox.h"
 #include "UIComboBox.h"
 #include "UITrackBar.h"
-#include "game_base_space.h"
+#include "../../xrServerEntities/game_base_space.h"
 
 #include "UITextureMaster.h"
 #include "UIDragDropListEx.h"
 #include "UIDragDropReferenceList.h"
-#include "UItabButtonMP.h"
+#include "UITabButtonMP.h"
 #include "UITabScrollArrows.h"
 #include "UILines.h"
-#include "UI3dStatic.h"
+#include "../UI3dStatic.h"
 
 extern int keyname_to_dik(LPCSTR);
 

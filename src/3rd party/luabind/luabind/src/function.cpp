@@ -20,6 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
 // OR OTHER DEALINGS IN THE SOFTWARE.
 #include "luabind_api.h"
+#include <limits>
 #include <luabind/lua_include.hpp>
 #include <luabind/config.hpp>
 #include <luabind/luabind.hpp>

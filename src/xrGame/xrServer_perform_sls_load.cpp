@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "xrserver.h"
-#include "xrmessages.h"
+#include "xrServer.h"
+#include "../xrServerEntities/xrMessages.h"
 
 void xrServer::SLS_Load(IReader& fs)
 {

@@ -6,20 +6,20 @@
 //	Description : ALife Simulator script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "alife_simulator.h"
 #include "ai_space.h"
 #include "alife_object_registry.h"
 #include "alife_story_registry.h"
-#include "script_engine.h"
-#include "xrServer_Objects_ALife_Monsters.h"
-#include "restriction_space.h"
+#include "../xrServerEntities/script_engine.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
+#include "../xrServerEntities/restriction_space.h"
 #include "alife_graph_registry.h"
 #include "alife_spawn_registry.h"
 #include "alife_schedule_registry.h"
 #include "alife_registry_container.h"
 #include "xrServer.h"
-#include "level.h"
+#include "Level.h"
 #include "game_graph.h"
 #include "level_graph.h"
 #include "game_level_cross_table.h"
@@ -756,7 +756,7 @@ void CALifeSimulator::script_register(lua_State* L)
              .def("objects_per_update", &get_objects_per_update)
              .def("set_scheduled_time_limit", &set_scheduled_time_limit)
              .def("scheduled_time_limit", &get_scheduled_time_limit)
-             .def("set_process_time", &set_process_time)
+             .def("set_process_time", &::set_process_time)
              .def("force_update", &force_update)
              .def("get_children", &get_children, return_stl_iterator)
              //Alundaio: END

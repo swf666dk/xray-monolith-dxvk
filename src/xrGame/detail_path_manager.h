@@ -10,7 +10,7 @@
 
 #include "restricted_object.h"
 #include "detail_path_manager_space.h"
-#include "associative_vector.h"
+#include "../xrServerEntities/associative_vector.h"
 
 using namespace DetailPathManager;
 
@@ -98,7 +98,7 @@ protected:
     u32 m_current_travel_point;
 
 private:
-    enum EDirectionType
+    enum EDirectionType : int
     {
         eDirectionTypeFP = u32(0),
         eDirectionTypeFN = u32(1),

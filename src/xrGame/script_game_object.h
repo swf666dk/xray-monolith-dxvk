@@ -8,12 +8,12 @@
 
 #pragma once
 
-#include "script_space_forward.h"
+#include "../xrServerEntities/script_space_forward.h"
 #include "script_bind_macroses.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 #include "xr_time.h"
-#include "character_info_defs.h"
-#include "game_graph_space.h"
+#include "../xrServerEntities/character_info_defs.h"
+#include "../xrServerEntities/game_graph_space.h"
 #include "game_location_selector.h"
 #include "Actor.h"
 #include "Car.h"
@@ -43,29 +43,29 @@
 #include "searchlight.h"
 #endif
 
-enum EPdaMsg;
-enum ESoundTypes;
-enum ETaskState;
+enum EPdaMsg : int;
+enum ESoundTypes : unsigned int;
+enum ETaskState : int;
 
 namespace ALife
 {
-    enum ERelationType;
+    enum ERelationType : unsigned int;
 }
 namespace ScriptEntity
 {
-    enum EActionType;
+    enum EActionType : int;
 }
 namespace MovementManager
 {
-    enum EPathType;
+    enum EPathType : int;
 }
 namespace DetailPathManager
 {
-    enum EDetailPathType;
+    enum EDetailPathType : int;
 }
 namespace SightManager
 {
-    enum ESightType;
+    enum ESightType : int;
 }
 namespace smart_cover
 {
@@ -81,8 +81,8 @@ class CGameTask;
 
 namespace PatrolPathManager
 {
-    enum EPatrolStartType;
-    enum EPatrolRouteType;
+    enum EPatrolStartType : int;
+    enum EPatrolRouteType : int;
 };
 
 namespace MemorySpace
@@ -96,26 +96,26 @@ namespace MemorySpace
 
 namespace MonsterSpace
 {
-    enum EBodyState;
-    enum EMovementType;
-    enum EMovementDirection;
-    enum EDirectionType;
-    enum EPathState;
-    enum EObjectAction;
-    enum EMentalState;
-    enum EScriptMonsterMoveAction;
-    enum EScriptMonsterSpeedParam;
-    enum EScriptMonsterAnimAction;
-    enum EScriptMonsterGlobalAction;
-    enum EScriptSoundAnim;
-    enum EMonsterSounds;
-    enum EMonsterHeadAnimType;
+    enum EBodyState : int;
+    enum EMovementType : int;
+    enum EMovementDirection : int;
+    enum EDirectionType : int;
+    enum EPathState : int;
+    enum EObjectAction : int;
+    enum EMentalState : int;
+    enum EScriptMonsterMoveAction : int;
+    enum EScriptMonsterSpeedParam : int;
+    enum EScriptMonsterAnimAction : int;
+    enum EScriptMonsterGlobalAction : int;
+    enum EScriptSoundAnim : int;
+    enum EMonsterSounds : int;
+    enum EMonsterHeadAnimType : int;
     struct SBoneRotation;
 };
 
 namespace GameObject
 {
-    enum ECallbackType;
+    enum ECallbackType : int;
 };
 
 class CGameObject;
@@ -182,7 +182,7 @@ class CScriptGameObject;
 
 namespace SightManager
 {
-    enum ESightType;
+    enum ESightType : int;
 }
 
 struct CSightParams

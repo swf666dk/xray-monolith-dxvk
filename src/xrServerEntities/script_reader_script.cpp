@@ -9,7 +9,7 @@
 #include "pch_script.h"
 #include "script_reader.h"
 #include "script_engine.h"
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 
 using namespace luabind;
 
@@ -74,6 +74,7 @@ static void w_file_from_string(const char* path, const char* buffer)
 }
 
 #pragma optimize("s", on)
+template <>
 void CScriptReader::script_register(lua_State* L)
 {
     module(L)

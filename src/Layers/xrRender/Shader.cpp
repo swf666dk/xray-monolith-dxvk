@@ -175,11 +175,18 @@ BOOL ShaderElement::equal(ShaderElement* S)
 //
 BOOL Shader::equal(Shader& S)
 {
-    return E[0]->equal(&*S.E[0]) &&
-           E[1]->equal(&*S.E[1]) &&
-           E[2]->equal(&*S.E[2]) &&
-           E[3]->equal(&*S.E[3]) &&
-           E[4]->equal(&*S.E[4]);
+    for (u32 i = 0; i < SHADER_ELEMENTS_MAX; ++i)
+    {
+        if (!E[i] || !S.E[i])
+        {
+            if (E[i] != S.E[i])
+                return FALSE;
+            continue;
+        }
+        if (!E[i]->equal(&*S.E[i]))
+            return FALSE;
+    }
+    return TRUE;
 }
 
 BOOL Shader::equal(Shader* S)

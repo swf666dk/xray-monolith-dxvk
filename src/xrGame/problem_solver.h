@@ -8,7 +8,18 @@
 
 #pragma once
 
-#include "associative_vector.h"
+#include "../xrServerEntities/associative_vector.h"
+
+template <typename T>
+struct xr_operator_ptr_alias
+{
+    typedef T _operator_ptr;
+};
+template <typename T>
+struct xr_cond_eval_ptr_alias
+{
+    typedef T _condition_evaluator_ptr;
+};
 
 template <
     typename _operator_condition,
@@ -19,7 +30,8 @@ template <
     bool _reverse_search = false,
     typename _operator_ptr = _operator*,
     typename _condition_evaluator_ptr = _condition_evaluator*>
-class CProblemSolver
+
+class CProblemSolver : public xr_operator_ptr_alias<_operator_ptr>, public xr_cond_eval_ptr_alias<_condition_evaluator_ptr>
 {
 public:
     enum
@@ -44,8 +56,7 @@ public:
     typedef _operator COperator;
     typedef _condition_state CState;
     typedef _condition_evaluator CConditionEvaluator;
-    typedef _operator_ptr _operator_ptr;
-    typedef _condition_evaluator_ptr _condition_evaluator_ptr;
+
     typedef typename _operator_condition::_condition_type _condition_type;
     typedef typename _operator_condition::_value_type _value_type;
     typedef typename _operator::_edge_value_type _edge_value_type;
@@ -57,8 +68,9 @@ public:
         _operator_id_type m_operator_id;
         _operator_ptr m_operator;
 
-        IC SOperator(const _operator_id_type& operator_id, _operator_ptr _operator) : m_operator_id(operator_id),
-                                                                                      m_operator(_operator)
+        IC SOperator(const _operator_id_type& operator_id, _operator_ptr operator_ptr)
+            : m_operator_id(operator_id),
+              m_operator(operator_ptr)
         {
         }
 
@@ -151,7 +163,7 @@ public:
     IC _edge_value_type estimate_edge_weight(const _index_type& vertex_index) const;
 
     // operator interface
-    IC virtual void add_operator(const _edge_type& operator_id, _operator_ptr _operator);
+    IC virtual void add_operator(const _edge_type& operator_id, _operator_ptr operator_ptr);
     IC virtual void remove_operator(const _edge_type& operator_id);
     IC _operator_ptr get_operator(const _operator_id_type& operator_id);
     IC const OPERATOR_VECTOR& operators() const;
@@ -182,6 +194,6 @@ public:
 #endif
 
 #include "graph_engine.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 #include "problem_solver_inline.h"

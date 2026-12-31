@@ -5,8 +5,8 @@
 
 #pragma once
 
-#include "fooditem.h"
-#include "script_export_space.h"
+#include "FoodItem.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CBottleItem : public CFoodItem
 {

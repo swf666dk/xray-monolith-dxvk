@@ -20,9 +20,8 @@ namespace AStar
     struct _Vertex
     {
         template <typename T2>
-        struct _vertex : public T1<T2>
+        struct _vertex : public T1<T2>, public xr_dist_alias<_dist_type>
         {
-            typedef _dist_type _dist_type;
 
             _dist_type _g;
             _dist_type _h;
@@ -49,31 +48,31 @@ template <
     typename _data_storage_base = CVertexPath<euclidian_heuristics>,
     template <typename _T> class _vertex = CEmptyClassTemplate,
     template <
-        typename _1,
-        typename _2> class _builder_allocator_constructor = CBuilderAllocatorConstructor,
+        typename _B1,
+        typename _B2> class _builder_allocator_constructor = CBuilderAllocatorConstructor,
     template <
-        typename _1,
-        typename _2,
-        typename _3,
+        typename _M1,
+        typename _M2,
+        typename _M3,
         template <
-            typename _1,
-            typename _2> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor,
+            typename _I1,
+            typename _I2> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor,
     template <
-        typename _algorithm,
-        typename _manager,
-        typename _builder,
-        typename _allocator,
-        template <typename _T> class _vertex,
+        typename _DSAlg,
+        typename _DSMgr,
+        typename _DSBuilder,
+        typename _DSAllocator,
+        template <typename _T> class _DSVertex,
         template <
-            typename _1,
-            typename _2> class _builder_allocator_constructor = CBuilderAllocatorConstructor,
+            typename _DSB1,
+            typename _DSB2> class _DSBAC = CBuilderAllocatorConstructor,
         template <
-            typename _1,
-            typename _2,
-            typename _3,
+            typename _DSM1,
+            typename _DSM2,
+            typename _DSM3,
             template <
-                typename _1,
-                typename _2> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor> class _data_storage_constructor = CDataStorageConstructor,
+                typename _DSI1,
+                typename _DSI2> class _DSI4> class _DSMBAC = CManagerBuilderAllocatorConstructor> class _data_storage_constructor = CDataStorageConstructor,
     typename _iteration_type = u32>
 class CAStar : public CDijkstra<
                    _dist_type,
@@ -82,7 +81,7 @@ class CAStar : public CDijkstra<
                    _vertex_allocator,
                    euclidian_heuristics,
                    _data_storage_base,
-                   AStar::_Vertex<_dist_type, _vertex>::_vertex,
+                   AStar::template _Vertex<_dist_type, _vertex>::template _vertex,
                    _builder_allocator_constructor,
                    _manager_builder_allocator_constructor,
                    _data_storage_constructor,
@@ -96,14 +95,13 @@ protected:
         _vertex_allocator,
         euclidian_heuristics,
         _data_storage_base,
-        AStar::_Vertex<_dist_type, _vertex>::_vertex,
+        AStar::template _Vertex<_dist_type, _vertex>::template _vertex,
         _builder_allocator_constructor,
         _manager_builder_allocator_constructor,
         _data_storage_constructor,
         _iteration_type>
         inherited;
     typedef typename inherited::CGraphVertex CGraphVertex;
-    typedef typename CGraphVertex::_dist_type _dist_type;
     typedef typename CGraphVertex::_index_type _index_type;
 
 protected:

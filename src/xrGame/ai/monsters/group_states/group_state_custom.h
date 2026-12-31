@@ -17,7 +17,7 @@ public:
     virtual void setup_substates();
     virtual bool check_completion()
     {
-        return (object->b_state_end);
+        return (this->object->b_state_end);
     }
     virtual void remove_links(CObject* object)
     {

@@ -1,4 +1,4 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_imgui.h"
 #include "script_imgui_inline.h"
 #include "imgui/imgui.h"

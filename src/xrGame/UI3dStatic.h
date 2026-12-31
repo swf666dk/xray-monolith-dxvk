@@ -1,8 +1,8 @@
 #pragma once
 #include "ui/UIWindow.h"
 #include "ui/UIStatic.h"
-#include "../../Include/xrRender/RenderVisual.h"
-#include "../../Include/xrRender/Kinematics.h"
+#include "../Include/xrRender/RenderVisual.h"
+#include "../Include/xrRender/Kinematics.h"
 
 class CGameObject;
 class CScriptGameObject;

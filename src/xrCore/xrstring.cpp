@@ -196,9 +196,16 @@ u32 str_container::stat_economy(u32& count, u32& unique)
     count = 0;
     u32 size = 0;
 
-    // __finally releases the lock on an exception, xrCore builds without C++ unwinding
+    // RAII guard releases the lock even if the body throws
     rwlock.AcquireShared();
-    __try
+    struct ReadGuard
+    {
+        xrSRWLock& l;
+        ~ReadGuard()
+        {
+            l.ReleaseShared();
+        }
+    } read_guard{rwlock};
     {
         size = sizeof(*this);
         size += buffer_size * sizeof(xr_forward_list<str_value>);
@@ -229,10 +236,6 @@ u32 str_container::stat_economy(u32& count, u32& unique)
             load_factor,
             max_collisions,
             references);
-    }
-    __finally
-    {
-        rwlock.ReleaseShared();
     }
     return size;
 }

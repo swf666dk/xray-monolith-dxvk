@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #include "alife_space.h"
 
 namespace ALife

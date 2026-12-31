@@ -6,7 +6,7 @@
 //	Description : Script render device script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_render_device.h"
 
 using namespace luabind;
@@ -61,29 +61,30 @@ float get_cam_attached_fov(const CRenderDevice* self)
 }
 
 #pragma optimize("s", on)
+template <>
 void CScriptRenderDevice::script_register(lua_State* L)
 {
     module(L)
         [class_<CRenderDevice>("render_device")
-             .def_readonly("width", &CRenderDevice::dwWidth)
-             .def_readonly("height", &CRenderDevice::dwHeight)
-             .def_readonly("time_delta", &CRenderDevice::dwTimeDelta)
-             .def_readonly("f_time_delta", &CRenderDevice::fTimeDelta)
-             .def_readonly("cam_pos", &CRenderDevice::vCameraPosition)
-             .def_readonly("cam_dir", &CRenderDevice::vCameraDirection)
-             .def_readonly("cam_top", &CRenderDevice::vCameraTop)
-             .def_readonly("cam_right", &CRenderDevice::vCameraRight)
+             .def_readonly("width", (u32 CRenderDevice::*)&CRenderDevice::dwWidth)
+             .def_readonly("height", (u32 CRenderDevice::*)&CRenderDevice::dwHeight)
+             .def_readonly("time_delta", (u32 CRenderDevice::*)&CRenderDevice::dwTimeDelta)
+             .def_readonly("f_time_delta", (float CRenderDevice::*)&CRenderDevice::fTimeDelta)
+             .def_readonly("cam_pos", (Fvector CRenderDevice::*)&CRenderDevice::vCameraPosition)
+             .def_readonly("cam_dir", (Fvector CRenderDevice::*)&CRenderDevice::vCameraDirection)
+             .def_readonly("cam_top", (Fvector CRenderDevice::*)&CRenderDevice::vCameraTop)
+             .def_readonly("cam_right", (Fvector CRenderDevice::*)&CRenderDevice::vCameraRight)
              //			.def_readonly("view",					&CRenderDevice::mView)
              //			.def_readonly("projection",				&CRenderDevice::mProject)
              //			.def_readonly("full_transform",			&CRenderDevice::mFullTransform)
-             .def_readonly("fov", &CRenderDevice::fFOV)
-             .def_readonly("aspect_ratio", &CRenderDevice::fASPECT)
+             .def_readonly("fov", (float CRenderDevice::*)&CRenderDevice::fFOV)
+             .def_readonly("aspect_ratio", (float CRenderDevice::*)&CRenderDevice::fASPECT)
              .def("time_global", &time_global)
              .def("time_continual", &time_continual)
              .def("set_cam_attached_fov", &set_cam_attached_fov)
              .def("get_cam_attached_fov", &get_cam_attached_fov)
-             .def_readonly("precache_frame", &CRenderDevice::dwPrecacheFrame)
-             .def_readonly("frame", &CRenderDevice::dwFrame)
+             .def_readonly("precache_frame", (u32 CRenderDevice::*)&CRenderDevice::dwPrecacheFrame)
+             .def_readonly("frame", (u32 CRenderDevice::*)&CRenderDevice::dwFrame)
              .def("is_paused", &is_device_paused)
              .def("pause", &set_device_paused)
              .def("pause_ex", &set_device_paused_ex),

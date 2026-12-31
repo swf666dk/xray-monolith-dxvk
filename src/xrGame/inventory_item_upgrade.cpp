@@ -6,12 +6,12 @@
 //	Description : Inventory item upgrades class impl
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "inventory_item.h"
 #include "inventory_item_impl.h"
 
 #include "ai_object_location.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 #include "ai_space.h"
 #include "alife_simulator.h"

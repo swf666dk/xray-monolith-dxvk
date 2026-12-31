@@ -37,7 +37,7 @@
 #include "core/helpers.h"
 #include "core/logging.h"
 #include "dynload.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 #include "threads.h"
 
 #include <jack/jack.h>

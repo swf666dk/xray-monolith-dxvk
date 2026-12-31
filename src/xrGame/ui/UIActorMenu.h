@@ -1,13 +1,13 @@
 #pragma once
 
-#include "script_export_space.h"
+#include "../../xrServerEntities/script_export_space.h"
 
 #include "UIDialogWnd.h"
 #include "UIWndCallback.h"
 #include "../../xrServerEntities/inventory_space.h"
 #include "UIHint.h"
 
-#include "script_game_object.h" //Alundaio
+#include "../script_game_object.h" //Alundaio
 
 class CUICharacterInfo;
 class CUIDragDropListEx;

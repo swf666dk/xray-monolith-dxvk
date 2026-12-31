@@ -9,9 +9,9 @@
 #include "pch_script.h"
 #include "script_ini_file.h"
 
-#include "string_table.h"
+#include "../xrGame/string_table.h"
 #include "script_engine.h"
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 
 using namespace luabind;
 
@@ -88,12 +88,13 @@ bool r_line(CScriptIniFile* self, LPCSTR S, int L, ::luabind::internal_string& N
 #pragma warning(disable : 4238)
 CScriptIniFile* create_ini_file(LPCSTR ini_string)
 {
+    IReader ini_reader(
+        (void*)ini_string,
+        xr_strlen(ini_string));
     return (
         (CScriptIniFile*)
             xr_new<CInifile>(
-                &IReader(
-                    (void*)ini_string,
-                    xr_strlen(ini_string)),
+                &ini_reader,
                 FS.get_path("$game_config$")->m_Path));
 }
 #pragma warning(pop)

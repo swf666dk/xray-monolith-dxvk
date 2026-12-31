@@ -125,15 +125,15 @@ class CPHItemStack : public CPHItemList<T>
 public:
     void push_back(T* item)
     {
-        item->stack_pos = size;
+        item->stack_pos = this->size;
         CPHItemList<T>::push_back(item);
     }
 };
 
 #define DEFINE_PHITEM_LIST(T, N, I) \
     typedef CPHItemList<T> N;       \
-    typedef CPHItemList<T>::iterator I;
+    typedef typename CPHItemList<T>::iterator I;
 #define DEFINE_PHITEM_STACK(T, N, I) \
     typedef CPHItemStack<T> N;       \
-    typedef CPHItemStack<T>::iterator I;
+    typedef typename CPHItemStack<T>::iterator I;
 #endif

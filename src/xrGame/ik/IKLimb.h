@@ -1,9 +1,9 @@
 #pragma once
 
 #include "limb.h"
-#include "ikfoot.h"
+#include "../IKFoot.h"
 
-#include "../../include/xrrender/KinematicsAnimated.h"
+#include "../../Include/xrRender/KinematicsAnimated.h"
 #include "../ik_anim_state.h"
 #include "../ik_calculate_data.h"
 #include "../ik_limb_state.h"
@@ -11,7 +11,10 @@
 #include "../ik_limb_state_predict.h"
 
 class IKinematics;
-class CDB::TRI;
+namespace CDB
+{
+    class TRI;
+}
 struct SCalculateData;
 struct SIKCollideData;
 class CGameObject;

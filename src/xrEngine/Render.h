@@ -1,7 +1,7 @@
 #ifndef _RENDER_H_
 #define _RENDER_H_
 
-#include "../xrCDB/frustum.h"
+#include "../xrCDB/Frustum.h"
 #include "../xrCDB/ISpatial.h"
 #include "vis_common.h"
 //#include "IRenderDetailModel.h"
@@ -584,8 +584,12 @@ struct render_scope
     }
 };
 
+#define XR_RENDER_STR_HELPER(x) #x
+#define XR_RENDER_STR(x) XR_RENDER_STR_HELPER(x)
+#define XR_RENDER_WIDE_HELPER(x) L##x
+#define XR_RENDER_WIDE(x) XR_RENDER_WIDE_HELPER(x)
 #define RENDER_SCOPE(Name)                  \
     PROF_EVENT(#Name, PROF_CAT(Rendering)); \
-    render_scope renderScope##Name(L#Name)
+    render_scope renderScope##Name(XR_RENDER_WIDE(XR_RENDER_STR(Name)))
 
 #endif

@@ -12,10 +12,12 @@
 #endif
 
 #include "../xrCore/net_utils.h"
+#ifdef _WIN32
 #include <dplay/dplay8.h>
-#include "net_messages.h"
+#endif
+#include "NET_Messages.h"
 
-#include "net_compressor.h"
+#include "NET_Compressor.h"
 
 XRNETSERVER_API extern ClientID BroadcastCID;
 

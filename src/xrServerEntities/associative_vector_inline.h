@@ -229,7 +229,7 @@ IC typename _associative_vector::insert_result _associative_vector::insert(const
     actualize();
     bool found = true;
     iterator I = lower_bound(value.first);
-    if (I == end() || operator()(value.first, (*I).first))
+    if (I == end() || this->operator()(value.first, (*I).first))
     {
         I = inherited::insert(I, value);
         found = false;
@@ -244,10 +244,10 @@ IC typename _associative_vector::iterator _associative_vector::insert(iterator w
 {
     if (
         (where != end()) &&
-        (operator()(*where, value)) &&
+        (this->operator()(*where, value)) &&
         ((where - begin()) == size()) &&
-        (!operator()(value, *(where + 1))) &&
-        (operator()(*(where + 1), value)))
+        (!this->operator()(value, *(where + 1))) &&
+        (this->operator()(*(where + 1), value)))
         return (inherited::insert(where, value));
 
     return (insert(val).first);
@@ -277,7 +277,7 @@ IC typename _associative_vector::iterator _associative_vector::find(const key_ty
     if (I == end())
         return (end());
 
-    if (operator()(key, (*I).first))
+    if (this->operator()(key, (*I).first))
         return (end());
 
     return (I);
@@ -291,7 +291,7 @@ IC typename _associative_vector::const_iterator _associative_vector::find(const 
     if (I == end())
         return (end());
 
-    if (operator()(key, (*I).first))
+    if (this->operator()(key, (*I).first))
         return (end());
 
     return (I);
@@ -312,10 +312,10 @@ IC typename _associative_vector::equal_range_result _associative_vector::equal_r
     if (I == end())
         return (equal_range_result(end(), end()));
 
-    if (operator()(key, (*I).first))
+    if (this->operator()(key, (*I).first))
         return (equal_range_result(I, I));
 
-    VERIFY(!operator()(key, (*I).first));
+    VERIFY(!this->operator()(key, (*I).first));
     return (equal_range_result(I, I + 1));
 }
 
@@ -327,10 +327,10 @@ IC typename _associative_vector::const_equal_range_result _associative_vector::e
     if (I == end())
         return (const_equal_range_result(end(), end()));
 
-    if (operator()(key, (*I).first))
+    if (this->operator()(key, (*I).first))
         return (const_equal_range_result(I, I));
 
-    VERIFY(!operator()(key, (*I).first));
+    VERIFY(!this->operator()(key, (*I).first));
     return (const_equal_range_result(I, I + 1));
 }
 

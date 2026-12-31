@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "xrServer.h"
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 
 void xrServer::PerformSecretKeysSync(xrClientData* xrCL)
 {

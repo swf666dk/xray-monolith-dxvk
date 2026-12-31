@@ -1496,7 +1496,7 @@ bool CLocatorAPI::check_for_file(LPCSTR path, LPCSTR _fname, string_path& fname,
     return (true);
 }
 
-#include "..\xrGame\Actor_Flags.h"
+#include "../xrGame/Actor_Flags.h"
 
 template <typename T>
 T* CLocatorAPI::r_open_impl(LPCSTR path, LPCSTR _fname)
@@ -1631,14 +1631,14 @@ bool CLocatorAPI::w_close(IWriter*& S)
         xr_delete(S);
 
         struct _stat st;
-        if (bReg && _stat(fname, &st) == 0)
+        if (bReg && xr_stat_resolved(fname, &st) == 0)
         {
             Register(fname, 0xffffffff, 0, 0, st.st_size, st.st_size, (u32)st.st_mtime);
             return true;
         }
 
         // A failed write can delete the file, a file inside an archive stays listed
-        if (!bReg && _stat(fname, &st) != 0 && errno == ENOENT)
+        if (!bReg && xr_stat_resolved(fname, &st) != 0 && errno == ENOENT)
         {
             xrSRWLockGuard guard(m_files_lock);
             const files_it I = file_find_it_nolock(fname);
@@ -1861,7 +1861,7 @@ void CLocatorAPI::set_file_age(LPCSTR nm, u32 age)
     int res = _utime(nm, &tm);
     if (0 != res)
     {
-        Msg("!Can't set file age: '%s'. Error: '%s'", nm, _sys_errlist[errno]);
+        Msg("!Can't set file age: '%s'. Error: '%s'", nm, strerror(errno));
     }
     else
     {
@@ -1955,7 +1955,7 @@ BOOL CLocatorAPI::can_write_to_folder(LPCSTR path)
         string_path temp;
         LPCSTR fn = "$!#%TEMP%#!$.$$$";
         strconcat(sizeof(temp), temp, path, path[xr_strlen(path) - 1] != '\\' ? "\\" : "", fn);
-        FILE* hf = fopen(temp, "wb");
+        FILE* hf = xr_fopen_resolved(temp, "wb");
         if (hf == 0)
             return FALSE;
         else
@@ -1980,7 +1980,7 @@ BOOL CLocatorAPI::can_write_to_alias(LPCSTR path)
 
 BOOL CLocatorAPI::can_modify_file(LPCSTR fname)
 {
-    FILE* hf = fopen(fname, "r+b");
+    FILE* hf = xr_fopen_resolved(fname, "r+b");
     if (hf)
     {
         fclose(hf);

@@ -1,18 +1,18 @@
 #include "stdafx.h"
-#include "artefact.h"
-#include "../xrphysics/PhysicsShell.h"
+#include "Artefact.h"
+#include "../xrPhysics/PhysicsShell.h"
 #include "PhysicsShellHolder.h"
 #include "game_cl_base.h"
 
 #include "../Include/xrRender/Kinematics.h"
 #include "../Include/xrRender/KinematicsAnimated.h"
 
-#include "inventory.h"
-#include "level.h"
+#include "Inventory.h"
+#include "Level.h"
 #include "ai_object_location.h"
-#include "xrServer_Objects_ALife_Monsters.h"
-#include "../xrphysics/iphworld.h"
-#include "restriction_space.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
+#include "../xrPhysics/IPHWorld.h"
+#include "../xrServerEntities/restriction_space.h"
 #include "../xrEngine/IGame_Persistent.h"
 
 #include "artefact_activation.h"
@@ -359,8 +359,8 @@ void CArtefact::MoveTo(Fvector const& position)
     //m_bInInterpolation = false;
 }
 
-#include "inventoryOwner.h"
-#include "Entity_alive.h"
+#include "InventoryOwner.h"
+#include "entity_alive.h"
 
 void CArtefact::UpdateXForm()
 {

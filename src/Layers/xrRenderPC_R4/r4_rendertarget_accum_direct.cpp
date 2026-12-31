@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "../../xrEngine/igame_persistent.h"
-#include "../../xrEngine/environment.h"
+#include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/Environment.h"
 
 //////////////////////////////////////////////////////////////////////////
 // tables to calculate view-frustum bounds in world space
@@ -1225,14 +1225,14 @@ void CRenderTarget::accum_direct_volumetric(CBackend& cmd_list, u32 sub_phase, c
     //	Set correct depth surface
     //	It's slow. Make this when shader is created
     {
-        char* pszSMapName;
+        LPCSTR pszSMapName;
         BOOL b_HW_smap = RImplementation.o.HW_smap;
         BOOL b_HW_PCF = RImplementation.o.HW_smap_PCF;
         if (b_HW_smap)
         {
             //if (b_HW_PCF) pszSMapName = r2_RT_smap_depth;
             //else pszSMapName = r2_RT_smap_depth;
-            char* smap_name[] = {r2_RT_sun_smap_depth0, r2_RT_sun_smap_depth1, r2_RT_sun_smap_depth2};
+            LPCSTR smap_name[] = {r2_RT_sun_smap_depth0, r2_RT_sun_smap_depth1, r2_RT_sun_smap_depth2};
             pszSMapName = RImplementation.o.ssfx_core ? smap_name[sub_phase] : r2_RT_smap_depth;
         }
         else

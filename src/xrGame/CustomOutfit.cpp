@@ -5,9 +5,9 @@
 
 #include "stdafx.h"
 
-#include "customoutfit.h"
-#include "../xrphysics/PhysicsShell.h"
-#include "inventory_space.h"
+#include "CustomOutfit.h"
+#include "../xrPhysics/PhysicsShell.h"
+#include "../xrServerEntities/inventory_space.h"
 #include "Inventory.h"
 #include "Actor.h"
 #include "game_cl_base.h"
@@ -271,7 +271,7 @@ BOOL CCustomOutfit::BonePassBullet(int boneID)
     return m_boneProtection->getBonePassBullet(s16(boneID));
 }
 
-#include "torch.h"
+#include "Torch.h"
 
 void CCustomOutfit::OnMoveToSlot(const SInvItemPlace& prev)
 {

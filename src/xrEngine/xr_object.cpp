@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "igame_level.h"
+#include "IGame_Level.h"
 
 #include "xr_object.h"
-#include "../xrcdb/xr_area.h"
-#include "render.h"
+#include "../xrCDB/xr_area.h"
+#include "Render.h"
 #include "xrLevel.h"
 //#include "fbasicvisual.h"
 #include "../Include/xrRender/RenderVisual.h"
@@ -59,7 +59,7 @@ void CObject::MakeMeCrow()
     u32 const object_frame_id = dwFrame_AsCrow;
     if (
         (u32)_InterlockedCompareExchange(
-            (long*)&dwFrame_AsCrow,
+            (volatile LONG*)&dwFrame_AsCrow,
             device_frame_id,
             object_frame_id) == device_frame_id)
         return;

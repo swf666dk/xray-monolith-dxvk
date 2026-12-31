@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UIDragDropListEx.h"
 #include "UIScrollBar.h"
-#include "object_broker.h"
+#include "../../xrServerEntities/object_broker.h"
 #include "UICellItem.h"
-#include "UICursor.h"
+#include "../UICursor.h"
 #include "../Level.h"
 //Alundaio
 #include "../Inventory.h"

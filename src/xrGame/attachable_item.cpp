@@ -8,10 +8,10 @@
 
 #include "stdafx.h"
 #include "../xrEngine/shader_bus.h"
-#include "physicsshellholder.h"
+#include "PhysicsShellHolder.h"
 #include "attachable_item.h"
-#include "inventoryowner.h"
-#include "inventory.h"
+#include "InventoryOwner.h"
+#include "Inventory.h"
 #include "../xrEngine/xr_input.h"
 #include "ui_base.h"
 #include "../Include/xrRender/RenderVisual.h"

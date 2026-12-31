@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "script_export_space.h"
-#include "particlesobject.h"
+#include "../xrServerEntities/script_export_space.h"
+#include "ParticlesObject.h"
 
 // refs
 class CObjectAnimator;

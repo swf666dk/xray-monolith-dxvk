@@ -1,4 +1,4 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_monster_movement_info.h"
 #include "script_game_object.h"
 #include "ai/monsters/control_com_defs.h"

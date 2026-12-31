@@ -4,12 +4,12 @@
 #include "ActorCameraCollisionInternal.h"
 
 #include "../xrEngine/CameraBase.h"
-#include "../xrEngine/gamemtllib.h"
+#include "../xrEngine/GameMtlLib.h"
 
-#include "phworld.h"
+#include "PHWorld.h"
 #include "PHShell.h"
 #include "Geometry.h"
-#include "iphysicsshellholder.h"
+#include "IPhysicsShellHolder.h"
 #include "ExtendedGeom.h"
 
 #if defined(DEBUG) || defined(DEBUG_DRAW)

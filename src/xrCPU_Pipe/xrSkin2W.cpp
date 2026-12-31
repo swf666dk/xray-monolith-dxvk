@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #pragma hdrstop
 
 #ifdef _EDITOR
-#include "skeletonX.h"
-#include "skeletoncustom.h"
+#include "../Layers/xrRender/SkeletonX.h"
+#include "../Layers/xrRender/SkeletonCustom.h"
 #endif // _EDITOR
 
 void __stdcall xrSkin1W_x86(vertRender* D,

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UICellCustomItems.h"
 #include "UIInventoryUtilities.h"
 #include "../Weapon.h"
@@ -413,7 +413,7 @@ CUIWeaponCellItem::CUIWeaponCellItem(CWeapon* itm)
         m_addon_offset[eLauncher].set(object()->GetGrenadeLauncherX(), object()->GetGrenadeLauncherY());
 }
 
-#include "../xrServerEntities/object_broker.h"
+#include "../../xrServerEntities/object_broker.h"
 
 CUIWeaponCellItem::~CUIWeaponCellItem()
 {

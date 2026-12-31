@@ -34,8 +34,8 @@ template <
         typename _2,
         typename _3,
         template <
-            typename _1,
-            typename _2> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor>
+            typename _4_a,
+            typename _4_b> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor>
 struct CDataStorageConstructor : public _algorithm::template CDataStorage<
                                      _manager_builder_allocator_constructor<
                                          _manager,

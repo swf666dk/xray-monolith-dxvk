@@ -7,7 +7,7 @@
 #include "Level_Bullet_Manager.h"
 #include "game_cl_base.h"
 #include "Actor.h"
-#include "gamepersistent.h"
+#include "GamePersistent.h"
 #include "mt_config.h"
 #include "game_cl_base_weapon_usage_statistic.h"
 #include "game_cl_mp.h"
@@ -159,7 +159,8 @@ void populateBulletTable(
     table["element"] = element;
 }
 
-CBulletManager::CBulletManager() : pure_relcase(&CBulletManager::net_Relcase)
+CBulletManager::CBulletManager()
+    : pure_relcase(this, &CBulletManager::net_Relcase)
 #if 0 //def PROFILE_CRITICAL_SECTIONS
     ,m_Lock(MUTEX_PROFILE_ID(CBulletManager))
 #ifdef DEBUG

@@ -931,6 +931,8 @@ public:
     : BaseType(function_to_bind)  { }
   void operator = (const BaseType &x)  {
         *static_cast<BaseType*>(this) = x; }
+  FastDelegate& operator = (int) { this->clear(); return *this; }
+  FastDelegate& operator = (long) { this->clear(); return *this; }
 };
 
 #endif //FASTDELEGATE_ALLOW_FUNCTION_TYPE_SYNTAX

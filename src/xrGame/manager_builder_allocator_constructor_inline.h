@@ -8,16 +8,16 @@
 
 #pragma once
 
-#define TEMPLATE_SPECIALIZATION                                        \
-    template <                                                         \
-        typename _manager,                                             \
-        typename _builder,                                             \
-        typename _allocator,                                           \
-        template <                                                     \
-            typename _builder,                                         \
-            typename _allocator> class _builder_allocator_constructor> \
-    template <                                                         \
-        template <typename T> class _vertex,                           \
+#define TEMPLATE_SPECIALIZATION                                         \
+    template <                                                          \
+        typename _manager,                                              \
+        typename _builder,                                              \
+        typename _allocator,                                            \
+        template <                                                      \
+            typename _TBuilder,                                         \
+            typename _TAllocator> class _builder_allocator_constructor> \
+    template <                                                          \
+        template <typename T> class _vertex,                            \
         template <typename T1, typename T2> class _index_vertex>
 
 #define CConstructorManagerBuilderAllocator \

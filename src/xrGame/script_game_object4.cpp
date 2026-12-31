@@ -2,7 +2,7 @@
 // script_game_object_trader.сpp :	функции для торговли и торговцев
 //////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_game_object.h"
 #include "script_game_object_impl.h"
 
@@ -18,8 +18,8 @@
 #include "sight_manager_space.h"
 #include "sight_control_action.h"
 #include "sight_manager.h"
-#include "physicobject.h"
-#include "artefact.h"
+#include "PhysicObject.h"
+#include "Artefact.h"
 #include "stalker_sound_data.h"
 
 #include "Actor.h"
@@ -27,7 +27,7 @@
 #include "Car.h"
 #include "helicopter.h"
 #include "InventoryOwner.h"
-#include "inventoryBox.h"
+#include "InventoryBox.h"
 #include "CustomZone.h"
 #include "TorridZone.h"
 #include "MosquitoBald.h"
@@ -39,10 +39,10 @@
 #include "WeaponAmmo.h"
 #include "WeaponMagazined.h"
 #include "WeaponMagazinedWGrenade.h"
-#include "ai\monsters\basemonster\base_monster.h"
-#include "scope.h"
-#include "silencer.h"
-#include "torch.h"
+#include "ai/monsters/basemonster/base_monster.h"
+#include "Scope.h"
+#include "Silencer.h"
+#include "Torch.h"
 #include "GrenadeLauncher.h"
 #include "searchlight.h"
 //#include "grenade.h"

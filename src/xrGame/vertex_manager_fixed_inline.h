@@ -104,7 +104,7 @@ IC void CFixedVertexManager::add_closed(CGraphVertex& vertex)
 }
 
 TEMPLATE_SPECIALIZATION
-IC typename CFixedVertexManager::_path_id_type CFixedVertexManager::current_path_id() const
+IC _path_id_type CFixedVertexManager::current_path_id() const
 {
     return (m_current_path_id);
 }

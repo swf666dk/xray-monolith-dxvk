@@ -1,12 +1,12 @@
 #pragma once
-#include "Iscript_attachment.h"
-#include "script_export_space.h"
+#include "iscript_attachment.h"
+#include "../xrServerEntities/script_export_space.h"
 #include "script_game_object.h"
 #include "script_light_inline.h"
 #include "physics_shell_scripted.h"
-#include "../xrcdb/ispatial.h"
+#include "../xrCDB/ISpatial.h"
 #include "../xrEngine/IRenderable.h"
-#include "../xrEngine/icollidable.h"
+#include "../xrEngine/ICollidable.h"
 #include "../xrEngine/xr_collide_form.h"
 
 class CHudItem;
@@ -128,7 +128,7 @@ private:
     xr_map<shared_str, script_attachment*> m_children;
     xr_map<u16, script_attachment_bone_cb*> m_bone_callbacks;
 
-    ::luabind::object* m_userdata;
+    mutable ::luabind::object* m_userdata;
 
     luabind::functor<bool>* m_ph_contact_callback_func;
     CPhysicsShell* m_physics_shell;
@@ -577,7 +577,7 @@ public:
         RemoveBoneCallback(bone_id(bone));
     }
 
-    Fmatrix GetTransform()
+    Fmatrix& GetTransform()
     {
         return renderable.xform;
     }

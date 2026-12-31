@@ -8,8 +8,8 @@
 
 #include "stdafx.h"
 #include "sound_player.h"
-#include "script_engine.h"
-#include "Script_Game_Object.h"
+#include "../xrServerEntities/script_engine.h"
+#include "script_game_object.h"
 //#include "GameObject.h"
 #include "script_callback_ex.h"
 #include "ai/stalker/ai_stalker_space.h"
@@ -17,9 +17,9 @@
 #include "../xrEngine/xr_object.h"
 #include "../xrEngine/bone.h"
 #include "../Include/xrRender/Kinematics.h"
-#include "profiler.h"
+#include "../xrCore/profiler.h"
 #include "sound_collection_storage.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
 CSoundPlayer::CSoundPlayer(CObject* object)
 {

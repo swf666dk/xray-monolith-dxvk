@@ -1,7 +1,7 @@
 #pragma once
 
-#include "weaponmagazinedwgrenade.h"
-#include "script_export_space.h"
+#include "WeaponMagazinedWGrenade.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CWeaponGroza : public CWeaponMagazinedWGrenade
 {

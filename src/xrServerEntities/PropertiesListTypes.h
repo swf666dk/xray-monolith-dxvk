@@ -2,7 +2,7 @@
 #ifndef PropertiesListTypesH
 #define PropertiesListTypesH
 
-#include "WaveForm.H"
+#include "WaveForm.h"
 #include "gametype_chooser.h"
 
 #ifdef __BORLANDC__
@@ -45,12 +45,13 @@ enum EPropType
 
 // refs
 struct xr_token;
+class TProperties;
 class PropValue;
 class PropItem;
 DEFINE_VECTOR(PropItem*, PropItemVec, PropItemIt);
 
 //------------------------------------------------------------------------------
-#include "../xrcore/ChooseTypes.H"
+#include "../xrCore/ChooseTypes.H"
 //------------------------------------------------------------------------------
 typedef xr_delegate<void(PropValue*, xr_string&)> TOnDrawTextEvent;
 typedef xr_delegate<void(PropItem*)> TOnClick;
@@ -677,8 +678,8 @@ public:
 public:
     NumericValue(T* val) : CustomValue<T>(val)
     {
-        value = val;
-        init_value = *value;
+        this->value = val;
+        this->init_value = *this->value;
         dec = 0;
     };
 
@@ -686,8 +687,8 @@ public:
                                                             dec(decim)
     {
         clamp(*val, lim_mn, lim_mx);
-        value = val;
-        init_value = *value;
+        this->value = val;
+        this->init_value = *this->value;
     };
 
     bool ApplyValue(const T& _val)
@@ -703,7 +704,7 @@ public:
         if (!OnDrawText.empty())
             OnDrawText(this, draw_val);
         else
-            draw_sprintf(draw_val, *value, dec);
+            draw_sprintf(draw_val, *this->value, dec);
         return draw_val;
     }
 };

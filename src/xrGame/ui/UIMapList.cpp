@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+#include "../stdafx.h"
 #include "UIMapList.h"
 #include "UIListBox.h"
 #include "UIFrameWindow.h"
@@ -9,13 +9,13 @@
 #include "UIMapInfo.h"
 #include "UIComboBox.h"
 #include "UIListBoxItem.h"
-#include "../../xrEngine/xr_ioconsole.h"
+#include "../../xrEngine/XR_IOConsole.h"
 #include "../string_table.h"
 
-#include "object_broker.h"
-#include "game_base.h"
+#include "../../xrServerEntities/object_broker.h"
+#include "../game_base.h"
 
-#include "ui/UICDkey.h"
+#include "UICDkey.h"
 
 extern ENGINE_API string512 g_sLaunchOnExit_app;
 extern ENGINE_API string512 g_sLaunchOnExit_params;
@@ -146,7 +146,7 @@ void CUIMapList::OnListItemClicked()
     m_pMapInfo->InitMap(M.map_name.c_str(), M.map_ver.c_str());
 }
 
-xr_token g_GameModes[];
+extern xr_token g_GameModes[];
 
 void CUIMapList::OnModeChange()
 {
@@ -310,7 +310,7 @@ void CUIMapList::SetServerParams(LPCSTR params)
     m_srv_params = params;
 }
 
-#include "uilistboxitem.h"
+#include "UIListBoxItem.h"
 
 void CUIMapList::AddWeather(const shared_str& WeatherType, const shared_str& WeatherTime, u32 _id)
 {

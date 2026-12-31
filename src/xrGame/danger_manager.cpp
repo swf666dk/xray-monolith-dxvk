@@ -6,15 +6,15 @@
 //	Description : Danger manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "danger_manager.h"
-#include "custommonster.h"
+#include "CustomMonster.h"
 #include "memory_space.h"
-#include "profiler.h"
+#include "../xrCore/profiler.h"
 #include "memory_manager.h"
 #include "enemy_manager.h"
-#include "actor.h"
-#include "object_broker.h"
+#include "Actor.h"
+#include "../xrServerEntities/object_broker.h"
 
 // Danger perception multipliers. 1.0 = original engine behaviour.
 // Applied as: base_score * multiplier. 0.0 disables that danger type entirely.

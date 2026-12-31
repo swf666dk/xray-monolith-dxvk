@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include "alife_space.h"
-#include "../xrEngine/render.h"
+#include "../xrServerEntities/alife_space.h"
+#include "../xrEngine/Render.h"
 #include "anticheat_dumpable_object.h"
 
 #include "../xrParticles/psystem.h"

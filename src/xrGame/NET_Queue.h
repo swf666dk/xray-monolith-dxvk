@@ -1,6 +1,6 @@
 #pragma once
 
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 
 extern BOOL g_bCheckTime;
 extern int g_dwEventDelay;

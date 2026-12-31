@@ -76,9 +76,16 @@ s64 smem_container::stat_economy(size_t* memory_usage)
 {
     s64 result = 0;
 
-    // __finally releases the lock on an exception, xrCore builds without C++ unwinding
+    // RAII guard releases the lock even if the body throws
     cs.Enter();
-    __try
+    struct EconomyGuard
+    {
+        xrCriticalSection& c;
+        ~EconomyGuard()
+        {
+            c.Leave();
+        }
+    } economy_guard{cs};
     {
 #ifdef USE_ROBINHOOD
         // Robin Hood owns malloc allocations, including old tables reused by its node
@@ -120,10 +127,6 @@ s64 smem_container::stat_economy(size_t* memory_usage)
         if (memory_usage)
             *memory_usage = used;
         result = unshared - s64(used);
-    }
-    __finally
-    {
-        cs.Leave();
     }
     return result;
 }

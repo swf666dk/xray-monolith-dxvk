@@ -1,6 +1,10 @@
 #ifndef __M__
 #define __M__
 
+#ifndef _WIN32
+#include "xrDeviceBridge.h"
+#endif
+
 /*
 * DirectX-compliant, ie row-column order, ie m[Row][Col].
 * Same as:
@@ -998,24 +1002,40 @@ public:
 
     IC SelfRef hud_to_world()
     {
+#ifdef _WIN32
         Device.hud_to_world(*this);
+#else
+        xrDevice_hud_to_world(*this);
+#endif
         return *this;
     }
 
     IC SelfRef cam_to_world()
     {
+#ifdef _WIN32
         Device.cam_to_world(*this);
+#else
+        xrDevice_cam_to_world(*this);
+#endif
         return *this;
     }
     IC SelfRef world_to_hud()
     {
+#ifdef _WIN32
         Device.world_to_hud(*this);
+#else
+        xrDevice_world_to_hud(*this);
+#endif
         return *this;
     }
 
     IC SelfRef custom_to_world(Self& proj)
     {
+#ifdef _WIN32
         Device.hud_to_world(*this, proj);
+#else
+        xrDevice_hud_to_world(*this, proj);
+#endif
         return *this;
     }
 };

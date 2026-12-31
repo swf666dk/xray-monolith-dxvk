@@ -3,12 +3,12 @@
 //
 //////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #include "character_info.h"
 
 #ifdef XRGAME_EXPORTS
-#include "ui/xrUIXmlParser.h"
-#include "PhraseDialog.h"
+#include "../xrGame/ui/xrUIXmlParser.h"
+#include "../xrGame/PhraseDialog.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 #else // XRGAME_EXPORTS
 #include "xrUIXmlParser.h"

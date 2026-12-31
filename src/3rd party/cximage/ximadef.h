@@ -2,6 +2,9 @@
 #define __ximadefs_h
 
 #include "ximacfg.h"
+#if defined(__linux__) && !defined(_WIN32)
+#include "../../Platform/xr_win32_compat.h"
+#endif
 
 #if defined(_AFXDLL)||defined(_USRDLL)
  #define DLL_EXP
@@ -50,16 +53,23 @@
  #define CXIMAGE_SUPPORT_WMF 0
 #endif
 
-#if !defined(WIN32) && !defined(_WIN32_WCE)
+#if !defined(WIN32) && !defined(_WIN32_WCE) && !defined(__linux__)
  #undef CXIMAGE_SUPPORT_WINDOWS
  #define CXIMAGE_SUPPORT_WINDOWS 0
 #endif
 
+#ifdef __cplusplus
+template <typename A, typename B>
+inline auto min(A a, B b) -> decltype(a < b ? a : b) { return a < b ? a : b; }
+template <typename A, typename B>
+inline auto max(A a, B b) -> decltype(a > b ? a : b) { return a > b ? a : b; }
+#else
 #ifndef min
 #define min(a,b) (((a)<(b))?(a):(b))
 #endif
 #ifndef max
 #define max(a,b) (((a)>(b))?(a):(b))
+#endif
 #endif
 
 #ifndef PI
@@ -90,7 +100,7 @@ typedef struct tagcomplex {
 #endif
 
 
-#if !defined(WIN32) && !defined(_WIN32_WCE)
+#if !defined(WIN32) && !defined(_WIN32_WCE) && !defined(__linux__)
 
 #include <stdlib.h>
 #include <string.h>

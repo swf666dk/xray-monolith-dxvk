@@ -37,7 +37,7 @@
 #include "core/converter.h"
 #include "core/device.h"
 #include "core/logging.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 
 #include <AudioUnit/AudioUnit.h>
 #include <AudioToolbox/AudioToolbox.h>

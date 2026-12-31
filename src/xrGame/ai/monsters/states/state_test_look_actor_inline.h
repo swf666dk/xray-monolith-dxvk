@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../../level.h"
+#include "../../../Level.h"
 
 #define TEMPLATE_SPECIALIZATION template < \
     typename _Object>
@@ -10,8 +10,8 @@
 TEMPLATE_SPECIALIZATION
 void CStateMonsterLookActorAbstract::execute()
 {
-    object->set_action(ACT_STAND_IDLE);
-    object->dir().face_target(Level().CurrentEntity()->Position(), 1200);
+    this->object->set_action(ACT_STAND_IDLE);
+    this->object->dir().face_target(Level().CurrentEntity()->Position(), 1200);
 }
 
 #define CStateMonsterTurnAwayFromActorAbstract CStateMonsterTurnAwayFromActor<_Object>
@@ -21,12 +21,12 @@ void CStateMonsterTurnAwayFromActorAbstract::execute()
 {
     Fvector point;
     Fvector dir;
-    dir.sub(object->Position(), Level().CurrentEntity()->Position());
+    dir.sub(this->object->Position(), Level().CurrentEntity()->Position());
     dir.normalize();
-    point.mad(object->Position(), dir, 2.f);
+    point.mad(this->object->Position(), dir, 2.f);
 
-    object->set_action(ACT_STAND_IDLE);
-    object->dir().face_target(point, 1200);
+    this->object->set_action(ACT_STAND_IDLE);
+    this->object->dir().face_target(point, 1200);
 }
 
 #define CStateMonstertTestIdleAbstract CStateMonstertTestIdle<_Object>
@@ -34,7 +34,7 @@ void CStateMonsterTurnAwayFromActorAbstract::execute()
 TEMPLATE_SPECIALIZATION
 void CStateMonstertTestIdleAbstract::execute()
 {
-    object->set_action(ACT_STAND_IDLE);
+    this->object->set_action(ACT_STAND_IDLE);
 }
 
 #undef TEMPLATE_SPECIALIZATION

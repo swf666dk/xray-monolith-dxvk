@@ -3,9 +3,9 @@
 //////////////////////////////////////////////////////////////////////
 #pragma once
 
-#include "../../xrCore/xrpool.h"
-#include "detailformat.h"
-#include "detailmodel.h"
+#include "../../xrCore/xrPool.h"
+#include "DetailFormat.h"
+#include "DetailModel.h"
 #include "light.h"
 
 class CDSGraphManager;

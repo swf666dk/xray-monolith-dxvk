@@ -1,9 +1,9 @@
 #include "stdafx.h"
 
 #include "Actor.h"
-#include "level.h"
-#include "actorEffector.h"
-#include "ai_sounds.h"
+#include "Level.h"
+#include "ActorEffector.h"
+#include "../xrServerEntities/ai_sounds.h"
 
 #include "ActorNightVision.h"
 

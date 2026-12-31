@@ -8,7 +8,11 @@
 
 // can you say "barebone"?
 #ifndef _MM_ALIGN16
+#ifdef _MSC_VER
 #define _MM_ALIGN16 __declspec(align(16))
+#else
+#define _MM_ALIGN16 alignas(16)
+#endif
 #endif // _MM_ALIGN16
 
 struct _MM_ALIGN16 vec_t : public Fvector3

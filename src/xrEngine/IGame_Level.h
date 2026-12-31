@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "iinputreceiver.h"
+#include "IInputReceiver.h"
 #include "xr_object_list.h"
-#include "../xrcdb/xr_area.h"
+#include "../xrCDB/xr_area.h"
 
 // refs
 class ENGINE_API CCameraManager;
@@ -161,21 +161,26 @@ public:
 //-----------------------------------------------------------------------------------------------------------
 extern ENGINE_API IGame_Level* g_pGameLevel;
 
+#if 0  // legacy helpers were already broken on Windows (wrong argument counts) and are unused
 template <typename _class_type>
-void relcase_register(_class_type* self, void (xr_stdcall _class_type::*function_to_bind)(CObject*))
+void relcase_register(_class_type* self, void (xr_stdcall _class_type::* function_to_bind)(CObject*))
 {
-    g_pGameLevel->Objects.relcase_register(
-        CObjectList::RELCASE_CALLBACK(
-            self,
-            function_to_bind));
+	g_pGameLevel->Objects.relcase_register(
+		CObjectList::RELCASE_CALLBACK(
+			self,
+			function_to_bind),
+		nullptr
+	);
 }
 
 template <typename _class_type>
-void relcase_unregister(_class_type* self, void (xr_stdcall _class_type::*function_to_bind)(CObject*))
+void relcase_unregister(_class_type* self, void (xr_stdcall _class_type::* function_to_bind)(CObject*))
 {
-    g_pGameLevel->Objects.relcase_unregister(
-        CObjectList::RELCASE_CALLBACK(
-            self,
-            function_to_bind));
+	g_pGameLevel->Objects.relcase_unregister(
+		CObjectList::RELCASE_CALLBACK(
+			self,
+			function_to_bind)
+	);
 }
+#endif // #if 0
 #endif

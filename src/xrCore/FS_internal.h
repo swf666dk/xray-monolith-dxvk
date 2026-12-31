@@ -26,7 +26,7 @@ private:
         if (fwrite(ptr, size, 1, hf) == 1)
             return;
         failed = true;
-        R_ASSERT3(optional, "Can't write mem block to file. Disk maybe full.", _sys_errlist[errno]);
+        R_ASSERT3(optional, "Can't write mem block to file. Disk maybe full.", strerror(errno));
     }
 
 public:
@@ -41,14 +41,14 @@ public:
         {
             int handle = _sopen(fName.c_str(), _O_WRONLY | _O_TRUNC | _O_CREAT | _O_BINARY, SH_DENYWR);
             if (handle == -1)
-                Msg("!Can't create file: '%s'. Error: '%s'.", fName.c_str(), _sys_errlist[errno]);
+                Msg("!Can't create file: '%s'. Error: '%s'.", fName.c_str(), strerror(errno));
             hf = handle == -1 ? nullptr : _fdopen(handle, "wb");
         }
         else
         {
-            hf = fopen(fName.c_str(), "wb");
+            hf = xr_fopen_resolved(fName.c_str(), "wb");
             if (hf == 0)
-                Msg("!Can't write file: '%s'. Error: '%s'.", fName.c_str(), _sys_errlist[errno]);
+                Msg("!Can't write file: '%s'. Error: '%s'.", fName.c_str(), strerror(errno));
         }
     }
 

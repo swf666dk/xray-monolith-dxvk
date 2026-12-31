@@ -1,31 +1,31 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 
 #include "UIMainIngameWnd.h"
 #include "UIMessagesWindow.h"
 #include "../UIZoneMap.h"
 
 #include <dinput.h>
-#include "../actor.h"
+#include "../Actor.h"
 #include "../ActorCondition.h"
 #include "../EntityCondition.h"
 #include "../CustomOutfit.h"
 #include "../ActorHelmet.h"
 #include "../PDA.h"
-#include "../xrServerEntities/character_info.h"
-#include "../inventory.h"
+#include "../../xrServerEntities/character_info.h"
+#include "../Inventory.h"
 #include "../UIGameSP.h"
-#include "../weaponmagazined.h"
-#include "../missile.h"
+#include "../WeaponMagazined.h"
+#include "../Missile.h"
 #include "../Grenade.h"
-#include "../xrServerEntities/xrServer_objects_ALife.h"
+#include "../../xrServerEntities/xrServer_Objects_ALife.h"
 #include "../alife_simulator.h"
 #include "../alife_object_registry.h"
 #include "../game_cl_base.h"
-#include "../level.h"
+#include "../Level.h"
 #include "../seniority_hierarchy_holder.h"
 
 #include "../date_time.h"
-#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
+#include "../../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
 #include "../../xrEngine/LightAnimLibrary.h"
 
 #include "UIInventoryUtilities.h"
@@ -48,15 +48,15 @@
 #include "map_hint.h"
 #include "../game_news.h"
 
-#include "static_cast_checked.hpp"
-#include "game_cl_capture_the_artefact.h"
+#include "../static_cast_checked.hpp"
+#include "../game_cl_capture_the_artefact.h"
 #include "UIHudStatesWnd.h"
 #include "UIActorMenu.h"
 
 void test_draw();
 void test_key(int dik);
 
-#include "../Include/xrRender/Kinematics.h"
+#include "../../Include/xrRender/Kinematics.h"
 
 using namespace InventoryUtilities;
 //BOOL		g_old_style_ui_hud			= FALSE;
@@ -252,7 +252,7 @@ void CUIMainIngameWnd::Init()
         string32 path;
         xr_sprintf(path, "quick_slot%d", i);
         CUIXmlInit::InitStatic(uiXml, path, 0, m_quick_slots_icons.back());
-        xr_sprintf(path, "%s:counter", path);
+        xr_strcat(path, sizeof(path), ":counter");
         UIHelper::CreateStatic(uiXml, path, m_quick_slots_icons.back());
     }
     m_QuickSlotText1 = UIHelper::CreateTextWnd(uiXml, "quick_slot0_text", this);

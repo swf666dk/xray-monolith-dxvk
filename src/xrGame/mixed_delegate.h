@@ -2,8 +2,8 @@
 #define MIXED_DELEGATE_INCLUDED
 
 #include "../xrCore/xr_delegate.h"
-#include "pch_script.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/pch_script.h"
+#include "../xrServerEntities/script_export_space.h"
 #include "script_callback_ex.h"
 #include "mixed_delegate_unique_tags.h"
 
@@ -103,15 +103,16 @@ private:
     DECLARE_SCRIPT_REGISTER_FUNCTION
 }; //class mixed_delegate
 
-#define DEFINE_MIXED_DELEGATE_SCRIPT(type, name_str)                                 \
-    void type::script_register(lua_State* L)                                         \
-    {                                                                                \
-        module(L)                                                                    \
-            [class_<type>(name_str)                                                  \
-                 .def(constructor<>())                                               \
-                 .def(constructor<type::lua_object_type, type::lua_function_type>()) \
-                 .def("bind", &type::bind)                                           \
-                 .def("clear", &type::clear)];                                       \
+#define DEFINE_MIXED_DELEGATE_SCRIPT(type, name_str)                                                        \
+    template <>                                                                                             \
+    void type::script_register(lua_State* L)                                                                \
+    {                                                                                                       \
+        module(L)                                                                                           \
+            [class_<type>(name_str)                                                                         \
+                 .def(constructor<>())                                                                      \
+                 .def(constructor<type::lua_object_type, type::lua_function_type>())                        \
+                 .def("bind", (void(type::*)(type::lua_object_type, type::lua_function_type))(&type::bind)) \
+                 .def("clear", &type::clear)];                                                              \
     };
 
 #endif //#ifndef MIXED_DELEGATE_INCLUDED

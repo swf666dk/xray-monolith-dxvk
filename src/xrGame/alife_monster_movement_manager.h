@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CMovementManagerHolder;
 class CALifeMonsterDetailPathManager;
@@ -16,7 +16,7 @@ class CALifeMonsterPatrolPathManager;
 
 namespace MovementManager
 {
-    enum EPathType;
+    enum EPathType : int;
 };
 
 class CALifeMonsterMovementManager

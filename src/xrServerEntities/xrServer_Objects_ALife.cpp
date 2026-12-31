@@ -6,7 +6,7 @@
 //	Description : Server objects for ALife simulator
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #include "xrServer_Objects_ALife.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "game_base_space.h"
@@ -18,16 +18,16 @@
 #endif // AI_COMPILER
 
 #ifndef XRGAME_EXPORTS
-#include "bone.h"
-#include "defines.h"
+#include "../xrEngine/bone.h"
+#include "../xrEngine/defines.h"
 LPCSTR GAME_CONFIG = "game.ltx";
 #else // XRGAME_EXPORTS
 #include "../xrEngine/bone.h"
-#include "../xrEngine/render.h"
+#include "../xrEngine/Render.h"
 #endif // XRGAME_EXPORTS
 
 #ifdef XRSE_FACTORY_EXPORTS
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 #include "script_engine.h"
 #pragma warning(push)
 #pragma warning(disable : 4995)

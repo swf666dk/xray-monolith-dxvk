@@ -506,15 +506,9 @@ bool dxRenderDeviceRender::ResourcesGetMemoryUsage(u64& m_base, u32& c_base, u64
     bool measured = false;
     // __finally releases the lock on an exception, the renderer builds without C++ unwinding
     resources_lock.Enter();
-    __try
-    {
-        if (Resources)
-            measured = Resources->_GetMemoryUsage(m_base, c_base, m_lmaps, c_lmaps);
-    }
-    __finally
-    {
-        resources_lock.Leave();
-    }
+    if (Resources)
+        measured = Resources->_GetMemoryUsage(m_base, c_base, m_lmaps, c_lmaps);
+    resources_lock.Leave();
     return measured;
 }
 

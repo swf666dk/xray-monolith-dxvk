@@ -6,8 +6,8 @@
 //	Description : inventory upgrade UI window (additional) class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
-#include "object_broker.h"
+#include "../../xrServerEntities/pch_script.h"
+#include "../../xrServerEntities/object_broker.h"
 #include "UIInventoryUpgradeWnd.h"
 #include "xrUIXmlParser.h"
 #include "UIXmlInit.h"

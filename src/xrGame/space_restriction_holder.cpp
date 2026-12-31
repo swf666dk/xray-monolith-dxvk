@@ -8,12 +8,12 @@
 
 #include "stdafx.h"
 #include "space_restriction_holder.h"
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 #include "space_restrictor.h"
 #include "space_restriction_bridge.h"
 #include "space_restriction_shape.h"
 #include "space_restriction_composition.h"
-#include "restriction_space.h"
+#include "../xrServerEntities/restriction_space.h"
 
 #pragma warning(push)
 #pragma warning(disable : 4995)

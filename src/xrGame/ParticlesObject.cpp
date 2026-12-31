@@ -7,10 +7,10 @@
 #include "../xrEngine/defines.h"
 #include "../Include/xrRender/RenderVisual.h"
 #include "../Include/xrRender/ParticleCustom.h"
-#include "../xrEngine/render.h"
+#include "../xrEngine/Render.h"
 #include "../xrEngine/IGame_Persistent.h"
-#include "../xrEngine/environment.h"
-#include "_thread_types.h"
+#include "../xrEngine/Environment.h"
+#include "../xrCore/_thread_types.h"
 
 #include "../xrCore/profiler.h"
 

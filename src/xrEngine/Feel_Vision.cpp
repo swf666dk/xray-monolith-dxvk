@@ -1,15 +1,16 @@
 #include "stdafx.h"
-#include "feel_vision.h"
-#include "render.h"
+#include "Feel_Vision.h"
+#include "Render.h"
 #include "xr_collide_form.h"
-#include "igame_level.h"
+#include "IGame_Level.h"
 #include "cl_intersect.h"
 
 using Feel::Vision;
 
-Vision::Vision(CObject* owner) : pure_relcase(&Vision::feel_vision_relcase),
-                                 pure_relcase_visual(&Vision::feel_vision_relcase),
-                                 m_owner(owner)
+Vision::Vision(CObject* owner)
+    : pure_relcase(this, &Vision::feel_vision_relcase),
+      pure_relcase_visual(this, &Vision::feel_vision_relcase),
+      m_owner(owner)
 {
     feel_visible.clear();
 }

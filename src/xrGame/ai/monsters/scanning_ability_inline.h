@@ -10,7 +10,7 @@ TEMPLATE_SPECIALIZATION
 void CScanningAbilityAbstract::on_destroy()
 {
     if (m_this_scan)
-        object->can_scan = true;
+        this->object->can_scan = true;
     m_this_scan = false;
 }
 
@@ -67,13 +67,13 @@ void CScanningAbilityAbstract::schedule_update()
     // check if we end scanning
     if (m_this_scan && !sound_scan._feedback())
     {
-        object->can_scan = true;
+        this->object->can_scan = true;
         m_this_scan = false;
     }
 
     if (state == eStateDisabled)
         return;
-    if (!object->g_Alive())
+    if (!this->object->g_Alive())
         return;
 
     CActor* scan_obj = smart_cast<CActor*>(Level().CurrentEntity());
@@ -83,7 +83,7 @@ void CScanningAbilityAbstract::schedule_update()
     // проверка на активность
     if (state == eStateNotActive)
     {
-        if (scan_obj->Position().distance_to(object->Position()) < scan_radius)
+        if (scan_obj->Position().distance_to(this->object->Position()) < scan_radius)
             state = eStateScanning;
     }
 
@@ -107,7 +107,7 @@ void CScanningAbilityAbstract::schedule_update()
                 sound_scan.set_position(scan_obj->Position());
             else
             {
-                if (object->can_scan)
+                if (this->object->can_scan)
                 {
                     // играть звук
                     ::Sound->play_at_pos(sound_scan, 0, scan_obj->Position());
@@ -117,7 +117,7 @@ void CScanningAbilityAbstract::schedule_update()
                     Actor()->Cameras().AddPPEffector(xr_new<CMonsterEffector>(
                         m_effector_info, m_effector_time, m_effector_time_attack, m_effector_time_release));
 
-                    object->can_scan = false;
+                    this->object->can_scan = false;
                     m_this_scan = true;
                 }
             }

@@ -181,7 +181,7 @@ void mdump(C c)
 {
     if (0 == c.size())
         return;
-    for (C::iterator I = c.begin(); I != c.end(); I++)
+    for (typename C::iterator I = c.begin(); I != c.end(); I++)
         Msg("*        : %3d: %s", I->second->ref_count.load(std::memory_order_relaxed), I->second->cName.c_str());
 }
 

@@ -1,4 +1,4 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_implot.h"
 #include "implot/implot.h"
 #include "implot/implot_internal.h"

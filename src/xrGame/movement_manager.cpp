@@ -6,7 +6,7 @@
 //	Description : Movement manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "movement_manager.h"
 #include "movement_manager_space.h"
 #include "game_location_selector.h"
@@ -15,13 +15,13 @@
 #include "level_path_manager.h"
 #include "detail_path_manager.h"
 #include "patrol_path_manager.h"
-#include "xrmessages.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "ai_object_location.h"
-#include "custommonster.h"
+#include "CustomMonster.h"
 #include "location_manager.h"
 #include "level_path_builder.h"
 #include "detail_path_builder.h"
-#include "profiler.h"
+#include "../xrCore/profiler.h"
 #include "mt_config.h"
 //#include "custommonster.h"
 

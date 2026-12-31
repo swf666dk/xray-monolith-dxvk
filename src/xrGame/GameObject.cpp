@@ -1,29 +1,29 @@
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "GameObject.h"
 //#include "../Include/xrRender/RenderVisual.h"
 #include "../Include/xrRender/RenderVisual.h"
-#include "../xrphysics/PhysicsShell.h"
+#include "../xrPhysics/PhysicsShell.h"
 #include "ai_space.h"
 #include "CustomMonster.h"
-#include "physicobject.h"
+#include "PhysicObject.h"
 #include "HangingLamp.h"
-#include "../xrphysics/PhysicsShell.h"
+#include "../xrPhysics/PhysicsShell.h"
 #include "game_sv_single.h"
 #include "level_graph.h"
 #include "ph_shell_interface.h"
 #include "script_game_object.h"
-#include "xrserver_objects_alife.h"
-#include "xrServer_Objects_ALife_Items.h"
+#include "../xrServerEntities/xrServer_Objects_ALife.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Items.h"
 #include "game_cl_base.h"
-#include "object_factory.h"
+#include "../xrServerEntities/object_factory.h"
 #include "../Include/xrRender/Kinematics.h"
 #include "ai_object_location_impl.h"
 #include "game_graph.h"
 #include "ai_debug.h"
-#include "../xrEngine/igame_level.h"
-#include "level.h"
+#include "../xrEngine/IGame_Level.h"
+#include "Level.h"
 #include "script_callback_ex.h"
-#include "../xrphysics/MathUtils.h"
+#include "../xrPhysics/MathUtils.h"
 #include "game_cl_base_weapon_usage_statistic.h"
 #include "game_cl_mp.h"
 #include "reward_event_generator.h"
@@ -31,7 +31,7 @@
 #include "ai_obstacle.h"
 #include "magic_box3.h"
 #include "animation_movement_controller.h"
-#include "../xrengine/xr_collide_form.h"
+#include "../xrEngine/xr_collide_form.h"
 #include "../xrEngine/GameMtlLib.h"
 #include "script_attachment_manager.h"
 #include "player_hud.h"
@@ -455,10 +455,11 @@ BOOL CGameObject::net_Spawn(CSE_Abstract* DC)
     {
 #pragma warning(push)
 #pragma warning(disable : 4238)
+        IReader ini_reader(
+            (void*)(*(O->m_ini_string)),
+            O->m_ini_string.size());
         m_ini_file = xr_new<CInifile>(
-            &IReader(
-                (void*)(*(O->m_ini_string)),
-                O->m_ini_string.size()),
+            &ini_reader,
             FS.get_path("$game_config$")->m_Path);
 #pragma warning(pop)
     }
@@ -1079,7 +1080,7 @@ script_attachment* CGameObject::get_attachment(LPCSTR name)
 {
     if (m_script_attachments.size())
     {
-        auto& att = m_script_attachments.find(name);
+        auto att = m_script_attachments.find(name);
         if (att != m_script_attachments.end())
             return att->second;
     }
@@ -1165,7 +1166,7 @@ void CGameObject::u_EventSend(NET_Packet& P, u32 dwFlags)
     Level().Send(P, dwFlags);
 }
 
-#include "bolt.h"
+#include "Bolt.h"
 
 void CGameObject::OnH_B_Chield()
 {
@@ -1569,7 +1570,8 @@ void CGameObject::DBGDrawPhysicsShell()
                 if (cylinder)
                 {
                     Fmatrix xform;
-                    cylinder->get_Box(xform, Fvector());
+                    Fvector tmp_size;
+                    cylinder->get_Box(xform, tmp_size);
                     Level().debug_renderer().draw_cylinder(xform, cylinder->height(), cylinder->radius(), color_xrgb(255, 0, 255), false);
                     continue;
                 }

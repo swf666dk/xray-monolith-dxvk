@@ -11,6 +11,12 @@
 #include "vertex_path.h"
 #include "data_storage_constructor.h"
 
+template <typename T>
+struct xr_dist_alias
+{
+    typedef T _dist_type;
+};
+
 template <
     typename _dist_type,
     typename _priority_queue,
@@ -27,32 +33,31 @@ template <
         typename _2,
         typename _3,
         template <
-            typename _1,
-            typename _2> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor,
+            typename _4_a,
+            typename _4_b> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor,
     template <
         typename _algorithm,
         typename _manager,
-        typename _builder,
-        typename _allocator,
-        template <typename _T> class _vertex,
+        typename _DSBuilder,
+        typename _DSAllocator,
+        template <typename _T> class _DSVertex,
         template <
-            typename _1,
-            typename _2> class _builder_allocator_constructor = CBuilderAllocatorConstructor,
+            typename _DSB1,
+            typename _DSB2> class _DSBuilderAllocatorConstructor = CBuilderAllocatorConstructor,
         template <
-            typename _1,
-            typename _2,
-            typename _3,
+            typename _DSM1,
+            typename _DSM2,
+            typename _DSM3,
             template <
-                typename _1,
-                typename _2> class _4> class _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor> class _data_storage_constructor = CDataStorageConstructor,
+                typename _DSI1,
+                typename _DSI2> class _DSI4> class _DSManagerBuilderAllocatorConstructor = CManagerBuilderAllocatorConstructor> class _data_storage_constructor = CDataStorageConstructor,
     typename _iteration_type = u32>
 class CDijkstra
 {
 public:
     template <typename T1>
-    struct _Vertex : public _vertex<T1>
+    struct _Vertex : public _vertex<T1>, public xr_dist_alias<_dist_type>
     {
-        typedef _dist_type _dist_type;
 
         _dist_type _f;
         T1* _back;
@@ -83,9 +88,8 @@ public:
         _manager_builder_allocator_constructor>
         CDataStorage;
 
-protected:
+public:
     typedef typename CDataStorage::CGraphVertex CGraphVertex;
-    typedef typename CGraphVertex::_dist_type _dist_type;
     typedef typename CGraphVertex::_index_type _index_type;
 
 protected:

@@ -12,10 +12,15 @@
 #include "action_base.h"
 #include "property_evaluator.h"
 #include "property_storage.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 #include "ai_debug.h"
 
 class CScriptGameObject;
+template <typename T>
+struct xr_world_operator_alias
+{
+    typedef T _world_operator;
+};
 
 template <
     typename _object_type,
@@ -24,7 +29,8 @@ template <
     typename _condition_evaluator = CPropertyEvaluator<_object_type>,
     typename _world_operator_ptr = _world_operator*,
     typename _condition_evaluator_ptr = _condition_evaluator*>
-class CActionPlanner : public CProblemSolver<
+class CActionPlanner : public xr_world_operator_alias<_world_operator>,
+                       public CProblemSolver<
                            GraphEngineSpace::CWorldProperty,
                            GraphEngineSpace::CWorldState,
                            _world_operator,
@@ -55,7 +61,6 @@ public:
 
     typedef GraphEngineSpace::CWorldProperty CWorldProperty;
     typedef GraphEngineSpace::CWorldState CWorldState;
-    typedef _world_operator _world_operator;
 
 protected:
     bool m_initialized;

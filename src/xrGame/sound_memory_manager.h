@@ -19,7 +19,7 @@ namespace MemorySpace
     struct CSoundObject;
 };
 
-enum ESoundTypes;
+enum ESoundTypes : unsigned int;
 
 class CCustomMonster;
 class CAI_Stalker;

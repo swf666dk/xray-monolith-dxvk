@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../xrGame/stdafx.h"
 #pragma hdrstop
 
 #include "PHNetState.h"

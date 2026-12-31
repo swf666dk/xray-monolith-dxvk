@@ -9,25 +9,25 @@
 #pragma once
 
 #include "script_abstract_action.h"
-#include "script_export_space.h"
+#include "../xrServerEntities/script_export_space.h"
 
 namespace DetailPathManager
 {
-    enum EDetailPathType;
+    enum EDetailPathType : int;
 };
 
 namespace MonsterSpace
 {
-    enum EBodyState;
-    enum EMovementType;
-    enum EScriptMonsterMoveAction;
-    enum EScriptMonsterSpeedParam;
+    enum EBodyState : int;
+    enum EMovementType : int;
+    enum EScriptMonsterMoveAction : int;
+    enum EScriptMonsterSpeedParam : int;
 };
 
 namespace PatrolPathManager
 {
-    enum EPatrolStartType;
-    enum EPatrolRouteType;
+    enum EPatrolStartType : int;
+    enum EPatrolRouteType : int;
 };
 
 class CPatrolPath;

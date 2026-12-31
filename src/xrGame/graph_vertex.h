@@ -8,16 +8,33 @@
 
 #pragma once
 
-#include "object_broker.h"
+#include "../xrServerEntities/object_broker.h"
 
+#ifndef XR_GRAPH_TYPE_ALIASES
+#define XR_GRAPH_TYPE_ALIASES
+template <typename T>
+struct xr_vertex_id_alias
+{
+    typedef T _vertex_id_type;
+};
+template <typename T>
+struct xr_edge_weight_type_alias
+{
+    typedef T _edge_weight_type;
+};
+template <typename T>
+struct xr_vertex_type_alias
+{
+    typedef T _vertex_type;
+};
+#endif
 template <
     typename _data_type,
     typename _vertex_id_type,
     typename _graph_type>
-class CVertex
+class CVertex : public xr_vertex_id_alias<_vertex_id_type>
 {
 public:
-    typedef _vertex_id_type _vertex_id_type;
     typedef typename _graph_type::CEdge _edge_type;
     typedef typename _edge_type::_edge_weight_type _edge_weight_type;
     typedef xr_vector<_edge_type> EDGES;

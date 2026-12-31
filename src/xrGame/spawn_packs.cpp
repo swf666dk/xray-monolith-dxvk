@@ -10,8 +10,8 @@
 #include "game_graph_builder.h"
 #include "patrol_path.h"
 #include "patrol_path_storage.h"
-#include "xrmessages.h"
-#include "clsid_game.h"
+#include "../xrServerEntities/xrMessages.h"
+#include "../xrServerEntities/clsid_game.h"
 
 extern LPCSTR LEVEL_GRAPH_NAME;
 

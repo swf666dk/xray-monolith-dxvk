@@ -6,7 +6,7 @@
 //	Description :
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../../../xrServerEntities/pch_script.h"
 #include "ai_stalker.h"
 #include "../../cover_point.h"
 #include "../../cover_evaluators.h"
@@ -24,7 +24,7 @@
 #include "../../smart_cover_animation_planner.h"
 #include "../../script_game_object.h"
 #include "../../stalker_decision_space.h"
-#include "../../weapon.h"
+#include "../../Weapon.h"
 
 extern const float MIN_SUITABLE_ENEMY_DISTANCE = 3.f;
 

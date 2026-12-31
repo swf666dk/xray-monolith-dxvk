@@ -1,5 +1,5 @@
-#include "pch_script.h"
-#include "mincer.h"
+#include "../xrServerEntities/pch_script.h"
+#include "Mincer.h"
 #include "RadioactiveZone.h"
 
 using namespace luabind;

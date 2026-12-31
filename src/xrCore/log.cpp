@@ -25,7 +25,7 @@ xr_string FormatString(LPCSTR fmt, ...)
 
 // Timestamp flag and helpers
 BOOL logTimestamps = FALSE;
-enum Console_mark;
+enum Console_mark : int;
 extern bool is_console_mark(Console_mark type);
 
 void Log(const char* s)
@@ -168,14 +168,12 @@ void xrLogger::UnpauseLogging()
     // Immediate mode runs in the crash filter, so a drain held elsewhere hands off to the log thread
     if (bImmediateMode && logFlushGuard.TryEnter())
     {
-        __try
         {
+
             InternalPrintAllRecords();
         }
-        __finally
-        {
-            logFlushGuard.Leave();
-        }
+
+        logFlushGuard.Leave();
     }
     else
         SetEvent(hLogThread);
@@ -215,18 +213,16 @@ void xrLogger::SimpleMessage(LPCSTR Message, u32 MessageSize /*= 0*/)
     // so a guard would stay owned after an exception caught higher up
     bool queued = false;
     logDataGuard.Enter();
-    __try
     {
+
         if (bIsAlive)
         {
             logData->emplace(LogRecord(msgToLog.c_str(), (u32)msgToLog.size()));
             queued = true;
         }
     }
-    __finally
-    {
-        logDataGuard.Leave();
-    }
+
+    logDataGuard.Leave();
 
     // Immediate mode drains here under logFlushGuard, which must not nest inside logDataGuard
     if (queued)
@@ -273,8 +269,8 @@ void xrLogger::InitLog()
 void xrLogger::InternalFlushLog()
 {
     logFlushGuard.Enter();
-    __try
     {
+
         PROF_EVENT("Log Flush", PROF_CAT(IO))
         if (logFile != nullptr)
         {
@@ -282,14 +278,14 @@ void xrLogger::InternalFlushLog()
             mutableWritter->flush();
         }
     }
-    __finally
-    {
-        logFlushGuard.Leave();
-    }
+
+    logFlushGuard.Leave();
 }
 
 void xrLogger::FlushLog()
 {
+    if (theLogger == nullptr)
+        return;
     theLogger->bFlushRequested = true;
     theLogger->UnpauseLogging();
 }
@@ -313,27 +309,23 @@ void xrLogger::AddLogCallback(LogCallback logCb)
         return;
 
     theLogger->logCallbackGuard.Enter();
-    __try
     {
+
         theLogger->logCallbackList.push_back(logCb);
     }
-    __finally
-    {
-        theLogger->logCallbackGuard.Leave();
-    }
+
+    theLogger->logCallbackGuard.Leave();
 }
 
 void xrLogger::RemoveLogCallback(LogCallback logCb)
 {
     theLogger->logCallbackGuard.Enter();
-    __try
     {
+
         theLogger->logCallbackList.remove(logCb);
     }
-    __finally
-    {
-        theLogger->logCallbackGuard.Leave();
-    }
+
+    theLogger->logCallbackGuard.Leave();
 }
 
 void xrLogger::InternalCloseLog()
@@ -343,8 +335,8 @@ void xrLogger::InternalCloseLog()
 
     // Hold the drain lock so the log thread cannot write while the file closes
     logFlushGuard.Enter();
-    __try
     {
+
         InternalPrintAllRecords();
         InternalFlushLog();
 
@@ -354,10 +346,8 @@ void xrLogger::InternalCloseLog()
         if (tempCopy != nullptr)
             FS.w_close(tempCopy);
     }
-    __finally
-    {
-        logFlushGuard.Leave();
-    }
+
+    logFlushGuard.Leave();
 
     UnpauseLogging();
 }
@@ -459,7 +449,6 @@ void xrLogger::InternalPrintRecord()
 
         bool reportWriteFailure = false;
         logCallbackGuard.Enter();
-        __try
         {
             // the console still shows this when the disk is full
             static bool writeFailed = false;
@@ -471,10 +460,7 @@ void xrLogger::InternalPrintRecord()
                 FnCallback(finalLine);
             }
         }
-        __finally
-        {
-            logCallbackGuard.Leave();
-        }
+        logCallbackGuard.Leave();
 
         // added outside the guard since immediate mode takes it again while printing
         if (reportWriteFailure)
@@ -486,8 +472,8 @@ void xrLogger::InternalPrintAllRecords()
 {
     // One drain at a time, a second one would pop the record the first just checked
     logFlushGuard.Enter();
-    __try
     {
+
         while (true)
         {
             {
@@ -498,10 +484,8 @@ void xrLogger::InternalPrintAllRecords()
             InternalPrintRecord();
         }
     }
-    __finally
-    {
-        logFlushGuard.Leave();
-    }
+
+    logFlushGuard.Leave();
 }
 
 void xrLogger::LogThreadEntry()

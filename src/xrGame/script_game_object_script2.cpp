@@ -6,9 +6,9 @@
 //	Description : XRay Script game object script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "script_game_object.h"
-#include "alife_space.h"
+#include "../xrServerEntities/alife_space.h"
 #include "script_entity_space.h"
 #include "movement_manager_space.h"
 #include "pda_space.h"
@@ -16,7 +16,7 @@
 #include "cover_point.h"
 #include "script_hit.h"
 #include "script_binder_object.h"
-#include "script_ini_file.h"
+#include "../xrServerEntities/script_ini_file.h"
 #include "script_sound_info.h"
 #include "script_monster_hit_info.h"
 #include "script_monster_enemy_info.h"
@@ -153,8 +153,8 @@ class_<CScriptGameObject> script_register_game_object1(class_<CScriptGameObject>
         .def("command", SAFE_WRAP(&CScriptGameObject::AddAction))
         .def("action", SAFE_WRAP(&CScriptGameObject::GetCurrentAction), adopt<result>())
         .def("object_count", SAFE_WRAP(&CScriptGameObject::GetInventoryObjectCount))
-        .def("object", SAFE_WRAP((CScriptGameObject * (CScriptGameObject::*)(LPCSTR))(&CScriptGameObject::GetObjectByName)))
-        .def("object", SAFE_WRAP((CScriptGameObject * (CScriptGameObject::*)(int))(&CScriptGameObject::GetObjectByIndex)))
+        .def("object", SAFE_WRAP((CScriptGameObject * (CScriptGameObject::*)(LPCSTR) const)(&CScriptGameObject::GetObjectByName)))
+        .def("object", SAFE_WRAP((CScriptGameObject * (CScriptGameObject::*)(int) const)(&CScriptGameObject::GetObjectByIndex)))
         .def("object_id", SAFE_WRAP(&CScriptGameObject::GetObjectById))
         .def("active_item", SAFE_WRAP(&CScriptGameObject::GetActiveItem))
 
@@ -434,17 +434,17 @@ class_<CScriptGameObject> script_register_game_object1(class_<CScriptGameObject>
         .def("set_smart_cover_target_idle", SAFE_WRAP(&CScriptGameObject::set_smart_cover_target_idle))
         .def("set_smart_cover_target_default", SAFE_WRAP(&CScriptGameObject::set_smart_cover_target_default))
 
-        .def("idle_min_time", SAFE_WRAP((void (CScriptGameObject::*)(float))(&CScriptGameObject::idle_min_time)))
-        .def("idle_min_time", SAFE_WRAP((float (CScriptGameObject::*)() const)(&CScriptGameObject::idle_min_time)))
+        .def("idle_min_time", SAFE_WRAP((void(CScriptGameObject::*)(float))(&CScriptGameObject::idle_min_time)))
+        .def("idle_min_time", SAFE_WRAP((float const (CScriptGameObject::*)() const)(&CScriptGameObject::idle_min_time)))
 
-        .def("idle_max_time", SAFE_WRAP((void (CScriptGameObject::*)(float))(&CScriptGameObject::idle_max_time)))
-        .def("idle_max_time", SAFE_WRAP((float (CScriptGameObject::*)() const)(&CScriptGameObject::idle_max_time)))
+        .def("idle_max_time", SAFE_WRAP((void(CScriptGameObject::*)(float))(&CScriptGameObject::idle_max_time)))
+        .def("idle_max_time", SAFE_WRAP((float const (CScriptGameObject::*)() const)(&CScriptGameObject::idle_max_time)))
 
-        .def("lookout_min_time", SAFE_WRAP((void (CScriptGameObject::*)(float))(&CScriptGameObject::lookout_min_time)))
-        .def("lookout_min_time", SAFE_WRAP((float (CScriptGameObject::*)() const)(&CScriptGameObject::lookout_min_time)))
+        .def("lookout_min_time", SAFE_WRAP((void(CScriptGameObject::*)(float))(&CScriptGameObject::lookout_min_time)))
+        .def("lookout_min_time", SAFE_WRAP((float const (CScriptGameObject::*)() const)(&CScriptGameObject::lookout_min_time)))
 
-        .def("lookout_max_time", SAFE_WRAP((void (CScriptGameObject::*)(float))(&CScriptGameObject::lookout_max_time)))
-        .def("lookout_max_time", SAFE_WRAP((float (CScriptGameObject::*)() const)(&CScriptGameObject::lookout_max_time)))
+        .def("lookout_max_time", SAFE_WRAP((void(CScriptGameObject::*)(float))(&CScriptGameObject::lookout_max_time)))
+        .def("lookout_max_time", SAFE_WRAP((float const (CScriptGameObject::*)() const)(&CScriptGameObject::lookout_max_time)))
 
         .def("in_loophole_fov", SAFE_WRAP(&CScriptGameObject::in_loophole_fov))
         .def("in_current_loophole_fov", SAFE_WRAP(&CScriptGameObject::in_current_loophole_fov))

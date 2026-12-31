@@ -5,8 +5,8 @@
 
 #pragma once
 
-#include "customoutfit.h"
-#include "script_export_space.h"
+#include "CustomOutfit.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CStalkerOutfit : public CCustomOutfit
 {

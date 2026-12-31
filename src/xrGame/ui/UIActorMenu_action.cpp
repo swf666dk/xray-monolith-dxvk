@@ -5,19 +5,19 @@
 //	Description : UI ActorMenu actions implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UIActorMenu.h"
 #include "UIActorStateInfo.h"
-#include "../actor.h"
-#include "../uigamesp.h"
-#include "../inventory.h"
+#include "../Actor.h"
+#include "../UIGameSP.h"
+#include "../Inventory.h"
 #include "../inventory_item.h"
 #include "../InventoryBox.h"
-#include "object_broker.h"
+#include "../../xrServerEntities/object_broker.h"
 #include "UIInventoryUtilities.h"
-#include "game_cl_base.h"
+#include "../game_cl_base.h"
 
-#include "UICursor.h"
+#include "../UICursor.h"
 #include "UICellItem.h"
 #include "UICharacterInfo.h"
 #include "UIItemInfo.h"

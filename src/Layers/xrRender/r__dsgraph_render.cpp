@@ -1,20 +1,20 @@
 #include "stdafx.h"
 #include "r__dsgraph_bus_mask.h"
 
-#include "../../xrEngine/render.h"
-#include "../../xrEngine/irenderable.h"
-#include "../../xrEngine/igame_persistent.h"
-#include "../../xrEngine/environment.h"
+#include "../../xrEngine/Render.h"
+#include "../../xrEngine/IRenderable.h"
+#include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/Environment.h"
 #include "../../xrEngine/CustomHUD.h"
 
 #include "FBasicVisual.h"
 #include "CHudInitializer.h"
 
-#include "fhierrarhyvisual.h"
+#include "FHierrarhyVisual.h"
 #include "SkeletonCustom.h"
-#include "../../xrEngine/fmesh.h"
-#include "flod.h"
-#include "particlegroup.h"
+#include "../../xrEngine/Fmesh.h"
+#include "FLOD.h"
+#include "ParticleGroup.h"
 
 #include "../../xrEngine/xr_object.h"
 

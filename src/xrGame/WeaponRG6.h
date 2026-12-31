@@ -1,8 +1,8 @@
 #pragma once
 
-#include "rocketlauncher.h"
-#include "weaponShotgun.h"
-#include "script_export_space.h"
+#include "RocketLauncher.h"
+#include "WeaponShotgun.h"
+#include "../xrServerEntities/script_export_space.h"
 
 class CWeaponRG6 : public CRocketLauncher,
                    public CWeaponShotgun

@@ -50,7 +50,7 @@
 #include "core/helpers.h"
 #include "core/logging.h"
 #include "dynload.h"
-#include "ringbuffer.h"
+#include "../../../../xrCore/RingBuffer.h"
 #include "strutils.h"
 #include "threads.h"
 

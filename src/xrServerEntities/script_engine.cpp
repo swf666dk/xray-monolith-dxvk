@@ -8,7 +8,7 @@
 
 #include "pch_script.h"
 #include "script_engine.h"
-#include "ai_space.h"
+#include "../xrGame/ai_space.h"
 #include "object_factory.h"
 #include "script_process.h"
 #include "../build_config_defines.h"
@@ -34,7 +34,7 @@ static LogCallback s_old_log_callback = 0;
 
 #ifndef XRSE_FACTORY_EXPORTS
 #ifdef DEBUG
-#include "ai_debug.h"
+#include "../xrGame/ai_debug.h"
 extern Flags32 psAI_Flags;
 #endif //-DEBUG
 #endif //!XRSE_FACTORY_EXPORTS

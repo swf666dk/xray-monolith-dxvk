@@ -445,15 +445,15 @@ public:
 #define GET_RANDOM(a_vector) (a_vector[Random.randI(a_vector.size())])
 
 #ifdef DEBUG
-#define CLONE_MTL_SOUND_CHECK(_res_, _mtl_pair_, _a_vector_)                \
-    {                                                                       \
-        VERIFY2(!_mtl_pair_##->_a_vector_.empty(), _mtl_pair_->dbg_Name()); \
+#define CLONE_MTL_SOUND_CHECK(_res_, _mtl_pair_, _a_vector_)              \
+    {                                                                     \
+        VERIFY2(!_mtl_pair_->_a_vector_.empty(), _mtl_pair_->dbg_Name()); \
     }
 #endif
 
-#define CLONE_MTL_SOUND_DO(_res_, _mtl_pair_, _a_vector_)                            \
-    {                                                                                \
-        _res_.clone(GET_RANDOM(_mtl_pair_##->_a_vector_), st_Effect, sg_SourceType); \
+#define CLONE_MTL_SOUND_DO(_res_, _mtl_pair_, _a_vector_)                          \
+    {                                                                              \
+        _res_.clone(GET_RANDOM(_mtl_pair_->_a_vector_), st_Effect, sg_SourceType); \
     }
 
 extern MTL_EXPORT_API CGameMtlLibrary GMLib;
@@ -461,7 +461,7 @@ extern MTL_EXPORT_API CGameMtlLibrary GMLib;
 //#ifdef _EDITOR
 //extern MTL_EXPORT_API CGameMtlLibrary* PGMLib;
 //#else
-#include "../include/xrapi/xrapi.h"
+#include "../Include/xrAPI/xrAPI.h"
 //#endif
 
 #endif

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "UIMpItemsStoreWnd.h"
 #include "UIXmlInit.h"
 #include "UITabButtonMP.h"
-#include "object_broker.h"
-#include "restrictions.h"
+#include "../../xrServerEntities/object_broker.h"
+#include "Restrictions.h"
 
 void CStoreHierarchy::item::destroy()
 {

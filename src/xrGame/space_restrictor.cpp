@@ -6,15 +6,15 @@
 //	Description : Space restrictor
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "space_restrictor.h"
-#include "xrServer_Objects_ALife.h"
-#include "level.h"
+#include "../xrServerEntities/xrServer_Objects_ALife.h"
+#include "Level.h"
 #include "space_restriction_manager.h"
-#include "restriction_space.h"
+#include "../xrServerEntities/restriction_space.h"
 #include "ai_space.h"
 #include "CustomZone.h"
-#include "../xrengine/xr_collide_form.h"
+#include "../xrEngine/xr_collide_form.h"
 #ifdef DEBUG
 #include "debug_renderer.h"
 #endif
@@ -241,7 +241,7 @@ bool CSpaceRestrictor::prepared_inside(const Fsphere& sphere) const
 
 #ifdef DEBUG
 
-#include "customzone.h"
+#include "CustomZone.h"
 #include "ui_base.h"
 
 extern Flags32 dbg_net_Draw_Flags;

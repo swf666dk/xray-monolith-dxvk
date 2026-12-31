@@ -6,7 +6,7 @@
 //	Description : Patrol path parameters class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "patrol_path_params.h"
 #include "patrol_path_manager.h"
 #include "ai_space.h"
@@ -14,6 +14,7 @@
 CPatrolPathParams::CPatrolPathParams(LPCSTR caPatrolPathToGo,
                                      const PatrolPathManager::EPatrolStartType tPatrolPathStart,
                                      const PatrolPathManager::EPatrolRouteType tPatrolPathStop, bool bRandom, u32 index)
+    : m_dummy()
 {
     m_path_name = caPatrolPathToGo;
     m_path = ai().patrol_paths().safe_path(m_path_name, true);

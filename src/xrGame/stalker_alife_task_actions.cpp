@@ -11,9 +11,9 @@
 #include "ai/stalker/ai_stalker.h"
 #include "ai/trader/ai_trader.h"
 #include "inventory_item.h"
-#include "weapon.h"
+#include "Weapon.h"
 #include "script_game_object.h"
-#include "inventory.h"
+#include "Inventory.h"
 #include "alife_simulator.h"
 #include "alife_object_registry.h"
 #include "stalker_decision_space.h"
@@ -28,11 +28,11 @@
 #include "stalker_movement_manager_smart_cover.h"
 #include "ai/stalker/ai_stalker_space.h"
 #include "ai_space.h"
-#include "xrServer_Objects_ALife_Monsters.h"
-#include "alife_human_brain.h"
+#include "../xrServerEntities/xrServer_Objects_ALife_Monsters.h"
+#include "../xrServerEntities/alife_human_brain.h"
 #include "alife_smart_terrain_task.h"
 
-#include "pch_script.h"
+#include "../xrServerEntities/pch_script.h"
 #include "patrol_path_manager.h"
 
 using namespace StalkerSpace;
@@ -43,7 +43,7 @@ using namespace StalkerDecisionSpace;
 #endif // #ifdef DEBUG
 
 #ifdef GRENADE_TEST
-#include "actor.h"
+#include "Actor.h"
 #endif // #ifdef GRENADE_TEST
 
 //////////////////////////////////////////////////////////////////////////

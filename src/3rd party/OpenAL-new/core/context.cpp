@@ -9,7 +9,7 @@
 #include "device.h"
 #include "effectslot.h"
 #include "logging.h"
-#include "ringbuffer.h"
+#include "../../../xrCore/RingBuffer.h"
 #include "voice.h"
 #include "voice_change.h"
 

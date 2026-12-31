@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "Level.h"
-#include "xrMessages.h"
+#include "../xrServerEntities/xrMessages.h"
 #include "../xrEngine/x_ray.h"
 
-#include "../xrEngine/igame_persistent.h"
+#include "../xrEngine/IGame_Persistent.h"
 
 void CLevel::OnGameSpyChallenge(NET_Packet* P)
 {

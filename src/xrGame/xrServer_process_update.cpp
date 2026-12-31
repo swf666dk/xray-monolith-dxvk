@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "xrServer.h"
-#include "xrServer_Objects.h"
+#include "../xrServerEntities/xrServer_Objects.h"
 
 int g_Dump_Update_Read = 0;
 

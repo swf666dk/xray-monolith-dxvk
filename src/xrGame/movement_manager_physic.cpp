@@ -10,11 +10,11 @@
 #include "movement_manager.h"
 #include "PHMovementControl.h"
 #include "detail_path_manager.h"
-#include "level.h"
-#include "custommonster.h"
-#include "../xrphysics/IColisiondamageInfo.h"
+#include "Level.h"
+#include "CustomMonster.h"
+#include "../xrPhysics/IColisiondamageInfo.h"
 
-#include "profiler.h"
+#include "../xrCore/profiler.h"
 
 // Lain: added
 #include "steering_behaviour.h"
