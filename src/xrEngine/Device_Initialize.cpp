@@ -1,6 +1,9 @@
 #include "stdafx.h"
 #include "resource.h"
 #include "dedicated_server_only.h"
+#ifndef _WIN32
+#include "xr_sdl_window.h"
+#endif
 
 #ifdef INGAME_EDITOR
 #include "../include/editor/ide.hpp"
@@ -37,6 +40,9 @@ void CRenderDevice::initialize_editor()
 PROTECT_API void CRenderDevice::Initialize()
 {
     Log("Initializing Engine...");
+#ifndef _WIN32
+    xr_set_main_thread_id(GetCurrentThreadId());
+#endif
     TimerGlobal.Start();
     TimerMM.Start();
 
@@ -45,6 +51,28 @@ PROTECT_API void CRenderDevice::Initialize()
         initialize_editor();
 #endif // #ifdef INGAME_EDITOR
 
+#ifndef _WIN32
+    if (m_hWnd == NULL)
+    {
+        SDL_Window* sdl_window = xr::sdl::CreateWindow("S.T.A.L.K.E.R.: Anomaly", 640, 480, true);
+        m_hWnd = (HWND)sdl_window;
+    }
+    {
+        int wx = 0, wy = 0, ww = 0, wh = 0;
+        xr::sdl::GetWindowGeometry((SDL_Window*)m_hWnd, &wx, &wy, &ww, &wh);
+        m_rcWindowBounds.left = wx;
+        m_rcWindowBounds.top = wy;
+        m_rcWindowBounds.right = wx + ww;
+        m_rcWindowBounds.bottom = wy + wh;
+        int cw = 0, ch = 0;
+        xr::sdl::GetClientSize((SDL_Window*)m_hWnd, &cw, &ch);
+        m_rcWindowClient.left = 0;
+        m_rcWindowClient.top = 0;
+        m_rcWindowClient.right = cw;
+        m_rcWindowClient.bottom = ch;
+    }
+    m_dwWindowStyle = 0;
+#else
     // Unless a substitute hWnd has been specified, create a window to render into
     if (m_hWnd == NULL)
     {
@@ -80,6 +108,7 @@ PROTECT_API void CRenderDevice::Initialize()
     m_dwWindowStyle = GetWindowLong(m_hWnd, GWL_STYLE);
     GetWindowRect(m_hWnd, &m_rcWindowBounds);
     GetClientRect(m_hWnd, &m_rcWindowClient);
+#endif // _WIN32
 
     /*
     if (strstr(lpCmdLine,"-gpu_sw")!=NULL) HW.Caps.bForceGPU_SW = TRUE;

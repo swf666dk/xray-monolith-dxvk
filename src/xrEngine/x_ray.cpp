@@ -6,33 +6,36 @@
 // AlexMX - Alexander Maksimchuk
 //-----------------------------------------------------------------------------
 #include "stdafx.h"
-#include "igame_level.h"
-#include "igame_persistent.h"
+#include "IGame_Level.h"
+#include "IGame_Persistent.h"
 
 #include "dedicated_server_only.h"
 #include "no_single.h"
 #include "../xrNetServer/NET_AuthCheck.h"
 
 #include "xr_input.h"
-#include "xr_ioconsole.h"
+#include "XR_IOConsole.h"
 #include "x_ray.h"
 #include "std_classes.h"
 #include "GameFont.h"
 #include "resource.h"
 #include "LightAnimLibrary.h"
-#include "../xrcdb/ispatial.h"
+#include "../xrCDB/ISpatial.h"
 #include "Text_Console.h"
 #include <process.h>
 #include <locale.h>
 
-#include <unicode\unistr.h>
-#include <unicode\ucnv.h>
-#include <discord\discord.h>
+#include <unicode/unistr.h>
+#include <unicode/ucnv.h>
+#include <discord/discord.h>
 #include "../xrCore/profiler.h"
 
-#include "xrSash.h"
+#include "xrSASH.h"
 #include "MonitorList.h"
 #include "renderdoc_integration.h"
+#ifndef _WIN32
+#include "xr_sdl_window.h"
+#endif
 
 extern "C" void XR_EARLY_INIT();
 
@@ -676,11 +679,15 @@ void Startup()
     Init_Discord();
 
     //Reshade
+#ifdef _WIN32
     use_reshade = init_reshade();
     if (use_reshade)
         Msg("[ReShade]: Loaded compatibility addon");
     else
         Msg("[ReShade]: ReShade not installed or version too old - didn't load compatibility addon");
+#else
+    use_reshade = false;
+#endif
 
     // Main cycle
     Msg("* [x-ray]: Starting Main Loop");
@@ -693,8 +700,10 @@ void Startup()
     clearDiscordPresence();
 
     //Reshade
+#ifdef _WIN32
     if (use_reshade)
         unregister_reshade();
+#endif
 
     // Destroy APP
     xr_delete(g_SpatialSpacePhysic);
@@ -993,6 +1002,7 @@ int APIENTRY WinMain_impl(HINSTANCE hInstance,
     Debug._initialize(false);
 #endif // DEDICATED_SERVER
 
+#ifdef _WIN32
     if (!IsDebuggerPresent())
     {
         HMODULE const kernel32 = LoadLibrary("kernel32.dll");
@@ -1017,6 +1027,7 @@ int APIENTRY WinMain_impl(HINSTANCE hInstance,
 #endif
         }
     }
+#endif // _WIN32
 
     // foo();
 #ifndef DEDICATED_SERVER
@@ -1331,6 +1342,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
     DllMainXrCore(NULL, DLL_THREAD_ATTACH, NULL);
 
+#ifdef _WIN32
     __try
     {
         WinMain_impl(hInstance, hPrevInstance, lpCmdLine, nCmdShow);
@@ -1340,6 +1352,9 @@ int APIENTRY WinMain(HINSTANCE hInstance,
         _resetstkoflw();
         FATAL("stack overflow");
     }
+#else
+    WinMain_impl(hInstance, hPrevInstance, lpCmdLine, nCmdShow);
+#endif
 
     DllMainXrPhysics(NULL, DLL_PROCESS_DETACH, NULL);
     DllMainXrCore(NULL, DLL_PROCESS_DETACH, NULL);
@@ -1444,7 +1459,11 @@ void CApplication::OnEvent(EVENT E, u64 P1, u64 P2)
     {
         g_SASH.EndBenchmark();
 
+#ifdef _WIN32
         PostQuitMessage(0);
+#else
+        xr::sdl::RequestQuit();
+#endif
 
         for (u32 i = 0; i < Levels.size(); i++)
         {
@@ -2132,3 +2151,15 @@ float f = 1/(exp((float(idx)-kk)*0.5f)+1.0f);
 return color_argb_f (f,1.0f,1.0f,1.0f);
 }
 */
+
+#ifndef _WIN32
+int main(int argc, char** argv)
+{
+    xrSetCommandLine(argc, argv);
+    xr::sdl::InitVideo();
+    xr::sdl::ResetQuit();
+    int result = WinMain_impl(NULL, NULL, GetCommandLineA(), 0);
+    xr::sdl::ShutdownVideo();
+    return result;
+}
+#endif

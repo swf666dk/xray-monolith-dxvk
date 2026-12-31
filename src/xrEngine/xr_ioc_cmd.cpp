@@ -1,13 +1,13 @@
 #include "stdafx.h"
-#include "igame_level.h"
+#include "IGame_Level.h"
 
 //#include "xr_effgamma.h"
 #include "x_ray.h"
-#include "xr_ioconsole.h"
+#include "XR_IOConsole.h"
 #include "xr_ioc_cmd.h"
 //#include "fbasicvisual.h"
-#include "cameramanager.h"
-#include "environment.h"
+#include "CameraManager.h"
+#include "Environment.h"
 #include "IGame_Persistent.h"
 #include "xr_input.h"
 #include "CustomHUD.h"
@@ -1518,4 +1518,11 @@ void CCC_Register()
     extern BOOL debug_destroy;
     CMD4(CCC_Integer, "debug_destroy", &debug_destroy, FALSE, TRUE);
 #endif
+    {
+        extern Fvector3 ps_r2_dof;
+        static CCC_Vector3 xr_r2_dof_cmd("r2_dof", &ps_r2_dof,
+                                         Fvector3().set(-10000.f, -10000.f, 0.f),
+                                         Fvector3().set(10000.f, 10000.f, 10000.f));
+        Console->AddCommand(&xr_r2_dof_cmd);
+    }
 };

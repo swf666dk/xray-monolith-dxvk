@@ -10,12 +10,56 @@
 #include "pure.h"
 #include "../xrCore/xrSyncronize.h"
 //#include "hw.h"
-#include "../xrcore/ftimer.h"
-#include "stats.h"
+#include "../xrCore/FTimer.h"
+#include "Stats.h"
 //#include "shader.h"
 //#include "R_Backend.h"
 
+#ifdef _WIN32
 #include "../3rd party/streamline-sdk-v2.11.1/include/sl_helpers.h"
+#else
+namespace sl
+{
+    struct FrameToken
+    {
+    };
+    enum class Result
+    {
+        eOk = 0,
+        eError = 1
+    };
+    enum class PCLMarker
+    {
+        eSimulationStart,
+        eSimulationEnd,
+        eRenderSubmitStart,
+        eRenderSubmitEnd,
+        ePresentStart,
+        ePresentEnd,
+        eTriggerFlash,
+        ePCLatencyPing
+    };
+    struct ReflexState
+    {
+        unsigned statsWindowMessage = 0;
+    };
+}
+inline sl::Result slGetNewFrameToken(sl::FrameToken*&)
+{
+    return sl::Result::eError;
+}
+inline void slPCLSetMarker(sl::PCLMarker, const sl::FrameToken&)
+{
+}
+inline void slReflexSleep(const sl::FrameToken&)
+{
+}
+inline sl::Result slReflexGetState(sl::ReflexState&)
+{
+    return sl::Result::eError;
+}
+#define SL_SUCCEEDED(res, expr) (((res) = (expr)), ((res) == sl::Result::eOk))
+#endif
 
 #include "../build_config_defines.h"
 

@@ -1,14 +1,16 @@
 #include "stdafx.h"
 
 #include "../Include/xrRender/DrawUtils.h"
-#include "render.h"
+#include "Render.h"
 #include "IGame_Persistent.h"
-#include "xr_IOConsole.h"
+#include "XR_IOConsole.h"
 #include "MonitorList.h"
 
 #if defined(STATIC_RENDERER_R4)
 #include "../Layers/xrRenderPC_R4/NGXWrapper.h"
+#ifdef _WIN32
 #include "../Layers/xrRenderPC_R4/FSR3Wrapper.h"
+#endif
 #endif
 
 void CRenderDevice::_Destroy(BOOL bKeepTextures)
@@ -89,9 +91,10 @@ void CRenderDevice::Reset(bool precache)
         return;
     }
 
+#ifdef _WIN32
     if (use_reshade)
         unregister_reshade();
-
+#endif
     use_reshade = false;
 
     m_imgui.OnDeviceResetBegin();
@@ -144,11 +147,17 @@ void CRenderDevice::Reset(bool precache)
 #endif
 
     m_imgui.OnDeviceResetEnd();
+#ifdef _WIN32
     use_reshade = init_reshade();
+#else
+    use_reshade = false;
+#endif
 
 #if defined(STATIC_RENDERER_R4)
     g_SLWrapper.Update_DLSSOptions();
+#ifdef _WIN32
     g_FSR3Wrapper.InitFSR3();
+#endif
 #endif
 }
 
@@ -184,8 +193,10 @@ bool CRenderDevice::ChangeOutputMonitor(HMONITOR hTargetMon)
         }
     } guard(s_swap_in_progress);
 
+#ifdef _WIN32
     if (use_reshade)
         unregister_reshade();
+#endif
     use_reshade = false;
 
     m_imgui.OnDeviceResetBegin();
@@ -202,7 +213,11 @@ bool CRenderDevice::ChangeOutputMonitor(HMONITOR hTargetMon)
     {
         m_imgui.OnDeviceResetEnd();
         ShowCursor(FALSE);
+#ifdef _WIN32
         use_reshade = init_reshade();
+#else
+        use_reshade = false;
+#endif
         return false;
     }
 
@@ -230,7 +245,11 @@ bool CRenderDevice::ChangeOutputMonitor(HMONITOR hTargetMon)
 #endif
 
     m_imgui.OnDeviceResetEnd();
+#ifdef _WIN32
     use_reshade = init_reshade();
+#else
+    use_reshade = false;
+#endif
 
     Msg("* vid_monitor: live switch succeeded");
     return true;

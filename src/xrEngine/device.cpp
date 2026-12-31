@@ -1,7 +1,11 @@
 #include "stdafx.h"
-#include "../xrCDB/frustum.h"
-#include "xr_ioconsole.h"
+#include "../xrCDB/Frustum.h"
+#include "XR_IOConsole.h"
 #include "xr_input.h"
+#ifndef _WIN32
+#include "xr_sdl_window.h"
+#include "IInputReceiver.h"
+#endif
 #include "../xrCore/profiler.h"
 
 #pragma warning(disable : 4995)
@@ -17,8 +21,12 @@
 #pragma warning(default : 4995)
 
 #include "x_ray.h"
-#include "discord\discord.h"
-#include "render.h"
+#ifdef _WIN32
+#include "../3rd party/discord/discord.h"
+#else
+#include <discord/discord.h>
+#endif
+#include "Render.h"
 #include "renderdoc_integration.h"
 #include <chrono>
 
@@ -31,8 +39,8 @@
 #include "engine_impl.hpp"
 #endif // #ifdef INGAME_EDITOR
 
-#include "xrSash.h"
-#include "igame_persistent.h"
+#include "xrSASH.h"
+#include "IGame_Persistent.h"
 #include "shader_bus.h"
 
 #include "CustomHUD.h"
@@ -246,6 +254,13 @@ ENGINE_API HMONITOR GetStartupMonitor()
 
 void GetMonitorResolution(u32& horizontal, u32& vertical)
 {
+#ifndef _WIN32
+    int w = 0, h = 0, refresh = 60;
+    xr::sdl::GetDisplayMode(&w, &h, &refresh);
+    horizontal = (u32)w;
+    vertical = (u32)h;
+    return;
+#else
     InitMonitor();
 
     MONITORINFO mi;
@@ -263,10 +278,15 @@ void GetMonitorResolution(u32& horizontal, u32& vertical)
         horizontal = desktop.right - desktop.left;
         vertical = desktop.bottom - desktop.top;
     }
+#endif
 }
 
 void GetMonitorPosition(int& x, int& y)
 {
+#ifndef _WIN32
+    xr::sdl::GetDisplayOrigin(&x, &y);
+    return;
+#else
     InitMonitor();
 
     MONITORINFO mi;
@@ -281,10 +301,16 @@ void GetMonitorPosition(int& x, int& y)
         x = 0;
         y = 0;
     }
+#endif
 }
 
 float GetMonitorRefresh()
 {
+#ifndef _WIN32
+    int w = 0, h = 0, refresh = 60;
+    xr::sdl::GetDisplayMode(&w, &h, &refresh);
+    return refresh > 0 ? 1.f / (float)refresh : 1.f / 60.f;
+#else
     DEVMODE lpDevMode;
     memset(&lpDevMode, 0, sizeof(DEVMODE));
     lpDevMode.dmSize = sizeof(DEVMODE);
@@ -296,6 +322,7 @@ float GetMonitorRefresh()
     }
     else
         return 1.f / lpDevMode.dmDisplayFrequency;
+#endif
 }
 
 extern int ps_framelimiter;
@@ -652,6 +679,8 @@ void CRenderDevice::Screenshot()
 
 void CRenderDevice::message_loop()
 {
+#ifdef _WIN32
+
 #ifdef INGAME_EDITOR
     if (editor())
     {
@@ -671,6 +700,7 @@ void CRenderDevice::message_loop()
             if (Device.PCL_currentFrame)
             {
                 sl::ReflexState state{};
+                sl::Result res = sl::Result::eError;
                 if (SL_SUCCEEDED(res, slReflexGetState(state)))
                 {
                     if (state.statsWindowMessage == msg.message)
@@ -684,6 +714,38 @@ void CRenderDevice::message_loop()
         }
         on_idle();
     }
+#else
+    while (!xr::sdl::QuitRequested())
+    {
+        xr::sdl::EventResult ev;
+        while (xr::sdl::PollEvent(ev))
+        {
+            if (ev.quit)
+            {
+                Engine.Event.Defer("KERNEL:disconnect");
+                Engine.Event.Defer("KERNEL:quit");
+            }
+            if (ev.focus_gained)
+                OnWM_Activate(WA_ACTIVE, 0);
+            if (ev.focus_lost)
+                OnWM_Activate(WA_INACTIVE, 0);
+            if (ev.resized)
+            {
+                clientWidth = (u32)ev.new_width;
+                clientHeight = (u32)ev.new_height;
+            }
+            if (ev.has_text)
+            {
+                for (const char* p = ev.text; *p; ++p)
+                    Device.imgui().InputChar((WPARAM)(unsigned char)*p);
+            }
+            if (ev.has_wheel && pInput && pInput->CurrentIR())
+                pInput->CurrentIR()->IR_OnMouseWheel(ev.wheel_y > 0 ? 1 : -1);
+            ev = xr::sdl::EventResult{};
+        }
+        on_idle();
+    }
+#endif
 }
 
 void mt_DiscordThread(void*)
@@ -1003,6 +1065,7 @@ void CRenderDevice::OnWM_Activate(WPARAM wParam, LPARAM lParam)
 
             if (Device.b_hide_cursor)
             {
+#ifdef _WIN32
                 ShowCursor(FALSE);
                 if (m_hWnd)
                 {
@@ -1011,12 +1074,21 @@ void CRenderDevice::OnWM_Activate(WPARAM wParam, LPARAM lParam)
                     MapWindowPoints(m_hWnd, nullptr, reinterpret_cast<LPPOINT>(&winRect), 2);
                     ClipCursor(&winRect);
                 }
+#else
+                xr::sdl::SetCursorVisible(false);
+                xr::sdl::SetRelativeMouse((SDL_Window*)m_hWnd, true);
+#endif
                 pInput->OnAppActivate();
             }
             else
             {
+#ifdef _WIN32
                 ShowCursor(TRUE);
                 ClipCursor(NULL);
+#else
+                xr::sdl::SetCursorVisible(true);
+                xr::sdl::SetRelativeMouse((SDL_Window*)m_hWnd, false);
+#endif
                 pInput->OnAppDeactivate();
             }
         }
@@ -1037,6 +1109,7 @@ void CRenderDevice::OnWM_Activate(WPARAM wParam, LPARAM lParam)
 #ifdef INGAME_EDITOR
             if (!editor())
 #endif // #ifdef INGAME_EDITOR
+#ifdef _WIN32
                 ShowCursor(FALSE);
             if (m_hWnd)
             {
@@ -1045,14 +1118,23 @@ void CRenderDevice::OnWM_Activate(WPARAM wParam, LPARAM lParam)
                 MapWindowPoints(m_hWnd, nullptr, reinterpret_cast<LPPOINT>(&winRect), 2);
                 ClipCursor(&winRect);
             }
+#else
+            xr::sdl::SetCursorVisible(false);
+            xr::sdl::SetRelativeMouse((SDL_Window*)m_hWnd, true);
+#endif
 #endif // #ifndef DEDICATED_SERVER
         }
         else
         {
             app_inactive_time_start = TimerMM.GetElapsed_ms();
             Device.seqAppDeactivate.Process(rp_AppDeactivate);
+#ifdef _WIN32
             ShowCursor(TRUE);
             ClipCursor(NULL);
+#else
+            xr::sdl::SetCursorVisible(true);
+            xr::sdl::SetRelativeMouse((SDL_Window*)m_hWnd, false);
+#endif
         }
     }
 }

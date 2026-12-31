@@ -5,6 +5,38 @@
 #include "renderdoc_app.h"
 #include "IGame_Level.h"
 
+#ifndef _WIN32
+void renderdoc_initialize()
+{
+}
+bool renderdoc_api_live()
+{
+    return false;
+}
+void renderdoc_trigger_capture(u32)
+{
+}
+void renderdoc_poll_captures()
+{
+}
+void renderdoc_open_replay_ui()
+{
+}
+void renderdoc_set_overlay(bool)
+{
+}
+bool renderdoc_overlay_enabled()
+{
+    return false;
+}
+void renderdoc_annotate_frame(const Fvector4*, u32)
+{
+}
+void renderdoc_set_active_window(void*, void*)
+{
+}
+#else
+
 namespace
 {
     const char* const rdc_capture_folder = "renderdoc\\captures\\";
@@ -335,3 +367,5 @@ void renderdoc_set_active_window(void* device, void* window)
 
     s_rdc_api->SetActiveWindow(device, window);
 }
+
+#endif // _WIN32

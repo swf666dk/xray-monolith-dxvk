@@ -3,9 +3,12 @@
 //#include "resourcemanager.h"
 #include "../Include/xrRender/DrawUtils.h"
 //#include "xr_effgamma.h"
-#include "render.h"
+#include "Render.h"
 #include "dedicated_server_only.h"
-#include "../xrcdb/xrxrc.h"
+#include "../xrCDB/xrXRC.h"
+#ifndef _WIN32
+#include "xr_sdl_window.h"
+#endif
 
 //#include "securom_api.h"
 
@@ -189,6 +192,7 @@ PROTECT_API void CRenderDevice::Create()
         psCurrentVidMode[1] = h;
     }
 
+#ifdef _WIN32
     DWORD style;
     if (g_screenmode == 0)
     {
@@ -203,6 +207,21 @@ PROTECT_API void CRenderDevice::Create()
 
     SetWindowLongPtr(m_hWnd, GWL_STYLE, style);
     SetWindowPos(m_hWnd, HWND_TOP, monX, monY, w, h, SWP_FRAMECHANGED);
+#else
+    bool fullscreen = (g_screenmode != 0);
+    bool borderless = (g_screenmode == 2);
+    if (!fullscreen)
+    {
+        w = psCurrentVidMode[0] ? psCurrentVidMode[0] : w;
+        h = psCurrentVidMode[1] ? psCurrentVidMode[1] : h;
+    }
+    else
+    {
+        w = dwWidth ? dwWidth : w;
+        h = dwHeight ? dwHeight : h;
+    }
+    xr::sdl::SetWindowGeometry((SDL_Window*)m_hWnd, monX, monY, (int)w, (int)h, fullscreen, borderless);
+#endif
 
     Statistic = xr_new<CStats>();
 #ifdef DEBUG
@@ -240,6 +259,7 @@ PROTECT_API void CRenderDevice::Create()
 
     Device_CalcUpscaling();
 
+#ifdef _WIN32
     DisableProcessWindowsGhosting();
 
     RECT winRect;
@@ -249,6 +269,14 @@ PROTECT_API void CRenderDevice::Create()
     MapWindowPoints(m_hWnd, nullptr, reinterpret_cast<LPPOINT>(&winRect), 2);
     ClipCursor(&winRect);
     SetActiveWindow(m_hWnd);
+#else
+    {
+        int cw = 0, ch = 0;
+        xr::sdl::GetClientSize((SDL_Window*)m_hWnd, &cw, &ch);
+        clientWidth = (u32)cw;
+        clientHeight = (u32)ch;
+    }
+#endif
 
     string_path fname;
     FS.update_path(fname, "$game_data$", "shaders.xr");

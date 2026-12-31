@@ -52,3 +52,9 @@ compressor/mod/
 *~
 
 __pycache__/
+
+# Linux CMake build directories
+build-linux/
+build/
+
+build-clang/
