@@ -1233,6 +1233,18 @@ int APIENTRY WinMain_impl(HINSTANCE hInstance,
             Console->Execute("renderer renderer_r2");
         else
         {
+            // Default to the compiled-in renderer before loading user.ltx so a
+            // missing/empty config still initializes psDeviceFlags, r2_sun_static
+            // and the other renderer globals correctly; the config overrides it.
+#ifdef STATIC_RENDERER_R4
+            Console->Execute("renderer renderer_r4");
+#elif defined(STATIC_RENDERER_R3)
+            Console->Execute("renderer renderer_r3");
+#elif defined(STATIC_RENDERER_R2)
+            Console->Execute("renderer renderer_r2");
+#elif defined(STATIC_RENDERER_R1)
+            Console->Execute("renderer renderer_r1");
+#endif
             CCC_LoadCFG_custom* pTmp = xr_new<CCC_LoadCFG_custom>("renderer ");
             pTmp->Execute(Console->ConfigFile);
             xr_delete(pTmp);
