@@ -8,6 +8,17 @@
 #include <sys\stat.h>
 #include <share.h>
 
+#ifdef _WIN32
+inline FILE* xr_fopen_resolved(const char* name, const char* mode)
+{
+    return fopen(name, mode);
+}
+inline int xr_stat_resolved(const char* name, struct _stat* st)
+{
+    return _stat(name, st);
+}
+#endif
+
 void* FileDownload(LPCSTR fn, u32* pdwSize = NULL);
 void* FileDownloadOptional(LPCSTR fn, u32& size);
 void FileCompress(const char* fn, const char* sign, void* data, u32 size);

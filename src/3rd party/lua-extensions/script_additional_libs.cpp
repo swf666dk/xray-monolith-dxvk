@@ -4,12 +4,14 @@
 #include <random>
 #include <cstdio>
 
+#ifndef _WIN32
 static char* _itoa(int value, char* str, int radix)
 {
     if (radix == 16) std::sprintf(str, "%x", (unsigned)value);
     else std::sprintf(str, "%d", value);
     return str;
 }
+#endif
 #include "../../build_config_defines.h"
 
 /******************** BIT ********************/

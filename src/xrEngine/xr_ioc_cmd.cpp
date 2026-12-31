@@ -1528,6 +1528,7 @@ void CCC_Register()
     extern BOOL debug_destroy;
     CMD4(CCC_Integer, "debug_destroy", &debug_destroy, FALSE, TRUE);
 #endif
+#ifndef _WIN32
     {
         extern Fvector3 ps_r2_dof;
         static CCC_Vector3 xr_r2_dof_cmd("r2_dof", &ps_r2_dof,
@@ -1535,4 +1536,5 @@ void CCC_Register()
                                          Fvector3().set(10000.f, 10000.f, 10000.f));
         Console->AddCommand(&xr_r2_dof_cmd);
     }
+#endif
 };

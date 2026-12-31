@@ -184,8 +184,10 @@ PROTECT_API void CRenderDevice::Create()
 
     u32 w, h;
     GetMonitorResolution(w, h);
+#ifndef _WIN32
     const u32 monitorW = w;
     const u32 monitorH = h;
+#endif
     int monX, monY;
     GetMonitorPosition(monX, monY);
     if (psCurrentVidMode[0] == 0 || psCurrentVidMode[1] == 0)

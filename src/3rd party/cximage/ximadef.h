@@ -58,7 +58,7 @@
  #define CXIMAGE_SUPPORT_WINDOWS 0
 #endif
 
-#ifdef __cplusplus
+#if defined(__linux__) && !defined(_WIN32) && defined(__cplusplus)
 template <typename A, typename B>
 inline auto min(A a, B b) -> decltype(a < b ? a : b) { return a < b ? a : b; }
 template <typename A, typename B>
