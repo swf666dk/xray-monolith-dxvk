@@ -5,6 +5,9 @@
 #include "IGame_Persistent.h"
 #include "XR_IOConsole.h"
 #include "MonitorList.h"
+#ifndef _WIN32
+#include "xr_sdl_window.h"
+#endif
 
 #if defined(STATIC_RENDERER_R4)
 #include "../Layers/xrRenderPC_R4/NGXWrapper.h"
@@ -105,6 +108,34 @@ void CRenderDevice::Reset(bool precache)
     ShowCursor(TRUE);
     u32 tm_start = TimerAsync();
 
+#ifndef _WIN32
+    {
+        u32 w, h;
+        GetMonitorResolution(w, h);
+        const u32 monitorW = w;
+        const u32 monitorH = h;
+        int monX, monY;
+        GetMonitorPosition(monX, monY);
+        bool fullscreen = (g_screenmode != 0);
+        bool borderless = (g_screenmode == 2);
+        int winX = monX;
+        int winY = monY;
+        if (!fullscreen)
+        {
+            w = psCurrentVidMode[0] ? psCurrentVidMode[0] : w;
+            h = psCurrentVidMode[1] ? psCurrentVidMode[1] : h;
+            winX = monX + ((int)monitorW - (int)w) / 2;
+            winY = monY + ((int)monitorH - (int)h) / 2;
+        }
+        else
+        {
+            w = dwWidth ? dwWidth : w;
+            h = dwHeight ? dwHeight : h;
+        }
+        xr::sdl::SetWindowGeometry((SDL_Window*)m_hWnd, winX, winY, (int)w, (int)h, fullscreen, borderless);
+    }
+#endif
+
     m_pRender->Reset(m_hWnd, dwWidth, dwHeight, fWidth_2, fHeight_2);
 
     if (g_pGamePersistent)
@@ -126,6 +157,7 @@ void CRenderDevice::Reset(bool precache)
         seqResolutionChanged.Process(rp_ScreenResolutionChanged);
     }
 
+#ifdef _WIN32
     if (g_screenmode == 1)
     {
         u32 w, h;
@@ -135,15 +167,25 @@ void CRenderDevice::Reset(bool precache)
         SetWindowLongPtr(Device.m_hWnd, GWL_STYLE, WS_VISIBLE | WS_POPUP);
         SetWindowPos(Device.m_hWnd, HWND_TOP, monX, monY, w, h, SWP_FRAMECHANGED);
     }
+#endif
 
 #ifndef DEDICATED_SERVER
     ShowCursor(FALSE);
+#ifdef _WIN32
     RECT winRect;
     GetClientRect(m_hWnd, &winRect);
     clientWidth = winRect.right;
     clientHeight = winRect.bottom;
     MapWindowPoints(m_hWnd, nullptr, reinterpret_cast<LPPOINT>(&winRect), 2);
     ClipCursor(&winRect);
+#else
+    {
+        int cw = 0, ch = 0;
+        xr::sdl::GetClientSize((SDL_Window*)m_hWnd, &cw, &ch);
+        clientWidth = (u32)cw;
+        clientHeight = (u32)ch;
+    }
+#endif
 #endif
 
     m_imgui.OnDeviceResetEnd();
@@ -236,12 +278,21 @@ bool CRenderDevice::ChangeOutputMonitor(HMONITOR hTargetMon)
 
 #ifndef DEDICATED_SERVER
     ShowCursor(FALSE);
+#ifdef _WIN32
     RECT winRect;
     GetClientRect(m_hWnd, &winRect);
     clientWidth = winRect.right;
     clientHeight = winRect.bottom;
     MapWindowPoints(m_hWnd, nullptr, reinterpret_cast<LPPOINT>(&winRect), 2);
     ClipCursor(&winRect);
+#else
+    {
+        int cw = 0, ch = 0;
+        xr::sdl::GetClientSize((SDL_Window*)m_hWnd, &cw, &ch);
+        clientWidth = (u32)cw;
+        clientHeight = (u32)ch;
+    }
+#endif
 #endif
 
     m_imgui.OnDeviceResetEnd();

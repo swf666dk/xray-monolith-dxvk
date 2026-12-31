@@ -994,10 +994,18 @@ void CHW::selectResolution(u32& dwWidth, u32& dwHeight, BOOL bWindowed)
 
     if (g_screenmode == 0)
     {
+#ifdef _WIN32
         RECT clientRect;
         GetClientRect(Device.m_hWnd, &clientRect);
         dwWidth = clientRect.right;
         dwHeight = clientRect.bottom;
+#else
+        // SDL window was already resized to the requested mode (SetWindowGeometry).
+        // GetClientRect is a stub in the POSIX compat layer, so use the requested
+        // video mode directly instead of the zero-sized client rectangle.
+        dwWidth = psCurrentVidMode[0];
+        dwHeight = psCurrentVidMode[1];
+#endif
     }
     else if (g_screenmode == 1)
     {

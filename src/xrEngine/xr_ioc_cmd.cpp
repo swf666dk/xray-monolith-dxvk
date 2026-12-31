@@ -17,6 +17,9 @@
 #include "xr_object.h"
 #include "MonitorList.h"
 #include "renderdoc_integration.h"
+#ifndef _WIN32
+#include "xr_sdl_window.h"
+#endif
 
 xr_token* vid_quality_token = NULL;
 
@@ -789,12 +792,19 @@ public:
             }
         }
 
+#ifdef _WIN32
         RECT winRect;
         GetClientRect(Device.m_hWnd, &winRect);
         Device.clientWidth = winRect.right;
         Device.clientHeight = winRect.bottom;
         MapWindowPoints(Device.m_hWnd, nullptr, reinterpret_cast<LPPOINT>(&winRect), 2);
         ClipCursor(&winRect);
+#else
+        int cw = 0, ch = 0;
+        xr::sdl::GetClientSize((SDL_Window*)Device.m_hWnd, &cw, &ch);
+        Device.clientWidth = (u32)cw;
+        Device.clientHeight = (u32)ch;
+#endif
     }
 };
 //-----------------------------------------------------------------------

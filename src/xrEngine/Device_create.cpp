@@ -184,6 +184,8 @@ PROTECT_API void CRenderDevice::Create()
 
     u32 w, h;
     GetMonitorResolution(w, h);
+    const u32 monitorW = w;
+    const u32 monitorH = h;
     int monX, monY;
     GetMonitorPosition(monX, monY);
     if (psCurrentVidMode[0] == 0 || psCurrentVidMode[1] == 0)
@@ -210,17 +212,21 @@ PROTECT_API void CRenderDevice::Create()
 #else
     bool fullscreen = (g_screenmode != 0);
     bool borderless = (g_screenmode == 2);
+    int winX = monX;
+    int winY = monY;
     if (!fullscreen)
     {
         w = psCurrentVidMode[0] ? psCurrentVidMode[0] : w;
         h = psCurrentVidMode[1] ? psCurrentVidMode[1] : h;
+        winX = monX + ((int)monitorW - (int)w) / 2;
+        winY = monY + ((int)monitorH - (int)h) / 2;
     }
     else
     {
         w = dwWidth ? dwWidth : w;
         h = dwHeight ? dwHeight : h;
     }
-    xr::sdl::SetWindowGeometry((SDL_Window*)m_hWnd, monX, monY, (int)w, (int)h, fullscreen, borderless);
+    xr::sdl::SetWindowGeometry((SDL_Window*)m_hWnd, winX, winY, (int)w, (int)h, fullscreen, borderless);
 #endif
 
     Statistic = xr_new<CStats>();

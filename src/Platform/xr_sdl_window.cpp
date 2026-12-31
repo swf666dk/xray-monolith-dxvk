@@ -67,15 +67,39 @@ namespace xr
             {
                 SDL_SetWindowBordered(window, SDL_FALSE);
                 SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+                SDL_ShowWindow(window);
             }
             else
             {
                 SDL_SetWindowFullscreen(window, 0);
                 SDL_SetWindowBordered(window, borderless ? SDL_FALSE : SDL_TRUE);
-                SDL_SetWindowPosition(window, x, y);
                 SDL_SetWindowSize(window, width, height);
+                SDL_ShowWindow(window);
+                if (borderless)
+                {
+                    SDL_SetWindowPosition(window, x, y);
+                }
+                else
+                {
+                    // Center the whole window (client area + decorations) on its display.
+                    int top = 0, left = 0, bottom = 0, right = 0;
+                    int bres = SDL_GetWindowBordersSize(window, &top, &left, &bottom, &right);
+                    if (bres != 0)
+                        top = left = bottom = right = 0;
+                    SDL_Rect bounds{};
+                    int display = SDL_GetWindowDisplayIndex(window);
+                    if (display < 0 || SDL_GetDisplayBounds(display, &bounds) != 0)
+                    {
+                        bounds.x = 0;
+                        bounds.y = 0;
+                        bounds.w = width + left + right;
+                        bounds.h = height + top + bottom;
+                    }
+                    const int cx = bounds.x + (bounds.w - (width + left + right)) / 2 + left;
+                    const int cy = bounds.y + (bounds.h - (height + top + bottom)) / 2 + top;
+                    SDL_SetWindowPosition(window, cx, cy);
+                }
             }
-            SDL_ShowWindow(window);
         }
 
         void GetClientSize(SDL_Window* window, int* width, int* height)
